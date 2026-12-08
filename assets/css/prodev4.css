@@ -140,6 +140,15 @@ p { margin: 0 0 1em; max-width: var(--mesure); }
 .ambition li span { color: var(--gris); }
 @media (max-width: 860px) { .ambition { grid-template-columns: 1fr; gap: 1.5rem; } }
 
+/* mosaïque de photos (accueil) */
+.mosaique { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: repeat(2, minmax(150px, 210px)); gap: .6rem; }
+.mosaique a { display: block; border-radius: 8px; overflow: hidden; background: var(--sable); }
+.mosaique a.grande { grid-row: span 2; }
+.mosaique img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.mosaique a:hover img { transform: scale(1.04); }
+.mosaique a:nth-child(n+6) { display: none; }
+@media (max-width: 760px) { .mosaique { grid-template-columns: 1fr 1fr; grid-template-rows: 220px repeat(2, 130px); } .mosaique a.grande { grid-column: span 2; grid-row: auto; } }
+
 /* chiffres clés */
 .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden; margin-top: 1.75rem; }
 .chiffre { background: var(--blanc); padding: 1.1rem 1.2rem; }
@@ -301,7 +310,7 @@ dialog.modale::backdrop { background: rgba(20, 30, 22, .55); }
 
 /* ---------------------------------------------------------------- photothèque */
 .albums { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
-.album { border: 0; padding: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: var(--encre); }
+.album { border: 0; padding: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: var(--encre); display: flex; flex-direction: column; justify-content: flex-start; align-self: start; }
 .album-couv { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; background: var(--sable); position: relative; }
 .album-couv img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
 .album:hover .album-couv img { transform: scale(1.03); }

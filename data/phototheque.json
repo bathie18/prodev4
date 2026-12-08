@@ -1,193 +1,801 @@
 {
-  "_note": "Visuels d'EXEMPLE : remplacez-les avec scripts/importer_photos.py",
   "albums": [
     {
-      "slug": "set-settal-novembre-2026",
-      "titre": "Sét Séttal de novembre",
-      "description": "Album d'exemple en attendant les photos de l'activité.",
-      "date": "2026-11-21",
+      "slug": "set-settal-rues-du-quartier",
+      "titre": "Sét Séttal : les rues du quartier au propre",
+      "description": "Balayage, ramassage des gravats et des déchets : habitants et volontaires mobilisés pour nettoyer les rues des Unités 03 et 04.",
+      "date": null,
       "programme": "SET_SETTAL",
-      "couverture": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-001.jpg",
-      "exemple": true,
+      "couverture": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-001.jpg",
       "photos": [
         {
-          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-001.jpg",
-          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-001.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Sét Séttal de novembre : visuel d'exemple 1",
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-001.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-001.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Grand balayage de la rue",
           "credit": "PRODEV4",
-          "exemple": true
+          "accueil": 1
         },
         {
-          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-002.jpg",
-          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-002.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Sét Séttal de novembre : visuel d'exemple 2",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-002.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-002.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-003.jpg",
-          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-003.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Sét Séttal de novembre : visuel d'exemple 3",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-003.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-003.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-004.jpg",
-          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-004.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Sét Séttal de novembre : visuel d'exemple 4",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-004.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-004.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "Déblaiement et ramassage des gravats",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-005.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-005.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "La rue après le passage des volontaires",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-006.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-006.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-007.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-007.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-008.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-008.jpg",
+          "largeur": 1030,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-009.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-009.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-010.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-010.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-011.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-011.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-012.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-012.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-013.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-013.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-014.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-014.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-015.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-015.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-016.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-016.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-017.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-017.jpg",
+          "largeur": 1600,
+          "hauteur": 1066,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-018.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-018.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-019.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-019.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-020.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-020.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Une rue nettoyée",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-021.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-021.jpg",
+          "largeur": 1066,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-022.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-022.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-023.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-023.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-024.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-024.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-025.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-025.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-026.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-026.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-027.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-027.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-028.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-028.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-029.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-029.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-030.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-030.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-031.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-031.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-032.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-032.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-033.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-033.jpg",
+          "largeur": 1600,
+          "hauteur": 1066,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-034.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-034.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-035.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-035.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-036.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-036.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-037.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-037.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-038.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-038.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-039.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-039.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-040.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-040.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-041.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-041.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-042.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-042.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-043.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-043.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-044.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-044.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-045.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-045.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-046.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-046.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-047.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-047.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/set-settal-rues-du-quartier/set-settal-rues-du-quartier-048.jpg",
+          "vignette": "assets/photos/set-settal-rues-du-quartier/v-set-settal-rues-du-quartier-048.jpg",
+          "largeur": 810,
+          "hauteur": 540,
+          "legende": "",
+          "credit": "PRODEV4"
         }
       ]
     },
     {
-      "slug": "tournee-ecoq-2026",
-      "titre": "Tournée EcoQ à l'Unité 03",
-      "description": "Album d'exemple en attendant les photos de l'activité.",
-      "date": "2026-10-17",
-      "programme": "TOURNEE_ECOQ",
-      "couverture": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-001.jpg",
-      "exemple": true,
+      "slug": "embellir-fresques-et-plantations",
+      "titre": "Embellir : fresques, plantations et pneus recyclés",
+      "description": "Arbres plantés et protégés par des pneus recyclés, bacs fleuris, fresques murales : le quartier change de visage.",
+      "date": null,
+      "programme": "SET_SETTAL",
+      "couverture": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-001.jpg",
       "photos": [
         {
-          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-001.jpg",
-          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-001.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 1",
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-001.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-001.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Volontaires devant la fresque « S'unir, bâtir, embellir »",
           "credit": "PRODEV4",
-          "exemple": true
+          "accueil": 3
         },
         {
-          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-002.jpg",
-          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-002.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 2",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-002.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-002.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Fresque « S'unir, bâtir, embellir » et volontaires au travail",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-003.jpg",
-          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-003.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 3",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-003.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-003.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-004.jpg",
-          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-004.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 4",
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-004.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-004.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-005.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-005.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-006.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-006.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-007.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-007.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-008.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-008.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "Pose d'un pneu recyclé au pied d'un arbre",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-009.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-009.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-010.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-010.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-011.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-011.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-012.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-012.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Embellissement devant la mutuelle de santé communautaire",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-013.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-013.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Un arbre protégé par un pneu recyclé",
           "credit": "PRODEV4",
-          "exemple": true
+          "accueil": 4
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-014.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-014.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-015.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-015.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-016.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-016.jpg",
+          "largeur": 1600,
+          "hauteur": 1200,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-017.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-017.jpg",
+          "largeur": 1600,
+          "hauteur": 1200,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-018.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-018.jpg",
+          "largeur": 1600,
+          "hauteur": 1200,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-019.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-019.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "Plantation et pneus de protection le long de la rue",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/embellir-fresques-et-plantations/embellir-fresques-et-plantations-020.jpg",
+          "vignette": "assets/photos/embellir-fresques-et-plantations/v-embellir-fresques-et-plantations-020.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "Plantation d'un arbre",
+          "credit": "PRODEV4",
+          "accueil": 6
         }
       ]
     },
     {
-      "slug": "reunion-habitants-2026",
-      "titre": "Réunion des habitants",
-      "description": "Album d'exemple en attendant les photos de l'activité.",
-      "date": "2026-09-12",
+      "slug": "les-visages-de-prodev4",
+      "titre": "Les visages de PRODEV4",
+      "description": "Les volontaires, les habitants et l'équipe qui font vivre le projet.",
+      "date": null,
       "programme": null,
-      "couverture": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-001.jpg",
-      "exemple": true,
+      "couverture": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-001.jpg",
       "photos": [
         {
-          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-001.jpg",
-          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-001.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Réunion des habitants : visuel d'exemple 1",
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-001.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-001.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "L'équipe PRODEV4 et les volontaires réunis à la fin de l'opération",
           "credit": "PRODEV4",
-          "exemple": true
+          "accueil": 2
         },
         {
-          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-002.jpg",
-          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-002.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Réunion des habitants : visuel d'exemple 2",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-002.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-002.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "Les femmes du quartier mobilisées",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-003.jpg",
-          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-003.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Réunion des habitants : visuel d'exemple 3",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-003.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-003.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-004.jpg",
-          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-004.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Réunion des habitants : visuel d'exemple 4",
-          "credit": "PRODEV4",
-          "exemple": true
-        }
-      ]
-    },
-    {
-      "slug": "toll-mi-premiers-bacs",
-      "titre": "Toll mi : premiers bacs potagers",
-      "description": "Album d'exemple en attendant les photos de l'activité.",
-      "date": "2026-08-30",
-      "programme": "TOLL_MI",
-      "couverture": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-001.jpg",
-      "exemple": true,
-      "photos": [
-        {
-          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-001.jpg",
-          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-001.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 1",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-004.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-004.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-002.jpg",
-          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-002.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 2",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-005.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-005.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
         },
         {
-          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-003.jpg",
-          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-003.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 3",
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-006.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-006.jpg",
+          "largeur": 1600,
+          "hauteur": 1068,
+          "legende": "Volontaires et habitantes, balais en main",
           "credit": "PRODEV4",
-          "exemple": true
+          "accueil": 5
         },
         {
-          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-004.jpg",
-          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-004.jpg",
-          "largeur": 1200,
-          "hauteur": 900,
-          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 4",
-          "credit": "PRODEV4",
-          "exemple": true
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-007.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-007.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-008.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-008.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-009.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-009.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-010.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-010.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-011.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-011.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-012.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-012.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-013.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-013.jpg",
+          "largeur": 1068,
+          "hauteur": 1600,
+          "legende": "Les plus jeunes participent aussi",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-014.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-014.jpg",
+          "largeur": 1066,
+          "hauteur": 1600,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-015.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-015.jpg",
+          "largeur": 1600,
+          "hauteur": 1066,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-016.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-016.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-017.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-017.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-018.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-018.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-019.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-019.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-020.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-020.jpg",
+          "largeur": 1280,
+          "hauteur": 853,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-021.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-021.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "Un agent de la régie de quartier aux côtés des volontaires",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-022.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-022.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-023.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-023.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-024.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-024.jpg",
+          "largeur": 853,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-025.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-025.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-026.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-026.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "Membres de l'équipe PRODEV4",
+          "credit": "PRODEV4"
+        },
+        {
+          "fichier": "assets/photos/les-visages-de-prodev4/les-visages-de-prodev4-027.jpg",
+          "vignette": "assets/photos/les-visages-de-prodev4/v-les-visages-de-prodev4-027.jpg",
+          "largeur": 1280,
+          "hauteur": 1280,
+          "legende": "Devant la fresque au logo de PRODEV4",
+          "credit": "PRODEV4"
         }
       ]
     }
-  ]
+  ],
+  "_note": "Photos marquées \"accueil\" (1 à 6) : sélection affichée sur la page d'accueil, dans cet ordre."
 }

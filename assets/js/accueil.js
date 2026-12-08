@@ -59,6 +59,18 @@
     chemin.style.setProperty("--longueur", Math.ceil(chemin.getTotalLength()));
   } catch (e) { console.warn("Plan du quartier indisponible", e); }
 
+  // ---------- Mosaïque de photos (albums réels uniquement) ----------
+  try {
+    const albums = (await P.phototheque()).filter(x => !x.exemple && x.photos && x.photos.length);
+    // sélection « à la une » (champ accueil dans data/phototheque.json), sinon une photo par album à tour de rôle
+    let choix = albums.flatMap(al => al.photos.filter(p => p.accueil).map(p => ({ ...p, slug: al.slug }))).sort((x, y) => x.accueil - y.accueil).slice(0, 6);
+    for (let i = 0; choix.length < 6 && i < 12; i++) albums.forEach(al => { const p = al.photos[i]; if (p && choix.length < 6 && !choix.some(c => c.fichier === p.fichier)) choix.push({ ...p, slug: al.slug }); });
+    const m = document.getElementById("mosaique");
+    if (choix.length) m.innerHTML = choix.map((p, i) => `<a href="phototheque.html#${P.echapper(p.slug)}" class="${i === 0 ? "grande" : ""}">
+      <img src="${P.echapper(i === 0 ? p.fichier : (p.vignette || p.fichier))}" alt="${P.echapper(p.legende || "Activité PRODEV4")}" loading="lazy"></a>`).join("");
+    else m.closest("section").hidden = true;
+  } catch (e) { console.warn(e); }
+
   // ---------- Chiffres clés du référentiel ----------
   try {
     const r = await P.syntheseReferentiel();

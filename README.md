@@ -111,6 +111,10 @@ docker compose up -d
 
 Le premier administrateur est créé à l'installation à partir de `ADMIN_EMAIL` et `ADMIN_PASSWORD`. Pour brancher le site, renseigner `API_URL` dans `assets/js/config.js`.
 
+## Mise en production
+
+Feuille de route complète (décisions, formalités CDP, infrastructure, mise en service, compléments, lancement) : **[docs/mise-en-production.md](docs/mise-en-production.md)**.
+
 ## Publier sur GitHub Pages
 
 Settings > Pages > Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.

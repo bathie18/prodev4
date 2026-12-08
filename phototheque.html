@@ -73,7 +73,7 @@
         <div class="album-couv">${a.couverture ? `<img src="${e(a.couverture)}" alt="" loading="lazy">` : ""}
           <span class="nb"><i data-lucide="images"></i>${(a.photos || []).length || a.nb_photos || 0}</span></div>
         <h3>${e(a.titre)}${a.exemple ? '<span class="badge-exemple">Exemple</span>' : ""}</h3>
-        <p>${a.date ? P.dateLongue(a.date) : ""}${a.programme ? ", " + e(noms[a.programme] || a.programme) : ""}</p>
+        <p>${[a.date ? P.dateLongue(a.date) : "", a.programme ? e(noms[a.programme] || a.programme) : ""].filter(Boolean).join(", ")}</p>
       </button>`).join("") : `<p class="vide">Aucun album pour ce programme pour l'instant.</p>`;
     document.getElementById("note-exemples").hidden = !albums.some(a => a.exemple);
     P.icones();
