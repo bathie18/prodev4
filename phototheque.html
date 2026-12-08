@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photothèque | PRODEV4</title>
+<meta name="description" content="Les activités de PRODEV4 en images : Sét Séttal, tournées EcoQ, réunions, jardins Toll mi…">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+</head>
+<body data-page="phototheque">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+
+<main id="contenu">
+  <div class="titre-page"><div class="conteneur"><div>
+    <h1>Photothèque</h1>
+    <p>Les actions de PRODEV4 en images, album par album.</p>
+  </div></div></div>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="conteneur">
+      <div id="vue-albums">
+        <fieldset class="filtres" id="filtre-prog"><legend class="visuellement-cache">Programme</legend></fieldset>
+        <div class="albums" id="albums"></div>
+      </div>
+      <div id="vue-album" hidden>
+        <button class="lien-action" id="retour"><i data-lucide="arrow-left"></i>Tous les albums</button>
+        <h2 id="album-titre" style="margin-top:1rem"></h2>
+        <p id="album-desc" class="aide"></p>
+        <div class="grille-photos" id="photos"></div>
+      </div>
+      <p class="note-fictif" id="note-exemples" hidden><i data-lucide="flask-conical"></i>Les albums marqués « Exemple » contiennent des visuels provisoires, à remplacer par les photos des activités.</p>
+    </div>
+  </section>
+</main>
+
+<div class="visionneuse" id="visionneuse" hidden role="dialog" aria-modal="true" aria-label="Visionneuse de photos">
+  <div class="visionneuse-haut"><span id="v-compteur"></span><button class="fermer" id="v-fermer" aria-label="Fermer"><i data-lucide="x"></i></button></div>
+  <div class="visionneuse-centre">
+    <button class="nav-photo" id="v-prec" aria-label="Photo précédente"><i data-lucide="chevron-left"></i></button>
+    <img id="v-img" alt="">
+    <button class="nav-photo" id="v-suiv" aria-label="Photo suivante"><i data-lucide="chevron-right"></i></button>
+  </div>
+  <figcaption id="v-legende"></figcaption>
+</div>
+
+<footer id="pied"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script>
+(async function () {
+  const P = window.PRODEV4, e = P.echapper;
+  const [albums, { programmes }] = await Promise.all([P.phototheque(), P.programmes()]);
+  const noms = Object.fromEntries(programmes.map(p => [p.code, p.nom]));
+  let filtre = "", courant = null, index = 0, dernierFocus = null;
+
+  const progs = [...new Set(albums.map(a => a.programme).filter(Boolean))];
+  const fs = document.getElementById("filtre-prog");
+  fs.innerHTML += [["", "Tous les albums"], ...progs.map(c => [c, noms[c] || c])]
+    .map(([v, l]) => `<button type="button" class="puce" data-v="${v}" aria-pressed="${v === ""}">${e(l)}</button>`).join("");
+  fs.addEventListener("click", (ev) => { const b = ev.target.closest(".puce"); if (!b) return;
+    fs.querySelectorAll(".puce").forEach(x => x.setAttribute("aria-pressed", x === b)); filtre = b.dataset.v; rendreAlbums(); });
+
+  function rendreAlbums() {
+    const liste = albums.filter(a => !filtre || a.programme === filtre);
+    document.getElementById("albums").innerHTML = liste.length ? liste.map(a => `
+      <button class="album" data-slug="${e(a.slug)}">
+        <div class="album-couv">${a.couverture ? `<img src="${e(a.couverture)}" alt="" loading="lazy">` : ""}
+          <span class="nb"><i data-lucide="images"></i>${(a.photos || []).length || a.nb_photos || 0}</span></div>
+        <h3>${e(a.titre)}${a.exemple ? '<span class="badge-exemple">Exemple</span>' : ""}</h3>
+        <p>${a.date ? P.dateLongue(a.date) : ""}${a.programme ? ", " + e(noms[a.programme] || a.programme) : ""}</p>
+      </button>`).join("") : `<p class="vide">Aucun album pour ce programme pour l'instant.</p>`;
+    document.getElementById("note-exemples").hidden = !albums.some(a => a.exemple);
+    P.icones();
+  }
+  document.getElementById("albums").addEventListener("click", (ev) => { const b = ev.target.closest(".album"); if (b) ouvrirAlbum(b.dataset.slug); });
+
+  function ouvrirAlbum(slug) {
+    courant = albums.find(a => a.slug === slug); if (!courant) return;
+    document.getElementById("vue-albums").hidden = true;
+    document.getElementById("vue-album").hidden = false;
+    document.getElementById("album-titre").textContent = courant.titre;
+    document.getElementById("album-desc").textContent = [courant.date ? P.dateLongue(courant.date) : "", courant.description].filter(Boolean).join(". ");
+    document.getElementById("photos").innerHTML = courant.photos.map((p, i) =>
+      `<button data-i="${i}" aria-label="Agrandir : ${e(p.legende || "photo " + (i + 1))}"><img src="${e(p.vignette || p.fichier)}" alt="${e(p.legende || "")}" loading="lazy"></button>`).join("");
+    history.replaceState(null, "", "#" + slug);
+    P.icones();
+  }
+  document.getElementById("photos").addEventListener("click", (ev) => { const b = ev.target.closest("button[data-i]"); if (b) { dernierFocus = b; voir(+b.dataset.i); } });
+  document.getElementById("retour").addEventListener("click", () => {
+    document.getElementById("vue-album").hidden = true; document.getElementById("vue-albums").hidden = false;
+    history.replaceState(null, "", location.pathname);
+  });
+
+  // ---------------- visionneuse
+  const vis = document.getElementById("visionneuse");
+  function voir(i) {
+    index = (i + courant.photos.length) % courant.photos.length;
+    const p = courant.photos[index];
+    document.getElementById("v-img").src = p.fichier;
+    document.getElementById("v-img").alt = p.legende || "";
+    document.getElementById("v-legende").textContent = [p.legende, p.credit ? "© " + p.credit : ""].filter(Boolean).join("  ");
+    document.getElementById("v-compteur").textContent = `${index + 1} / ${courant.photos.length}`;
+    vis.hidden = false; document.body.style.overflow = "hidden";
+    document.getElementById("v-fermer").focus();
+  }
+  const fermer = () => { vis.hidden = true; document.body.style.overflow = ""; if (dernierFocus) dernierFocus.focus(); };
+  document.getElementById("v-fermer").onclick = fermer;
+  document.getElementById("v-prec").onclick = () => voir(index - 1);
+  document.getElementById("v-suiv").onclick = () => voir(index + 1);
+  document.addEventListener("keydown", (ev) => {
+    if (vis.hidden) return;
+    if (ev.key === "Escape") fermer();
+    if (ev.key === "ArrowLeft") voir(index - 1);
+    if (ev.key === "ArrowRight") voir(index + 1);
+  });
+  let x0 = null;   // balayage sur mobile
+  vis.addEventListener("touchstart", (ev) => x0 = ev.touches[0].clientX, { passive: true });
+  vis.addEventListener("touchend", (ev) => { if (x0 == null) return; const d = ev.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) voir(index + (d < 0 ? 1 : -1)); x0 = null; });
+
+  rendreAlbums();
+  if (location.hash) ouvrirAlbum(decodeURIComponent(location.hash.slice(1)));
+})();
+</script>
+</body>
+</html>

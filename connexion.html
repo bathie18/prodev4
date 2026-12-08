@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion | PRODEV4</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+</head>
+<body data-page="connexion">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+
+<main id="contenu" class="section section-sable" style="min-height:calc(100dvh - var(--entete))">
+  <div class="conteneur">
+    <div class="carte-connexion">
+      <div style="text-align:center;margin-bottom:1rem"><img src="assets/img/logo-prodev4-192.png" alt="Logo PRODEV4" width="96" height="96"></div>
+
+      <!-- Mode connecté -->
+      <div id="bloc-api" hidden>
+        <div class="onglets" role="tablist" style="display:flex;margin-bottom:1.25rem">
+          <button role="tab" id="o-connexion" aria-selected="true" style="flex:1">Se connecter</button>
+          <button role="tab" id="o-inscription" aria-selected="false" style="flex:1">Créer un compte</button>
+        </div>
+        <form id="form-connexion">
+          <label class="champ"><span>E-mail ou téléphone</span><input id="c-id" required autocomplete="username"></label>
+          <label class="champ"><span>Mot de passe</span><input id="c-mdp" type="password" required autocomplete="current-password"></label>
+          <p class="erreur-form" id="c-erreur" role="alert"></p>
+          <button class="bouton bouton-vert large" type="submit"><i data-lucide="log-in"></i>Se connecter</button>
+        </form>
+        <form id="form-inscription" hidden>
+          <label class="champ"><span>Nom et prénom</span><input id="i-nom" required maxlength="120" autocomplete="name"></label>
+          <div class="champs-2">
+            <label class="champ"><span>Téléphone</span><input id="i-tel" type="tel" maxlength="30" autocomplete="tel"></label>
+            <label class="champ"><span>E-mail <em>(facultatif)</em></span><input id="i-email" type="email" maxlength="160" autocomplete="email"></label>
+          </div>
+          <div class="champs-2">
+            <label class="champ"><span>Quartier</span><select id="i-quart"><option value="parc_ass_04">Unité 04</option><option value="parc_ass_03">Unité 03</option><option value="">Autre</option></select></label>
+            <label class="champ"><span>N° de villa <em>(facultatif)</em></span><input id="i-villa" maxlength="20"></label>
+          </div>
+          <label class="champ"><span>Mot de passe <em>(8 caractères minimum)</em></span><input id="i-mdp" type="password" required minlength="8" autocomplete="new-password"></label>
+          <p class="erreur-form" id="i-erreur" role="alert"></p>
+          <button class="bouton bouton-vert large" type="submit"><i data-lucide="user-plus"></i>Créer mon compte résident</button>
+          <p class="aide" style="margin-top:.75rem">Les comptes gestionnaire, agent, opérateur Qsafe ou partenaire mairie sont attribués par un administrateur PRODEV4.</p>
+        </form>
+      </div>
+
+      <!-- Mode démonstration -->
+      <div id="bloc-demo" hidden>
+        <h1 style="font-size:1.6rem;text-align:center">Espace membres</h1>
+        <p class="aide" style="text-align:center">Version de démonstration : choisissez un profil pour découvrir ce que chacun peut faire. Aucun mot de passe n'est demandé.</p>
+        <div class="profils-demo" id="profils"></div>
+      </div>
+
+      <div id="bloc-connecte" hidden style="text-align:center">
+        <p>Vous êtes connecté en tant que <strong id="qui"></strong>.</p>
+        <a class="bouton bouton-vert" href="espace.html"><i data-lucide="layout-dashboard"></i>Ouvrir mon espace</a>
+        <p style="margin-top:1rem"><button class="lien-action" id="deconnexion">Se déconnecter</button></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="pied"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script>
+(function () {
+  const P = window.PRODEV4, e = P.echapper;
+  const retour = new URLSearchParams(location.search).get("retour");
+  const allerSuite = () => location.href = retour && /^[a-z-]+\.html$/.test(retour) ? retour : "espace.html";
+  const s = P.session();
+
+  if (s) {
+    document.getElementById("bloc-connecte").hidden = false;
+    document.getElementById("qui").textContent = `${s.nom} (${P.PROFILS[s.profil]?.libelle || s.profil})`;
+  } else if (P.connecte) {
+    document.getElementById("bloc-api").hidden = false;
+  } else {
+    document.getElementById("bloc-demo").hidden = false;
+    document.getElementById("profils").innerHTML = Object.entries(P.PROFILS).map(([k, p]) =>
+      `<button data-profil="${k}"><span class="pastille-icone"><i data-lucide="${p.icone}"></i></span><span><strong>${e(p.libelle)}</strong><span>${e(p.desc)}</span></span></button>`).join("");
+    document.getElementById("profils").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-profil]"); if (b) { P.connexionDemo(b.dataset.profil); allerSuite(); }
+    });
+  }
+  document.getElementById("deconnexion").addEventListener("click", () => { P.deconnexion(); location.reload(); });
+
+  const oC = document.getElementById("o-connexion"), oI = document.getElementById("o-inscription");
+  const fC = document.getElementById("form-connexion"), fI = document.getElementById("form-inscription");
+  oC.onclick = () => { oC.setAttribute("aria-selected", true); oI.setAttribute("aria-selected", false); fC.hidden = false; fI.hidden = true; };
+  oI.onclick = () => { oI.setAttribute("aria-selected", true); oC.setAttribute("aria-selected", false); fI.hidden = false; fC.hidden = true; };
+
+  fC.addEventListener("submit", async (ev) => {
+    ev.preventDefault(); const err = document.getElementById("c-erreur"); err.textContent = "";
+    try { await P.connexion(document.getElementById("c-id").value, document.getElementById("c-mdp").value); allerSuite(); }
+    catch (x) { err.textContent = x.message; }
+  });
+  fI.addEventListener("submit", async (ev) => {
+    ev.preventDefault(); const err = document.getElementById("i-erreur"); err.textContent = "";
+    const v = (id) => document.getElementById(id).value.trim();
+    if (!v("i-tel") && !v("i-email")) return err.textContent = "Indiquez un téléphone ou un e-mail.";
+    if (v("i-mdp").length < 8) return err.textContent = "Le mot de passe doit contenir au moins 8 caractères.";
+    try {
+      await P.inscription({ nom_complet: v("i-nom"), telephone: v("i-tel") || null, email: v("i-email") || null,
+        id_quart: v("i-quart") || null, num_villa: v("i-villa") || null, mot_de_passe: document.getElementById("i-mdp").value });
+      allerSuite();
+    } catch (x) { err.textContent = x.message; }
+  });
+})();
+</script>
+</body>
+</html>

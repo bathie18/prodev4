@@ -5,7 +5,8 @@
 
   // ---------- Plan du quartier dessiné à partir de la géométrie réelle ----------
   try {
-    const [zone, lieux] = await Promise.all([P.couche("zone_intervention"), P.couche("equipements")]);
+    const [zone, lieuxTous, ilots] = await Promise.all([P.couche("zone_intervention"), P.couche("equipements"), P.couche("ilots").catch(() => ({ features: [] }))]);
+    const lieux = { features: lieuxTous.features.filter(f => !f.properties.donnees_fictives) };
     const svg = document.querySelector("#plan-quartier svg");
     const ring = zone.features[0].geometry.type === "MultiPolygon"
       ? zone.features[0].geometry.coordinates[0][0] : zone.features[0].geometry.coordinates[0];
@@ -32,8 +33,14 @@
     const points = lieux.features.map(f => ({ nom: f.properties.nom, pos: xy(f.geometry.coordinates) }))
       .sort((a, b) => a.pos[1] - b.pos[1]);
     points.forEach(p => pris.push({ x: p.pos[0] - 8, y: p.pos[1] - 8, w: 16, h: 16 }));
+    const anneau = (r) => r.map((c, i) => (i ? "L" : "M") + xy(c).map(v => v.toFixed(1)).join(" ")).join("") + "Z";
+    const dIlots = ilots.features.map(f => {
+      const g = f.geometry; const polys = g.type === "MultiPolygon" ? g.coordinates : [g.coordinates];
+      return polys.map(p => anneau(p[0])).join("");
+    }).join("");
     const html = `<g class="grille">${grille}</g>
       <path class="perimetre trace" d="${d}"/>
+      <path class="ilot ilots" d="${dIlots}"/>
       ${points.map(({ nom, pos: [x, y] }) => {
         const w = nom.length * 7.2, h = 16;
         const essais = [
@@ -51,6 +58,18 @@
     const chemin = svg.querySelector(".trace");
     chemin.style.setProperty("--longueur", Math.ceil(chemin.getTotalLength()));
   } catch (e) { console.warn("Plan du quartier indisponible", e); }
+
+  // ---------- Chiffres clés du référentiel ----------
+  try {
+    const r = await P.syntheseReferentiel();
+    const ch = [
+      [r.nb_batiments, "bâtiments recensés"], [r.km_voirie + " km", "de voirie"],
+      [r.nb_lampadaires, "lampadaires"], [r.nb_lampadaires_defaillants, "lampadaires à réparer"],
+      [r.nb_batiments_inondables, "bâtiments en zone inondable"], [r.nb_ouvrages_obstrues, "regards et avaloirs obstrués"]
+    ];
+    document.getElementById("chiffres").innerHTML = ch.map(([v, l]) => `<div class="chiffre"><b>${v}</b><span>${l}</span></div>`).join("");
+    document.getElementById("note-fictif").hidden = !r.contient_donnees_fictives;
+  } catch (e) { console.warn(e); }
 
   // ---------- Aperçu des programmes par pôle ----------
   try {

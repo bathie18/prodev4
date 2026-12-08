@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projets et programmes | PRODEV4</title>
 <meta name="description" content="Les programmes de PRODEV4 : matériel médical, boutique solidaire, kit scolaire, ticket santé, Qhealth, inclusion numérique, Toll mi, Qsafe et plus.">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/prodev4.css">
@@ -29,7 +29,7 @@
     </div>
   </section>
 
-  <section class="section section-beton">
+  <section class="section section-sable">
     <div class="conteneur">
       <div class="intro-section">
         <h2>Soutenir un programme</h2>
@@ -69,7 +69,7 @@
 
   function carte(p) {
     const pole = poles[p.pole];
-    const besoins = p.besoins ? `<table class="besoins"><caption>Matériel recherché</caption>
+    const besoins = p.besoins ? `<table class="tableau"><caption>Matériel recherché</caption>
       <thead><tr><th scope="col">Équipement</th><th scope="col">Quantité visée</th><th scope="col">Priorité</th></tr></thead>
       <tbody>${p.besoins.map(b => `<tr><td>${e(b.designation)}</td><td class="nombre">${b.quantite}</td><td>${["", "Haute", "Moyenne", "Normale"][b.priorite]}</td></tr>`).join("")}</tbody></table>` : "";
     return `<article class="programme" id="${p.code.toLowerCase()}" style="--couleur:${pole.couleur}">

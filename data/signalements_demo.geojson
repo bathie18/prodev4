@@ -1,0 +1,174 @@
+{
+ "type": "FeatureCollection",
+ "_note": "Signalements d'EXEMPLE",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.422411,
+     14.763553
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-001",
+    "type_sig": "LAMPADAIRE",
+    "titre": "Lampadaire éteint depuis 10 jours",
+    "description": "La rue est très sombre le soir, les enfants rentrent de l'école à la nuit tombée.",
+    "statut": "TRANSMIS",
+    "statut_libelle": "Transmis au service compétent",
+    "nb_soutiens": 4,
+    "date_creation": "2026-11-24T19:40:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": null,
+    "commentaire_moderation": "Transmis au service éclairage de la mairie."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.423217,
+     14.763846
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-002",
+    "type_sig": "INONDATION",
+    "titre": "Eau stagnante après la pluie",
+    "description": "L'eau ne s'évacue pas, les moustiques prolifèrent et les passants marchent dans l'eau.",
+    "statut": "EN_COURS",
+    "statut_libelle": "Intervention en cours",
+    "nb_soutiens": 11,
+    "date_creation": "2026-10-02T08:15:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": null,
+    "commentaire_moderation": "Pompage prévu par la régie de quartier."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.424034,
+     14.763687
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-003",
+    "type_sig": "DEPOT_SAUVAGE",
+    "titre": "Tas d'ordures au coin de la rue",
+    "description": "Dépôt qui grossit chaque jour malgré le passage du camion de collecte.",
+    "statut": "RESOLU",
+    "statut_libelle": "Résolu",
+    "nb_soutiens": 7,
+    "date_creation": "2026-11-05T10:00:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": "2026-11-12T15:00:00Z",
+    "commentaire_moderation": "Intervention effectuée."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.423826,
+     14.764021
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-004",
+    "type_sig": "BATIMENT_RUINE",
+    "titre": "Mur qui menace de tomber",
+    "description": "Bâtiment abandonné, un pan de mur est fissuré du côté de la rue.",
+    "statut": "VALIDE",
+    "statut_libelle": "Validé par la modération",
+    "nb_soutiens": 3,
+    "date_creation": "2026-11-30T16:20:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": null,
+    "commentaire_moderation": "Vérifié sur place par un agent PRODEV4."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.42103,
+     14.763982
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-005",
+    "type_sig": "ASSAINISSEMENT",
+    "titre": "Regard bouché, odeurs",
+    "description": "Le regard déborde dès qu'il y a un peu d'eau.",
+    "statut": "NOUVEAU",
+    "statut_libelle": "Nouveau",
+    "nb_soutiens": 1,
+    "date_creation": "2026-12-06T09:05:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": null,
+    "commentaire_moderation": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.42268,
+     14.764917
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-006",
+    "type_sig": "VOIRIE",
+    "titre": "Gros nid-de-poule",
+    "description": "Trou profond au milieu de la chaussée, deux motos sont déjà tombées.",
+    "statut": "NOUVEAU",
+    "statut_libelle": "Nouveau",
+    "nb_soutiens": 2,
+    "date_creation": "2026-12-07T12:30:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": null,
+    "commentaire_moderation": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.421294,
+     14.763948
+    ]
+   },
+   "properties": {
+    "reference": "SIG-DEMO-007",
+    "type_sig": "LAMPADAIRE",
+    "titre": "Lampadaire qui clignote",
+    "description": "Il s'allume et s'éteint toute la nuit.",
+    "statut": "RESOLU",
+    "statut_libelle": "Résolu",
+    "nb_soutiens": 0,
+    "date_creation": "2026-09-18T20:10:00Z",
+    "photos": [],
+    "exemple": true,
+    "date_resolution": "2026-11-12T15:00:00Z",
+    "commentaire_moderation": "Intervention effectuée."
+   }
+  }
+ ]
+}

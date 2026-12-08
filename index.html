@@ -7,7 +7,8 @@
 <meta name="description" content="PRODEV4, association citoyenne de l'Unité 04 des Parcelles Assainies (Dakar) : programmes solidaires, carte du quartier, signalements et agenda.">
 <meta property="og:title" content="PRODEV4 : s'unir, bâtir, embellir">
 <meta property="og:description" content="L'association citoyenne qui change le visage des Parcelles Assainies.">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/logo-prodev4-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/prodev4.css">
@@ -42,11 +43,11 @@
         <p>Trois verbes guident tout ce que nous entreprenons, de la collecte de sang au grand nettoyage du samedi matin.</p>
       </div>
       <div class="trois-verbes">
-        <div class="verbe" style="--couleur: var(--indigo)">
+        <div class="verbe" style="--couleur: var(--vert)">
           <h3>S'unir</h3>
           <p>Rassembler les voisins et les générations : fête des voisins, olympiades de quartiers, grande braderie. Un quartier solide commence par des habitants qui se connaissent.</p>
         </div>
-        <div class="verbe" style="--couleur: var(--magenta)">
+        <div class="verbe" style="--couleur: var(--alerte)">
           <h3>Bâtir</h3>
           <p>Construire des réponses concrètes aux besoins du quotidien : santé avec Qhealth et le ticket santé, solidarité avec la boutique solidaire, réussite scolaire avec le kit de rentrée.</p>
         </div>
@@ -58,12 +59,31 @@
     </div>
   </section>
 
-  <section class="section section-beton">
+  <section class="section section-sable">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2>La plateforme au service des habitants</h2>
+        <p>Tout ce dont vous avez besoin pour agir dans le quartier, depuis votre téléphone.</p>
+      </div>
+      <div class="services">
+        <a class="service" href="carte.html#signaler"><span class="pastille-icone"><i data-lucide="megaphone"></i></span><span><strong>Signaler un problème</strong><span>Ordures, lampadaire, eau stagnante : avec photo et suivi.</span></span></a>
+        <a class="service" href="carte.html"><span class="pastille-icone"><i data-lucide="map"></i></span><span><strong>Carte du quartier</strong><span>Bâti, voirie, éclairage, réseaux, zones inondables.</span></span></a>
+        <a class="service" href="annonces.html"><span class="pastille-icone"><i data-lucide="store"></i></span><span><strong>Petites annonces</strong><span>Faites connaître votre commerce, vendez un article.</span></span></a>
+        <a class="service" href="demarches.html"><span class="pastille-icone"><i data-lucide="file-check"></i></span><span><strong>Démarches</strong><span>Inscriptions aux programmes et fiches administratives.</span></span></a>
+        <a class="service" href="phototheque.html"><span class="pastille-icone"><i data-lucide="images"></i></span><span><strong>Photothèque</strong><span>Les activités de PRODEV4 en images.</span></span></a>
+        <a class="service" href="agenda.html"><span class="pastille-icone"><i data-lucide="calendar-days"></i></span><span><strong>Agenda</strong><span>Les prochains rendez-vous du quartier.</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="conteneur ambition">
       <div>
         <h2>Connaître le quartier pour mieux agir</h2>
         <p>L'ingénierie de quartier, c'est décider à partir de données fiables plutôt qu'au jugé. PRODEV4 se dote d'une base géographique de son territoire, construite avec les habitants et mise à jour sur le terrain.</p>
         <a class="bouton bouton-contour" href="carte.html"><i data-lucide="map-pinned"></i>Ouvrir le portail cartographique</a>
+        <div class="chiffres" id="chiffres" aria-live="polite"></div>
+        <p class="note-fictif" id="note-fictif" hidden><i data-lucide="flask-conical"></i>Chiffres calculés sur des données fictives, en attendant la campagne de collecte avec la mairie et les régies de quartier.</p>
       </div>
       <ul>
         <li><i data-lucide="house"></i><div><strong>Recenser, maison par maison</strong><span>Composition des foyers, scolarité, activité : de quoi cibler la boutique solidaire et les kits scolaires là où ils comptent.</span></div></li>
@@ -74,7 +94,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-sable">
     <div class="conteneur">
       <div class="intro-section">
         <h2>Treize programmes pour le quartier</h2>
@@ -85,7 +105,7 @@
     </div>
   </section>
 
-  <section class="section section-beton">
+  <section class="section">
     <div class="conteneur">
       <div class="intro-section">
         <h2>Prochains rendez-vous</h2>

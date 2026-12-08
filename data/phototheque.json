@@ -1,0 +1,193 @@
+{
+  "_note": "Visuels d'EXEMPLE : remplacez-les avec scripts/importer_photos.py",
+  "albums": [
+    {
+      "slug": "set-settal-novembre-2026",
+      "titre": "Sét Séttal de novembre",
+      "description": "Album d'exemple en attendant les photos de l'activité.",
+      "date": "2026-11-21",
+      "programme": "SET_SETTAL",
+      "couverture": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-001.jpg",
+      "exemple": true,
+      "photos": [
+        {
+          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-001.jpg",
+          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-001.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Sét Séttal de novembre : visuel d'exemple 1",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-002.jpg",
+          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-002.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Sét Séttal de novembre : visuel d'exemple 2",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-003.jpg",
+          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-003.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Sét Séttal de novembre : visuel d'exemple 3",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/set-settal-novembre-2026/set-settal-novembre-2026-004.jpg",
+          "vignette": "assets/photos/set-settal-novembre-2026/v-set-settal-novembre-2026-004.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Sét Séttal de novembre : visuel d'exemple 4",
+          "credit": "PRODEV4",
+          "exemple": true
+        }
+      ]
+    },
+    {
+      "slug": "tournee-ecoq-2026",
+      "titre": "Tournée EcoQ à l'Unité 03",
+      "description": "Album d'exemple en attendant les photos de l'activité.",
+      "date": "2026-10-17",
+      "programme": "TOURNEE_ECOQ",
+      "couverture": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-001.jpg",
+      "exemple": true,
+      "photos": [
+        {
+          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-001.jpg",
+          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-001.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 1",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-002.jpg",
+          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-002.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 2",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-003.jpg",
+          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-003.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 3",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/tournee-ecoq-2026/tournee-ecoq-2026-004.jpg",
+          "vignette": "assets/photos/tournee-ecoq-2026/v-tournee-ecoq-2026-004.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Tournée EcoQ à l'Unité 03 : visuel d'exemple 4",
+          "credit": "PRODEV4",
+          "exemple": true
+        }
+      ]
+    },
+    {
+      "slug": "reunion-habitants-2026",
+      "titre": "Réunion des habitants",
+      "description": "Album d'exemple en attendant les photos de l'activité.",
+      "date": "2026-09-12",
+      "programme": null,
+      "couverture": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-001.jpg",
+      "exemple": true,
+      "photos": [
+        {
+          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-001.jpg",
+          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-001.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Réunion des habitants : visuel d'exemple 1",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-002.jpg",
+          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-002.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Réunion des habitants : visuel d'exemple 2",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-003.jpg",
+          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-003.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Réunion des habitants : visuel d'exemple 3",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/reunion-habitants-2026/reunion-habitants-2026-004.jpg",
+          "vignette": "assets/photos/reunion-habitants-2026/v-reunion-habitants-2026-004.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Réunion des habitants : visuel d'exemple 4",
+          "credit": "PRODEV4",
+          "exemple": true
+        }
+      ]
+    },
+    {
+      "slug": "toll-mi-premiers-bacs",
+      "titre": "Toll mi : premiers bacs potagers",
+      "description": "Album d'exemple en attendant les photos de l'activité.",
+      "date": "2026-08-30",
+      "programme": "TOLL_MI",
+      "couverture": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-001.jpg",
+      "exemple": true,
+      "photos": [
+        {
+          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-001.jpg",
+          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-001.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 1",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-002.jpg",
+          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-002.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 2",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-003.jpg",
+          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-003.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 3",
+          "credit": "PRODEV4",
+          "exemple": true
+        },
+        {
+          "fichier": "assets/photos/toll-mi-premiers-bacs/toll-mi-premiers-bacs-004.jpg",
+          "vignette": "assets/photos/toll-mi-premiers-bacs/v-toll-mi-premiers-bacs-004.jpg",
+          "largeur": 1200,
+          "hauteur": 900,
+          "legende": "Toll mi : premiers bacs potagers : visuel d'exemple 4",
+          "credit": "PRODEV4",
+          "exemple": true
+        }
+      ]
+    }
+  ]
+}

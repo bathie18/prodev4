@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Démarches | PRODEV4</title>
+<meta name="description" content="S'inscrire aux programmes PRODEV4 en ligne et s'orienter dans les démarches administratives courantes.">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+</head>
+<body data-page="demarches">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+
+<main id="contenu">
+  <div class="titre-page"><div class="conteneur"><div>
+    <h1>Démarches</h1>
+    <p>Inscrivez-vous aux programmes PRODEV4 en ligne et trouvez où vous adresser pour vos papiers.</p>
+  </div></div></div>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2>Avec PRODEV4</h2>
+        <p>Remplissez la demande en ligne : un membre de l'équipe vous recontacte. Gardez la référence pour suivre votre dossier.</p>
+      </div>
+      <div class="demarches-prodev4" id="demarches-prodev4"></div>
+    </div>
+  </section>
+
+  <section class="section section-sable">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2>Démarches administratives courantes</h2>
+        <p>Où aller, quelles pièces apporter : des fiches pour s'orienter avant de se déplacer.</p>
+      </div>
+      <p class="note-fictif" id="avertissement"><i data-lucide="info"></i><span></span></p>
+      <div id="fiches" style="margin-top:1.25rem"></div>
+      <p id="liens-officiels"></p>
+    </div>
+  </section>
+</main>
+
+<dialog class="modale" id="modale-demande" aria-labelledby="titre-demande">
+  <div class="modale-entete"><h2 id="titre-demande">Demande</h2>
+    <button class="fermer" data-fermer aria-label="Fermer"><i data-lucide="x"></i></button></div>
+  <div class="modale-corps">
+    <p id="demande-resume" class="aide"></p>
+    <div id="demande-pieces"></div>
+    <form id="form-demande" novalidate>
+      <div class="champs-2">
+        <label class="champ"><span>Nom et prénom</span><input id="d-nom" required maxlength="120" autocomplete="name"></label>
+        <label class="champ"><span>Téléphone</span><input id="d-tel" type="tel" required maxlength="30" autocomplete="tel"></label>
+      </div>
+      <div class="champs-2">
+        <label class="champ"><span>Quartier</span><select id="d-quart"><option value="parc_ass_04">Unité 04</option><option value="parc_ass_03">Unité 03</option><option value="">Autre</option></select></label>
+        <label class="champ"><span>N° de villa <em>(facultatif)</em></span><input id="d-villa" maxlength="20"></label>
+      </div>
+      <label class="champ" id="champ-nb"><span>Personnes dans le foyer</span><input id="d-nb" type="number" min="1" max="60" inputmode="numeric"></label>
+      <label class="champ"><span>Message <em>(facultatif)</em></span><textarea id="d-message" rows="3" maxlength="1500"></textarea></label>
+      <p class="aide">Ces informations sont réservées à l'équipe PRODEV4 et ne sont jamais publiées.</p>
+      <p class="erreur-form" id="erreur-demande" role="alert"></p>
+      <button class="bouton bouton-vert large" type="submit"><i data-lucide="send"></i>Envoyer la demande</button>
+    </form>
+    <div id="demande-ok" hidden class="recu" style="border:2px solid var(--vert-logo);background:var(--vert-pale);border-radius:8px;padding:1rem"></div>
+  </div>
+</dialog>
+
+<footer id="pied"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script>
+(async function () {
+  const P = window.PRODEV4, e = P.echapper;
+  const d = await P.demarches();
+  const FOYER = ["BOUTIQUE_SOLIDAIRE", "TICKET_SANTE", "KIT_SCOLAIRE"];
+
+  document.getElementById("demarches-prodev4").innerHTML = d.prodev4.map(x => `
+    <article class="carte-demarche">
+      <span class="pastille-icone"><i data-lucide="${x.icone}"></i></span>
+      <h3>${e(x.titre)}</h3>
+      <p>${e(x.resume)}</p>
+      <p><strong>Pour qui :</strong> ${e(x.pour_qui)}</p>
+      <button class="bouton bouton-contour petit" data-code="${x.code}">Faire la demande</button>
+    </article>`).join("");
+
+  const adm = d.administratif;
+  document.querySelector("#avertissement span").textContent = adm._avertissement;
+  const hote = (u) => { try { return new URL(u).hostname.replace("www.", ""); } catch (x) { return u; } };
+  document.getElementById("fiches").innerHTML = adm.fiches.map(f => `
+    <details class="fiche">
+      <summary><span class="pastille-icone"><i data-lucide="${f.icone}"></i></span>${e(f.titre)}<i data-lucide="chevron-down" class="chevron"></i></summary>
+      <div class="fiche-corps"><dl>
+        <dt>À quoi ça sert</dt><dd>${e(f.a_quoi_ca_sert)}</dd>
+        <dt>Où s'adresser</dt><dd>${e(f.ou)}</dd>
+        <dt>Pièces à apporter</dt><dd><ul>${f.pieces.map(p => `<li>${e(p)}</li>`).join("")}</ul></dd>
+        ${f.delais ? `<dt>Délais</dt><dd>${e(f.delais)}</dd>` : ""}
+        <dt>À vérifier</dt><dd>${e(f.a_verifier)}</dd>
+      </dl>
+      <p class="sources">Sources : ${f.sources.map(s => `<a href="${e(s)}" target="_blank" rel="noopener">${e(hote(s))}</a>`).join(", ")}</p></div>
+    </details>`).join("");
+  document.getElementById("liens-officiels").innerHTML = adm.liens.map(l => `<a class="bouton bouton-contour" href="${e(l.url)}" target="_blank" rel="noopener"><i data-lucide="external-link"></i>${e(l.titre)}</a>`).join(" ");
+  P.icones();
+
+  // ---------------- formulaire de demande
+  const modale = document.getElementById("modale-demande");
+  const form = document.getElementById("form-demande");
+  let code = null;
+  document.getElementById("demarches-prodev4").addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-code]"); if (!b) return;
+    code = b.dataset.code;
+    const x = d.prodev4.find(y => y.code === code);
+    document.getElementById("titre-demande").textContent = x.titre;
+    document.getElementById("demande-resume").textContent = x.resume + (x.delai ? " " + x.delai + "." : "");
+    document.getElementById("demande-pieces").innerHTML = x.pieces.length ? `<p><strong>À préparer :</strong> ${x.pieces.map(e).join(", ")}.</p>` : "";
+    document.getElementById("champ-nb").hidden = !FOYER.includes(code);
+    form.hidden = false; document.getElementById("demande-ok").hidden = true;
+    const s = P.session(); if (s) document.getElementById("d-nom").value ||= s.nom.replace(" (démo)", "");
+    modale.showModal();
+  });
+  modale.addEventListener("click", (ev) => { if (ev.target.closest("[data-fermer]") || ev.target === modale) modale.close(); });
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const err = document.getElementById("erreur-demande"); err.textContent = "";
+    const v = (id) => document.getElementById(id).value.trim();
+    if (v("d-nom").length < 2) return err.textContent = "Indiquez votre nom.";
+    if (v("d-tel").replace(/\D/g, "").length < 7) return err.textContent = "Indiquez un numéro de téléphone valide.";
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      const r = await P.envoyerDemande({ type_demande: code, nom: v("d-nom"), telephone: v("d-tel"), id_quart: v("d-quart") || null,
+        num_villa: v("d-villa") || null, nb_personnes: v("d-nb") ? +v("d-nb") : null, message: v("d-message") || null });
+      form.reset(); form.hidden = true;
+      const ok = document.getElementById("demande-ok");
+      ok.hidden = false;
+      ok.innerHTML = `<p>Demande envoyée. Votre référence : <strong>${e(r.reference)}</strong></p><p class="aide" style="margin:0">Un membre de l'équipe PRODEV4 vous recontacte. Avec un compte, vous suivez vos demandes dans votre espace.</p>`;
+    } catch (x) { err.textContent = x.message; }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte du quartier et signalements | PRODEV4</title>
-<meta name="description" content="Portail cartographique PRODEV4 : équipements, lieux et signalements des Unités 03 et 04 des Parcelles Assainies.">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Portail cartographique PRODEV4 : bâti, voirie, éclairage, réseaux, zones inondables, équipements et signalements des Unités 03 et 04 des Parcelles Assainies.">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -20,11 +20,11 @@
   <aside class="panneau" id="panneau" aria-label="Panneau de la carte">
     <div class="panneau-onglets" role="tablist">
       <button role="tab" aria-selected="true" data-vue="couches" id="tab-couches"><i data-lucide="layers"></i>Couches</button>
-      <button role="tab" aria-selected="false" data-vue="lieux" id="tab-lieux"><i data-lucide="list"></i>Lieux</button>
+      <button role="tab" aria-selected="false" data-vue="lieux" id="tab-lieux"><i data-lucide="search"></i>Lieux</button>
       <button role="tab" aria-selected="false" data-vue="signaler" id="tab-signaler"><i data-lucide="megaphone"></i>Signaler</button>
+      <button role="tab" aria-selected="false" data-vue="suivi" id="tab-suivi"><i data-lucide="list-checks"></i>Suivi</button>
     </div>
 
-    <!-- Couches -->
     <section class="vue" data-vue="couches" role="tabpanel" aria-labelledby="tab-couches">
       <h2>Couches du quartier</h2>
       <div id="mode-info" class="info-mode"></div>
@@ -32,35 +32,37 @@
       <h3>Fond de carte</h3>
       <div class="fonds" id="fonds">
         <label><input type="radio" name="fond" value="plan" checked> Plan (OpenStreetMap)</label>
+        <label><input type="radio" name="fond" value="clair"> Plan épuré</label>
         <label><input type="radio" name="fond" value="satellite"> Vue satellite</label>
       </div>
     </section>
 
-    <!-- Lieux -->
     <section class="vue" data-vue="lieux" role="tabpanel" aria-labelledby="tab-lieux" hidden>
-      <h2>Lieux et signalements</h2>
-      <label class="champ"><span>Rechercher</span>
-        <input type="search" id="recherche" placeholder="École, pharmacie, marché…" autocomplete="off"></label>
+      <h2>Rechercher un lieu</h2>
+      <label class="champ"><span>École, pharmacie, rue, arrêt, signalement…</span>
+        <input type="search" id="recherche" placeholder="Ex. : marché, PA4-12, lampadaire" autocomplete="off"></label>
       <ul class="liste-lieux" id="liste-lieux"></ul>
     </section>
 
-    <!-- Signaler -->
     <section class="vue" data-vue="signaler" role="tabpanel" aria-labelledby="tab-signaler" hidden>
       <h2>Signaler un problème</h2>
+      <div id="recu" class="recu" hidden></div>
       <ol class="etapes">
-        <li id="etape-lieu">
+        <li>
           <strong>Indiquez l'endroit</strong>
-          <p class="aide" id="aide-position">Touchez la carte à l'endroit du problème, ou utilisez votre position.</p>
+          <p class="aide">Touchez la carte à l'endroit du problème, ou utilisez votre position.</p>
           <button type="button" class="bouton bouton-contour petit" id="ma-position"><i data-lucide="locate-fixed"></i>Utiliser ma position</button>
           <p class="position-choisie" id="position-choisie" hidden></p>
         </li>
         <li>
           <strong>Décrivez le problème</strong>
           <form id="form-signalement" novalidate>
-            <label class="champ"><span>Type de problème</span>
-              <select id="sig-type" required></select></label>
+            <label class="champ"><span>Type de problème</span><select id="sig-type" required></select></label>
             <label class="champ"><span>Description</span>
-              <textarea id="sig-description" rows="4" required minlength="5" maxlength="2000" placeholder="Ex. : tas d'ordures devant la villa 312 depuis une semaine"></textarea></label>
+              <textarea id="sig-description" rows="3" required minlength="5" maxlength="2000" placeholder="Ex. : tas d'ordures devant la villa 312 depuis une semaine"></textarea></label>
+            <div class="champ"><span>Photos <em>(facultatif, 4 au maximum)</em></span>
+              <div class="photos-choix" id="sig-photos"></div>
+              <p class="aide">La position GPS contenue dans vos photos est supprimée avant l'envoi.</p></div>
             <label class="champ"><span>Repère ou adresse <em>(facultatif)</em></span>
               <input type="text" id="sig-adresse" maxlength="200" placeholder="Ex. : près de la pharmacie Chérif"></label>
             <details class="contact">
@@ -75,10 +77,21 @@
         </li>
       </ol>
     </section>
+
+    <section class="vue" data-vue="suivi" role="tabpanel" aria-labelledby="tab-suivi" hidden>
+      <h2>Suivre un signalement</h2>
+      <p class="aide">Saisissez la référence reçue après l'envoi (par exemple SIG-2026-00012).</p>
+      <form id="form-suivi">
+        <label class="champ"><span>Référence</span><input type="text" id="suivi-ref" required placeholder="SIG-…" autocomplete="off"></label>
+        <button class="bouton bouton-vert" type="submit"><i data-lucide="search"></i>Voir l'avancement</button>
+      </form>
+      <div class="suivi-resultat" id="suivi-resultat" aria-live="polite"></div>
+    </section>
   </aside>
 
   <div class="zone-carte">
     <div id="carte" role="application" aria-label="Carte interactive des Unités 03 et 04"></div>
+    <p class="bandeau-fictif" id="bandeau-fictif" hidden><i data-lucide="flask-conical"></i>Référentiel urbain : données fictives à collecter</p>
     <button class="bouton bouton-signaler flottant" id="btn-signaler-flottant"><i data-lucide="megaphone"></i>Signaler</button>
   </div>
 </main>

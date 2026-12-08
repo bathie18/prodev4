@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Génère database/06_donnees_initiales.sql à partir des fichiers du dossier data/
+Génère database/07_donnees_initiales.sql à partir des fichiers du dossier data/
 (source unique pour le site web et la base) :
   - limites_quartiers.geojson  -> geo.commune, geo.quartier, geo.zone_intervention
   - points_remarquables.geojson -> geo.equipement
@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-OUT = ROOT / "database" / "06_donnees_initiales.sql"
+OUT = ROOT / "database" / "07_donnees_initiales.sql"
 
 
 def q(v):
@@ -87,6 +87,44 @@ for e in evts:
         "INSERT INTO citoyen.evenement (slug, titre, code_prog, categorie, date_debut, date_fin, lieu, resume, geom) VALUES "
         f"({q(e['slug'])}, {q(e['titre'])}, {q(e.get('code_prog'))}, {q(e['categorie'])}, {q(e['date_debut'])}, "
         f"{q(e.get('date_fin'))}, {q(e.get('lieu'))}, {q(e.get('resume'))}, {geom});")
+
+lines.append("")
+
+# Petites annonces de démonstration (publiées)
+ann = json.loads((DATA / "annonces.json").read_text())["annonces"]
+for a in ann:
+    lines.append(
+        "INSERT INTO citoyen.annonce (reference, type_annonce, rubrique, titre, description, prix_fcfa, prix_negociable, etat_article, "
+        "nom_contact, telephone, whatsapp, adresse, horaires, statut) VALUES "
+        f"({q(a['reference'])}, {q(a['type_annonce'])}, {q(a['rubrique'])}, {q(a['titre'])}, {q(a['description'])}, "
+        f"{q(a.get('prix_fcfa'))}, {q(a.get('prix_negociable', False))}, {q(a.get('etat_article'))}, {q(a['nom_contact'])}, "
+        f"{q(a['telephone'])}, {q(a.get('whatsapp', True))}, {q(a.get('adresse'))}, {q(a.get('horaires'))}, 'PUBLIEE');")
+lines.append("")
+
+# Photothèque
+pht = json.loads((DATA / "phototheque.json").read_text())["albums"]
+for i, a in enumerate(pht, 1):
+    lines.append(
+        "INSERT INTO citoyen.album (slug, titre, description, date_album, code_prog, couverture, ordre) VALUES "
+        f"({q(a['slug'])}, {q(a['titre'])}, {q(a.get('description'))}, {q(a.get('date'))}, {q(a.get('programme'))}, {q(a.get('couverture'))}, {i});")
+    for j, ph in enumerate(a["photos"], 1):
+        lines.append(
+            "INSERT INTO citoyen.photo (album, fichier, vignette, legende, credit, largeur, hauteur, ordre) VALUES "
+            f"({q(a['slug'])}, {q(ph['fichier'])}, {q(ph.get('vignette'))}, {q(ph.get('legende'))}, {q(ph.get('credit'))}, "
+            f"{q(ph.get('largeur'))}, {q(ph.get('hauteur'))}, {j});")
+lines.append("")
+
+# Signalements d'exemple
+sig = json.loads((DATA / "signalements_demo.geojson").read_text())["features"]
+for f in sig:
+    p = f["properties"]
+    lon, lat = f["geometry"]["coordinates"]
+    lines.append(
+        "INSERT INTO citoyen.signalement (reference, type_sig, titre, description, statut, commentaire_moderation, nb_soutiens, "
+        "date_creation, date_resolution, source, geom) VALUES "
+        f"({q(p['reference'])}, {q(p['type_sig'])}, {q(p['titre'])}, {q(p['description'])}, {q(p['statut'])}, "
+        f"{q(p.get('commentaire_moderation'))}, {p['nb_soutiens']}, {q(p['date_creation'])}, {q(p.get('date_resolution'))}, "
+        f"'TERRAIN', ST_SetSRID(ST_MakePoint({lon},{lat}),4326));")
 
 lines += ["", "COMMIT;", ""]
 OUT.write_text("\n".join(lines), encoding="utf-8")

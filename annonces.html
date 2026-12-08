@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petites annonces du quartier | PRODEV4</title>
+<meta name="description" content="Petites annonces des habitants des Parcelles Assainies : commerces du quartier, articles à vendre, services.">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+</head>
+<body data-page="annonces">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+
+<main id="contenu">
+  <div class="titre-page"><div class="conteneur">
+    <div>
+      <h1>Petites annonces</h1>
+      <p>Les commerces du quartier, les bonnes affaires entre voisins et les services de proximité.</p>
+    </div>
+    <button class="bouton bouton-jaune" id="btn-publier"><i data-lucide="plus"></i>Publier une annonce</button>
+  </div></div>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="conteneur">
+      <div class="annonces-barre">
+        <fieldset class="filtres" id="filtre-type" style="margin:0"><legend class="visuellement-cache">Type d'annonce</legend>
+          <button type="button" class="puce" data-v="" aria-pressed="true">Toutes</button>
+          <button type="button" class="puce" data-v="COMMERCE" aria-pressed="false"><i data-lucide="store"></i>Commerces</button>
+          <button type="button" class="puce" data-v="VENTE" aria-pressed="false"><i data-lucide="tag"></i>À vendre</button>
+          <button type="button" class="puce" data-v="SERVICE" aria-pressed="false"><i data-lucide="hand-helping"></i>Services</button>
+        </fieldset>
+        <label class="champ recherche"><span class="visuellement-cache">Rechercher une annonce</span>
+          <input type="search" id="recherche" placeholder="Rechercher : couture, frigo, cours…"></label>
+      </div>
+      <p id="compte" class="aide" aria-live="polite"></p>
+      <div class="grille-annonces" id="annonces"></div>
+      <p class="note-fictif" id="note-exemples" hidden><i data-lucide="flask-conical"></i>Les annonces marquées « Exemple » sont fictives et servent à la démonstration.</p>
+    </div>
+  </section>
+</main>
+
+<dialog class="modale" id="modale-publier" aria-labelledby="titre-publier">
+  <div class="modale-entete"><h2 id="titre-publier">Publier une annonce</h2>
+    <button class="fermer" data-fermer aria-label="Fermer"><i data-lucide="x"></i></button></div>
+  <div class="modale-corps">
+    <div id="besoin-connexion" hidden>
+      <p>Pour publier, connectez-vous à votre compte résident. Cela permet à l'équipe PRODEV4 de vérifier les annonces et d'éviter les abus.</p>
+      <a class="bouton bouton-vert" href="connexion.html?retour=annonces.html">Se connecter ou créer un compte</a>
+    </div>
+    <form id="form-annonce" novalidate>
+      <fieldset class="filtres" id="choix-type"><legend>Que souhaitez-vous publier ?</legend>
+        <button type="button" class="puce" data-v="COMMERCE" aria-pressed="true"><i data-lucide="store"></i>Faire connaître mon commerce</button>
+        <button type="button" class="puce" data-v="VENTE" aria-pressed="false"><i data-lucide="tag"></i>Vendre un article</button>
+        <button type="button" class="puce" data-v="SERVICE" aria-pressed="false"><i data-lucide="hand-helping"></i>Proposer un service</button>
+      </fieldset>
+      <label class="champ"><span>Titre</span><input id="a-titre" maxlength="90" required placeholder="Ex. : Couture sur mesure, réfrigérateur 250 L…"></label>
+      <div class="champs-2">
+        <label class="champ"><span>Rubrique</span><select id="a-rubrique"></select></label>
+        <label class="champ" data-pour="VENTE SERVICE"><span>Prix en FCFA <em id="prix-facultatif">(facultatif)</em></span><input id="a-prix" type="number" min="0" step="500" inputmode="numeric"></label>
+      </div>
+      <div class="champs-2" data-pour="VENTE">
+        <label class="champ"><span>État de l'article</span><select id="a-etat">
+          <option value="NEUF">Neuf</option><option value="TRES_BON">Très bon état</option><option value="BON" selected>Bon état</option><option value="USAGE">Usagé</option></select></label>
+        <label class="case" style="margin-top:2rem"><input type="checkbox" id="a-nego"> Prix négociable</label>
+      </div>
+      <label class="champ"><span>Description</span><textarea id="a-description" rows="4" maxlength="1500" required placeholder="Décrivez ce que vous proposez, l'état, les conditions…"></textarea></label>
+      <div class="champ"><span>Photos <em>(facultatif, 4 au maximum)</em></span><div class="photos-choix" id="a-photos"></div></div>
+      <div class="champs-2">
+        <label class="champ"><span>Nom affiché</span><input id="a-nom" maxlength="80" required autocomplete="given-name"></label>
+        <label class="champ"><span>Téléphone</span><input id="a-tel" type="tel" maxlength="30" required autocomplete="tel"></label>
+      </div>
+      <label class="case"><input type="checkbox" id="a-whatsapp" checked> Joignable sur WhatsApp</label>
+      <div class="champs-2">
+        <label class="champ"><span>Adresse ou repère <em>(facultatif)</em></span><input id="a-adresse" maxlength="120" placeholder="Ex. : Villa 214, Unité 04"></label>
+        <label class="champ" data-pour="COMMERCE SERVICE"><span>Horaires <em>(facultatif)</em></span><input id="a-horaires" maxlength="120" placeholder="Ex. : 8 h - 20 h, sauf dimanche"></label>
+      </div>
+      <p class="aide">Votre annonce sera visible après validation par l'équipe PRODEV4 et restera en ligne 30 jours. Votre numéro de téléphone sera affiché publiquement.</p>
+      <p class="erreur-form" id="erreur-annonce" role="alert"></p>
+      <button class="bouton bouton-vert large" type="submit"><i data-lucide="send"></i>Envoyer pour validation</button>
+    </form>
+  </div>
+</dialog>
+
+<footer id="pied"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script>
+(async function () {
+  const P = window.PRODEV4, e = P.echapper;
+  const ICONES = { ALIMENTATION: "croissant", MODE_BEAUTE: "shirt", MAISON: "sofa", ELECTRONIQUE: "smartphone", VEHICULES: "bike", SCOLAIRE: "book-open",
+    ARTISANAT: "hammer", RESTAURATION: "utensils", SERVICES: "hand-helping", AUTRE: "package" };
+  const TYPES = { COMMERCE: "Commerce", VENTE: "À vendre", SERVICE: "Service", RECHERCHE: "Recherche" };
+  const ETATS = { NEUF: "Neuf", TRES_BON: "Très bon état", BON: "Bon état", USAGE: "Usagé" };
+  const [annonces, rubriques] = await Promise.all([P.annonces(), P.rubriques()]);
+  let filtre = "";
+
+  const tel = (t) => String(t || "").replace(/\D/g, "");
+  const wa = (t) => { const n = tel(t); return "https://wa.me/" + (n.length === 9 ? "221" + n : n); };
+
+  function carte(a) {
+    const photo = (a.photos || [])[0];
+    return `<article class="annonce">
+      <div class="annonce-visuel">${photo ? `<img src="${e(photo)}" alt="" loading="lazy">` : `<i data-lucide="${ICONES[a.rubrique] || "package"}"></i>`}
+        <span class="etiquette type type-${a.type_annonce}">${TYPES[a.type_annonce]}</span></div>
+      <div class="annonce-corps">
+        <h3>${e(a.titre)}${a.exemple ? '<span class="badge-exemple">Exemple</span>' : ""}</h3>
+        ${a.prix_fcfa != null ? `<div class="prix">${P.fcfa(a.prix_fcfa)} ${a.prix_negociable ? "<small>à débattre</small>" : ""}${a.type_annonce === "SERVICE" ? " <small>indicatif</small>" : ""}</div>` : ""}
+        <p>${e(a.description)}</p>
+        ${a.etat_article ? `<p><strong>${ETATS[a.etat_article]}</strong></p>` : ""}
+        ${a.adresse ? `<span class="lieu"><i data-lucide="map-pin"></i>${e(a.adresse)}</span>` : ""}
+        ${a.horaires ? `<span class="lieu"><i data-lucide="clock"></i>${e(a.horaires)}</span>` : ""}
+        <span class="lieu"><i data-lucide="user-round"></i>${e(a.nom_contact)}, ${P.dateCourte(a.date_publication || a.date_creation)}</span>
+        <div class="annonce-contact">
+          <a class="bouton bouton-contour" href="tel:${tel(a.telephone)}"><i data-lucide="phone"></i>Appeler</a>
+          ${a.whatsapp ? `<a class="bouton bouton-whatsapp" href="${wa(a.telephone)}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a>` : ""}
+        </div>
+      </div></article>`;
+  }
+  function rendre() {
+    const q = document.getElementById("recherche").value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+    const liste = annonces.filter(a => (!filtre || a.type_annonce === filtre) &&
+      (a.titre + " " + a.description + " " + (rubriques[a.rubrique] || "")).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().includes(q));
+    document.getElementById("annonces").innerHTML = liste.length ? liste.map(carte).join("")
+      : `<p class="vide" style="grid-column:1/-1">Aucune annonce ne correspond. Changez de filtre, ou publiez la première !</p>`;
+    document.getElementById("compte").textContent = liste.length + " annonce" + (liste.length > 1 ? "s" : "");
+    document.getElementById("note-exemples").hidden = !liste.some(a => a.exemple);
+    P.icones();
+  }
+  document.getElementById("filtre-type").addEventListener("click", (ev) => {
+    const b = ev.target.closest(".puce"); if (!b) return;
+    document.querySelectorAll("#filtre-type .puce").forEach(x => x.setAttribute("aria-pressed", x === b));
+    filtre = b.dataset.v; rendre();
+  });
+  document.getElementById("recherche").addEventListener("input", rendre);
+  rendre();
+
+  // ---------------- publication
+  const modale = document.getElementById("modale-publier");
+  const form = document.getElementById("form-annonce");
+  let type = "COMMERCE", photos = null;
+  document.getElementById("a-rubrique").innerHTML = Object.entries(rubriques).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  function majType() {
+    document.querySelectorAll("#choix-type .puce").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === type));
+    form.querySelectorAll("[data-pour]").forEach(el => el.hidden = !el.dataset.pour.split(" ").includes(type));
+    document.getElementById("prix-facultatif").hidden = type === "VENTE";
+  }
+  document.getElementById("choix-type").addEventListener("click", (ev) => { const b = ev.target.closest(".puce"); if (b) { type = b.dataset.v; majType(); } });
+  document.getElementById("btn-publier").addEventListener("click", () => {
+    const s = P.session();
+    const ok = !P.connecte || (s && P.peut("annonce.creer"));
+    document.getElementById("besoin-connexion").hidden = ok;
+    form.hidden = !ok;
+    if (ok && !photos) photos = P.selecteurPhotos(document.getElementById("a-photos"));
+    if (s) document.getElementById("a-nom").value ||= s.nom.replace(" (démo)", "").split(" ")[0];
+    majType(); modale.showModal(); P.icones();
+  });
+  modale.addEventListener("click", (ev) => { if (ev.target.closest("[data-fermer]") || ev.target === modale) modale.close(); });
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const err = document.getElementById("erreur-annonce"); err.textContent = "";
+    const v = (id) => document.getElementById(id).value.trim();
+    const prix = v("a-prix") === "" ? null : Math.round(+v("a-prix"));
+    if (v("a-titre").length < 4) return err.textContent = "Donnez un titre d'au moins 4 caractères.";
+    if (v("a-description").length < 10) return err.textContent = "Ajoutez une description d'au moins 10 caractères.";
+    if (type === "VENTE" && prix == null) return err.textContent = "Indiquez le prix de l'article.";
+    if (!v("a-nom") || tel(v("a-tel")).length < 7) return err.textContent = "Indiquez votre nom et un numéro de téléphone valide.";
+    const btn = form.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      const r = await P.publierAnnonce({ type_annonce: type, rubrique: v("a-rubrique"), titre: v("a-titre"), description: v("a-description"),
+        prix_fcfa: ["VENTE", "SERVICE"].includes(type) ? prix : null, prix_negociable: type === "VENTE" && document.getElementById("a-nego").checked,
+        etat_article: type === "VENTE" ? v("a-etat") : null, nom_contact: v("a-nom"), telephone: v("a-tel"),
+        whatsapp: document.getElementById("a-whatsapp").checked, adresse: v("a-adresse") || null,
+        horaires: type !== "VENTE" ? (v("a-horaires") || null) : null, photos: photos.valeurs() });
+      modale.close(); form.reset(); photos.vider();
+      P.toast(`Annonce ${r.reference} envoyée. Elle sera visible après validation par l'équipe PRODEV4.`);
+    } catch (x) { err.textContent = x.message; }
+    finally { btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

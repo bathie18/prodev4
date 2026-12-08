@@ -171,3 +171,137 @@ CREATE TABLE citoyen.programme_partenaire (
   role      text,
   PRIMARY KEY (code_prog, id_part)
 );
+
+-- =====================================================================
+-- V2 - Petites annonces, photothèque, demandes en ligne, journal Qsafe
+-- =====================================================================
+
+-- ---------------------------------------------------------------------
+-- Petites annonces (commerces du quartier, articles à vendre, services)
+-- ---------------------------------------------------------------------
+CREATE TABLE citoyen.annonce (
+  id_annonce     uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  reference      text UNIQUE,
+  type_annonce   text NOT NULL CHECK (type_annonce IN ('COMMERCE','VENTE','SERVICE','RECHERCHE')),
+  rubrique       text NOT NULL CHECK (rubrique IN ('ALIMENTATION','MODE_BEAUTE','MAISON','ELECTRONIQUE','VEHICULES','SCOLAIRE','ARTISANAT','RESTAURATION','SERVICES','AUTRE')),
+  titre          text NOT NULL CHECK (length(titre) BETWEEN 4 AND 90),
+  description    text NOT NULL CHECK (length(description) BETWEEN 10 AND 1500),
+  prix_fcfa      integer CHECK (prix_fcfa >= 0),
+  prix_negociable boolean DEFAULT false,
+  etat_article   text CHECK (etat_article IN ('NEUF','TRES_BON','BON','USAGE')),
+  nom_contact    text NOT NULL,
+  telephone      text NOT NULL,
+  whatsapp       boolean DEFAULT true,
+  adresse        text,                              -- ex. 'Villa 312, Unité 04'
+  horaires       text,                              -- commerces
+  photos         text[] DEFAULT '{}',
+  id_auteur      uuid,                              -- auth.utilisateur (FK ajoutée en 05)
+  statut         text NOT NULL DEFAULT 'EN_ATTENTE' CHECK (statut IN ('EN_ATTENTE','PUBLIEE','REFUSEE','EXPIREE','VENDUE','RETIREE')),
+  motif_refus    text,
+  nb_vues        integer NOT NULL DEFAULT 0,
+  date_creation  timestamptz NOT NULL DEFAULT now(),
+  date_publication timestamptz,
+  date_expiration  date,
+  geom           geometry(Point,4326),              -- facultatif (commerce)
+  CHECK (type_annonce <> 'VENTE' OR prix_fcfa IS NOT NULL)
+);
+CREATE INDEX ON citoyen.annonce (statut, type_annonce);
+CREATE SEQUENCE citoyen.annonce_num;
+
+CREATE OR REPLACE FUNCTION citoyen.annonce_avant() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF TG_OP = 'INSERT' AND NEW.reference IS NULL THEN
+    NEW.reference := 'ANN-' || to_char(now(),'YYYY') || '-' || lpad(nextval('citoyen.annonce_num')::text, 5, '0');
+  END IF;
+  IF NEW.statut = 'PUBLIEE' AND (TG_OP = 'INSERT' OR OLD.statut <> 'PUBLIEE') THEN
+    NEW.date_publication := now();
+    NEW.date_expiration  := coalesce(NEW.date_expiration, current_date + 30);   -- 30 jours de parution
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER trg_annonce BEFORE INSERT OR UPDATE ON citoyen.annonce
+  FOR EACH ROW EXECUTE FUNCTION citoyen.annonce_avant();
+
+-- ---------------------------------------------------------------------
+-- Photothèque
+-- ---------------------------------------------------------------------
+CREATE TABLE citoyen.album (
+  slug         text PRIMARY KEY,
+  titre        text NOT NULL,
+  description  text,
+  date_album   date,
+  code_prog    text REFERENCES citoyen.programme,
+  id_evt       bigint REFERENCES citoyen.evenement ON DELETE SET NULL,
+  couverture   text,
+  publie       boolean NOT NULL DEFAULT true,
+  ordre        smallint
+);
+CREATE TABLE citoyen.photo (
+  id_photo     bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  album        text NOT NULL REFERENCES citoyen.album ON DELETE CASCADE,
+  fichier      text NOT NULL,                       -- chemin de l'image
+  vignette     text,
+  legende      text,
+  credit       text,
+  date_prise   date,
+  largeur      integer,
+  hauteur      integer,
+  ordre        smallint,
+  publie       boolean NOT NULL DEFAULT true,
+  consentement_image boolean NOT NULL DEFAULT true,  -- droit à l'image des personnes visibles
+  geom         geometry(Point,4326)
+);
+
+-- ---------------------------------------------------------------------
+-- Demandes en ligne (démarches PRODEV4) : données personnelles, non publiques
+-- ---------------------------------------------------------------------
+CREATE TABLE citoyen.demande (
+  id_demande   uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  reference    text UNIQUE,
+  type_demande text NOT NULL CHECK (type_demande IN ('BOUTIQUE_SOLIDAIRE','TICKET_SANTE','KIT_SCOLAIRE','QHEALTH','INCLUSION_NUMERIQUE','TOLL_MI','BRADERIE_EXPOSANT','BENEVOLAT','DON','PARTENARIAT','AUTRE')),
+  nom          text NOT NULL,
+  telephone    text NOT NULL,
+  email        text,
+  id_quart     text REFERENCES geo.quartier,
+  num_villa    text,
+  nb_personnes smallint,
+  message      text,
+  id_auteur    uuid,
+  statut       text NOT NULL DEFAULT 'RECUE' CHECK (statut IN ('RECUE','EN_COURS','ACCEPTEE','REFUSEE','CLOSE')),
+  reponse      text,
+  traite_par   uuid,
+  date_creation timestamptz NOT NULL DEFAULT now(),
+  date_modif   timestamptz DEFAULT now()
+);
+CREATE SEQUENCE citoyen.demande_num;
+CREATE OR REPLACE FUNCTION citoyen.demande_avant() RETURNS trigger
+LANGUAGE plpgsql AS $$
+BEGIN
+  IF NEW.reference IS NULL THEN
+    NEW.reference := 'DEM-' || to_char(now(),'YYYY') || '-' || lpad(nextval('citoyen.demande_num')::text, 5, '0');
+  END IF;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER trg_demande BEFORE INSERT ON citoyen.demande FOR EACH ROW EXECUTE FUNCTION citoyen.demande_avant();
+
+-- ---------------------------------------------------------------------
+-- Journal de supervision Qsafe (incidents, rondes)
+-- ---------------------------------------------------------------------
+CREATE TABLE citoyen.incident_securite (
+  id_incident  bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  date_evt     timestamptz NOT NULL DEFAULT now(),
+  nature       text NOT NULL CHECK (nature IN ('RONDE','VOL','AGRESSION','RIXE','INCENDIE','ACCIDENT','VANDALISME','PANNE_CAMERA','AUTRE')),
+  gravite      smallint NOT NULL DEFAULT 1 CHECK (gravite BETWEEN 1 AND 3),
+  description  text NOT NULL,
+  id_camera    bigint REFERENCES geo.camera ON DELETE SET NULL,
+  suite_donnee text CHECK (suite_donnee IN ('AUCUNE','POLICE_PREVENUE','POMPIERS_PREVENUS','SAMU_PREVENU','MAIRIE_PREVENUE','RESOLU_SUR_PLACE')),
+  operateur    uuid,
+  geom         geometry(Point,4326)
+);
+CREATE INDEX ON citoyen.incident_securite (date_evt DESC);
+
+-- signalement : plusieurs photos possibles
+ALTER TABLE citoyen.signalement ADD COLUMN photos text[] DEFAULT '{}';
+ALTER TABLE citoyen.signalement ADD COLUMN id_auteur uuid;
+ALTER TABLE citoyen.signalement ADD COLUMN traite_par uuid;

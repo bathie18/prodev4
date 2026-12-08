@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+media/
+photos_a_importer/
