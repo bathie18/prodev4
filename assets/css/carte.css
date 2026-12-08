@@ -1,0 +1,85 @@
+/* PRODEV4 - portail cartographique */
+.page-carte { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.portail { flex: 1; display: grid; grid-template-columns: 360px 1fr; min-height: 0; }
+.panneau { background: var(--blanc); border-right: 1px solid var(--trait); display: flex; flex-direction: column; min-height: 0; }
+.panneau-onglets { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--trait); }
+.panneau-onglets button { display: flex; flex-direction: column; align-items: center; gap: .2rem; padding: .7rem .25rem; border: 0; background: none; font: 700 .9rem var(--texte); color: var(--gris); cursor: pointer; border-bottom: 3px solid transparent; }
+.panneau-onglets button svg { width: 1.3rem; height: 1.3rem; }
+.panneau-onglets button[aria-selected="true"] { color: var(--indigo); border-bottom-color: var(--jaune); }
+.panneau-onglets button[data-vue="signaler"][aria-selected="true"] { color: var(--magenta); border-bottom-color: var(--magenta); }
+.vue { overflow-y: auto; padding: 1.25rem; flex: 1; }
+.vue h2 { font-size: 1.4rem; }
+.vue h3 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+.info-mode { font-size: .9rem; background: var(--beton); padding: .7rem .85rem; border-radius: var(--rayon); margin-bottom: 1rem; }
+
+.groupe-couches { margin: 0 0 1rem; }
+.groupe-couches > p { font-weight: 700; color: var(--gris); font-size: .9rem; margin: 1rem 0 .3rem; }
+.couche { display: grid; grid-template-columns: auto 1.4rem 1fr auto; align-items: center; gap: .55rem; padding: .45rem 0; border-bottom: 1px solid var(--beton); cursor: pointer; }
+.couche input { width: 1.1rem; height: 1.1rem; accent-color: var(--indigo); margin: 0; }
+.couche .symbole { width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--trait); }
+.couche .symbole.surface { border-radius: 3px; }
+.couche .symbole.ligne { height: .3rem; border-radius: 2px; border: 0; box-shadow: none; }
+.couche .nb { font-size: .85rem; color: var(--gris); font-variant-numeric: tabular-nums; }
+.couche.indisponible { color: #8A8CA0; cursor: default; }
+.couche.indisponible .nb { font-style: italic; }
+.legende-types { list-style: none; padding: 0 0 0 2.2rem; margin: .2rem 0 .5rem; font-size: .88rem; display: grid; gap: .15rem; }
+.legende-types li { display: flex; align-items: center; gap: .45rem; }
+.legende-types span { width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
+.fonds { display: grid; gap: .35rem; }
+
+.champ { display: block; margin-bottom: .9rem; }
+.champ > span { display: block; font-weight: 700; font-size: .95rem; margin-bottom: .3rem; }
+.champ em { font-weight: 400; color: var(--gris); font-style: normal; }
+.champ input, .champ select, .champ textarea { width: 100%; font: inherit; padding: .6rem .7rem; border: 2px solid var(--trait); border-radius: var(--rayon); background: var(--blanc); color: var(--encre); }
+.champ input:focus, .champ select:focus, .champ textarea:focus { border-color: var(--indigo); outline: none; box-shadow: 0 0 0 3px rgba(245,197,24,.6); }
+.champ [aria-invalid="true"] { border-color: var(--magenta); }
+.etapes { padding-left: 1.3rem; margin: 0; }
+.etapes > li { margin-bottom: 1.25rem; }
+.etapes > li::marker { font-family: var(--titre); font-weight: 800; color: var(--magenta); }
+.etapes > li > strong { display: block; margin-bottom: .35rem; }
+.aide { font-size: .92rem; color: var(--gris); margin-bottom: .6rem; }
+.position-choisie { font-size: .92rem; background: #FCE4EE; color: #7d1440; padding: .5rem .7rem; border-radius: var(--rayon); margin-top: .6rem; }
+.bouton.petit { padding: .45rem .8rem; font-size: .93rem; }
+.bouton.large { width: 100%; justify-content: center; }
+.contact { margin-bottom: 1rem; }
+.contact summary { cursor: pointer; font-weight: 700; margin-bottom: .6rem; }
+.contact summary em { font-weight: 400; font-style: normal; color: var(--gris); }
+.erreur-form { color: var(--magenta); font-weight: 700; font-size: .95rem; min-height: 0; margin: 0 0 .6rem; }
+.erreur-form:empty { display: none; }
+
+.liste-lieux { list-style: none; padding: 0; margin: 0; }
+.liste-lieux button { width: 100%; text-align: left; display: grid; grid-template-columns: .8rem 1fr; gap: .6rem; align-items: baseline; background: none; border: 0; border-bottom: 1px solid var(--beton); padding: .6rem .25rem; font: inherit; color: var(--encre); cursor: pointer; }
+.liste-lieux button:hover { background: var(--beton); }
+.liste-lieux .pt { width: .8rem; height: .8rem; border-radius: 50%; }
+.liste-lieux small { display: block; color: var(--gris); }
+
+.zone-carte { position: relative; min-height: 0; }
+#carte { position: absolute; inset: 0; background: #e8e6ee; }
+#carte.mode-pointage { cursor: crosshair; }
+.flottant { position: absolute; z-index: 800; right: 1rem; bottom: 1.5rem; box-shadow: 0 6px 18px rgba(22,24,43,.3); display: none; }
+
+/* Marqueurs */
+.marqueur { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.marqueur svg { width: 16px; height: 16px; }
+.marqueur.sig { border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.marqueur.sig svg { transform: rotate(45deg); }
+.marqueur.evt { background: var(--indigo); border-radius: 6px; }
+.marqueur.nouveau { width: 34px; height: 34px; background: var(--magenta); animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 10px rgba(184,35,90,.25); } }
+@media (prefers-reduced-motion: reduce) { .marqueur.nouveau { animation: none; } }
+
+.leaflet-popup-content { font-family: var(--texte); font-size: .97rem; line-height: 1.45; margin: .9rem 1rem; }
+.leaflet-popup-content h3 { font-family: var(--titre); font-size: 1.12rem; margin: 0 0 .3rem; }
+.leaflet-popup-content p { margin: 0 0 .35rem; }
+.popup-meta { font-size: .85rem; color: var(--gris); }
+.popup-statut { display: inline-block; font-size: .8rem; font-weight: 700; padding: .05rem .45rem; border-radius: 4px; background: var(--beton); }
+.leaflet-container a.leaflet-popup-close-button { width: 28px; height: 28px; font-size: 22px; }
+.leaflet-control-attribution { font-size: 11px; }
+
+@media (max-width: 860px) {
+  .portail { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .zone-carte { grid-row: 1; }
+  .panneau { grid-row: 2; max-height: 48dvh; border-right: 0; border-top: 1px solid var(--trait); box-shadow: 0 -6px 18px rgba(22,24,43,.1); }
+  .panneau.replie .vue { display: none; }
+  .flottant { display: inline-flex; bottom: 2.2rem; }
+}

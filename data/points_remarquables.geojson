@@ -1,0 +1,97 @@
+{
+ "type": "FeatureCollection",
+ "name": "points_remarquables",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 1,
+    "nom": "Groupe Scolaire Sileye Guissé",
+    "categorie": "enseignement",
+    "type": "École",
+    "residu_m": 0.4
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.4243671,
+     14.7645007
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 2,
+    "nom": "Ecole PAZ unité 04",
+    "categorie": "enseignement",
+    "type": "École",
+    "residu_m": 6.3
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.4215875,
+     14.7649956
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 3,
+    "nom": "Chez Cris Serras",
+    "categorie": "lieu_vie",
+    "type": "Lieu de vie / commerce",
+    "residu_m": null
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.4194962,
+     14.7648507
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 4,
+    "nom": "Pharmacie Chérif",
+    "categorie": "sante",
+    "type": "Pharmacie",
+    "residu_m": 5.1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.4207961,
+     14.7662867
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 5,
+    "nom": "Marché U3",
+    "categorie": "marche",
+    "type": "Marché",
+    "residu_m": 2.4
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -17.4244573,
+     14.7657208
+    ]
+   }
+  }
+ ]
+}

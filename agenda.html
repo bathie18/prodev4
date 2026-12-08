@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agenda | PRODEV4</title>
+<meta name="description" content="Les rendez-vous passés et à venir de PRODEV4 aux Parcelles Assainies.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+</head>
+<body data-page="agenda">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+
+<main id="contenu">
+  <div class="titre-page"><div class="conteneur">
+    <h1>Agenda</h1>
+    <p>Les rendez-vous du quartier : ce qui arrive, et ce que nous avons fait ensemble.</p>
+  </div></div>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="agenda-entete">
+        <div class="onglets" role="tablist" aria-label="Période">
+          <button role="tab" id="onglet-avenir" aria-selected="true" aria-controls="liste-agenda">À venir</button>
+          <button role="tab" id="onglet-passe" aria-selected="false" aria-controls="liste-agenda">Passés</button>
+        </div>
+        <label>Programme
+          <select id="filtre-programme" style="font:inherit;padding:.45rem;border-radius:6px;border:2px solid var(--trait);margin-left:.4rem">
+            <option value="">Tous les programmes</option>
+          </select>
+        </label>
+      </div>
+      <div id="liste-agenda" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="pied"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script>
+(async function () {
+  const P = window.PRODEV4, e = P.echapper;
+  const [evts, { programmes }] = await Promise.all([P.evenements(), P.programmes()]);
+  const nomsProg = Object.fromEntries(programmes.map(p => [p.code, p.nom]));
+  const maintenant = Date.now();
+  evts.forEach(x => x.passe = new Date(x.date_fin || x.date_debut).getTime() < maintenant);
+
+  const sel = document.getElementById("filtre-programme");
+  [...new Set(evts.map(x => x.code_prog).filter(Boolean))].forEach(c => sel.add(new Option(nomsProg[c] || c, c)));
+
+  let periode = "avenir";
+  // un lien vers un événement passé ouvre l'onglet correspondant
+  const cible = evts.find(x => "#" + x.slug === location.hash);
+  if (cible && cible.passe) periode = "passe";
+
+  function rendre() {
+    document.getElementById("onglet-avenir").setAttribute("aria-selected", periode === "avenir");
+    document.getElementById("onglet-passe").setAttribute("aria-selected", periode === "passe");
+    const liste = evts.filter(x => (periode === "passe") === x.passe && (!sel.value || x.code_prog === sel.value))
+      .sort((a, b) => (periode === "passe" ? -1 : 1) * (new Date(a.date_debut) - new Date(b.date_debut)));
+    const zone = document.getElementById("liste-agenda");
+    if (!liste.length) {
+      zone.innerHTML = `<p class="vide">${periode === "avenir" ? "Aucun rendez-vous à venir pour ce choix. Consultez les événements passés ou un autre programme." : "Aucun événement passé pour ce choix."}</p>`;
+      return;
+    }
+    const groupes = {};
+    liste.forEach(x => (groupes[P.moisAnnee(x.date_debut)] = groupes[P.moisAnnee(x.date_debut)] || []).push(x));
+    zone.innerHTML = Object.entries(groupes).map(([mois, l]) => `<div class="mois-groupe"><h2>${mois}</h2>${l.map(x => `
+      <article class="evenement${x.passe ? " passe" : ""}" id="${x.slug}">
+        <div class="date-bloc"><span class="jour">${P.jour(x.date_debut)}</span><span class="mois">${P.moisCourt(x.date_debut)}</span></div>
+        <div>
+          <h3>${e(x.titre)}${x.exemple ? '<span class="badge-exemple">Exemple</span>' : ""}</h3>
+          <div class="infos">
+            <span><i data-lucide="clock"></i>${P.dateLongue(x.date_debut)}, ${P.heure(x.date_debut)}${x.date_fin ? " à " + P.heure(x.date_fin) : ""}</span>
+            ${x.lieu ? `<span><i data-lucide="map-pin"></i>${e(x.lieu)}</span>` : ""}
+            ${x.code_prog ? `<span><i data-lucide="tag"></i><a href="projets.html#${x.code_prog.toLowerCase()}">${e(nomsProg[x.code_prog] || x.code_prog)}</a></span>` : ""}
+          </div>
+          <p>${e(x.resume || "")}</p>
+        </div>
+        <div class="actions-evt">
+          ${x.coords ? `<a class="lien-action" href="carte.html#evt=${x.slug}"><i data-lucide="map"></i>Voir sur la carte</a>` : ""}
+          ${!x.passe ? `<button class="lien-action" data-ics="${x.slug}"><i data-lucide="calendar-plus"></i>Ajouter à mon agenda</button>` : ""}
+        </div>
+      </article>`).join("")}</div>`).join("");
+    P.icones();
+  }
+
+  document.getElementById("onglet-avenir").onclick = () => { periode = "avenir"; rendre(); };
+  document.getElementById("onglet-passe").onclick = () => { periode = "passe"; rendre(); };
+  sel.onchange = rendre;
+  document.getElementById("liste-agenda").addEventListener("click", ev => {
+    const b = ev.target.closest("[data-ics]"); if (b) P.ics(evts.find(x => x.slug === b.dataset.ics));
+  });
+  rendre();
+  if (cible) document.getElementById(cible.slug)?.scrollIntoView();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# PRODEV4 - pile serveur complète
+#   docker compose up -d
+#   Base PostGIS ....... localhost:5432
+#   API PRODEV4 ........ http://localhost:8000/api   (docs : /docs)
+#   OGC API Features ... http://localhost:9000       (pg_featureserv, vues du schéma api)
+#   Tuiles vectorielles  http://localhost:7800       (pg_tileserv)
+#   Site web ........... http://localhost:8080
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: prodev4
+      POSTGRES_USER: ${POSTGRES_USER:-prodev4_admin_db}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env}
+      PRODEV4_WEB_PASSWORD: ${PRODEV4_WEB_PASSWORD:?Définir PRODEV4_WEB_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/01_schemas_nomenclatures.sql:/docker-entrypoint-initdb.d/01.sql:ro
+      - ./database/02_referentiel_geographique.sql:/docker-entrypoint-initdb.d/02.sql:ro
+      - ./database/03_domiciles_menages.sql:/docker-entrypoint-initdb.d/03.sql:ro
+      - ./database/04_vie_citoyenne.sql:/docker-entrypoint-initdb.d/04.sql:ro
+      - ./database/05_api_publique_roles.sql:/docker-entrypoint-initdb.d/05.sql:ro
+      - ./database/06_donnees_initiales.sql:/docker-entrypoint-initdb.d/06.sql:ro
+      - ./docker/07_comptes.sh:/docker-entrypoint-initdb.d/07.sh:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d prodev4"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://prodev4_lecteur:${PRODEV4_WEB_PASSWORD}@db:5432/prodev4
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+
+  featureserv:
+    image: pramsey/pg_featureserv:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://prodev4_lecteur:${PRODEV4_WEB_PASSWORD}@db:5432/prodev4
+      PGFS_DATABASE_TABLEINCLUDES: api
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["9000:9000"]
+
+  tileserv:
+    image: pramsey/pg_tileserv:latest
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://prodev4_lecteur:${PRODEV4_WEB_PASSWORD}@db:5432/prodev4
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["7800:7800"]
+
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:

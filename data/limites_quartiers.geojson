@@ -1,0 +1,69 @@
+{
+ "type": "FeatureCollection",
+ "name": "limites_quartiers",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id_zone": "parc_ass_u3u4",
+    "nom": "Périmètre PRODEV4 - Unités 03 et 04",
+    "quartiers": "Unité 03 ; Unité 04",
+    "commune": "Parcelles Assainies",
+    "source": "Limites_U3U4"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -17.4178887,
+       14.7650624
+      ],
+      [
+       -17.423626,
+       14.7630285
+      ],
+      [
+       -17.42543,
+       14.7659817
+      ],
+      [
+       -17.4184528,
+       14.7702251
+      ],
+      [
+       -17.4184172,
+       14.7676921
+      ],
+      [
+       -17.4189319,
+       14.7673031
+      ],
+      [
+       -17.4189348,
+       14.7666443
+      ],
+      [
+       -17.4184686,
+       14.7665842
+      ],
+      [
+       -17.4182241,
+       14.7662163
+      ],
+      [
+       -17.4178887,
+       14.7650624
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

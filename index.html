@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRODEV4 : ingénierie de quartier et innovation citoyenne aux Parcelles Assainies</title>
+<meta name="description" content="PRODEV4, association citoyenne de l'Unité 04 des Parcelles Assainies (Dakar) : programmes solidaires, carte du quartier, signalements et agenda.">
+<meta property="og:title" content="PRODEV4 : s'unir, bâtir, embellir">
+<meta property="og:description" content="L'association citoyenne qui change le visage des Parcelles Assainies.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+</head>
+<body data-page="accueil">
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<header id="entete"></header>
+
+<main id="contenu">
+  <section class="heros">
+    <div class="conteneur">
+      <div>
+        <h1>Ingénierie de quartier, innovation citoyenne.</h1>
+        <p class="credo" aria-label="Notre credo : s'unir, bâtir, embellir"><span>S'unir.</span><span>Bâtir.</span><span>Embellir.</span></p>
+        <p>PRODEV4 est l'association citoyenne de l'Unité 04 des Parcelles Assainies. Nous plaçons les habitants au centre de chaque initiative, avec une ambition : faire de notre quartier une référence de l'ingénierie de quartier et de l'innovation citoyenne.</p>
+        <div class="actions">
+          <a class="bouton bouton-jaune" href="projets.html"><i data-lucide="layout-grid"></i>Découvrir nos projets</a>
+          <a class="bouton bouton-contour" href="carte.html"><i data-lucide="map"></i>Explorer la carte</a>
+        </div>
+      </div>
+      <figure class="plan-quartier" id="plan-quartier">
+        <svg viewBox="0 0 520 440" role="img" aria-labelledby="plan-titre"><title id="plan-titre">Périmètre PRODEV4 : Unités 03 et 04 des Parcelles Assainies, avec les principaux lieux du quartier</title></svg>
+        <figcaption>Unités 03 et 04, environ 34 hectares</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2>Notre credo en actes</h2>
+        <p>Trois verbes guident tout ce que nous entreprenons, de la collecte de sang au grand nettoyage du samedi matin.</p>
+      </div>
+      <div class="trois-verbes">
+        <div class="verbe" style="--couleur: var(--indigo)">
+          <h3>S'unir</h3>
+          <p>Rassembler les voisins et les générations : fête des voisins, olympiades de quartiers, grande braderie. Un quartier solide commence par des habitants qui se connaissent.</p>
+        </div>
+        <div class="verbe" style="--couleur: var(--magenta)">
+          <h3>Bâtir</h3>
+          <p>Construire des réponses concrètes aux besoins du quotidien : santé avec Qhealth et le ticket santé, solidarité avec la boutique solidaire, réussite scolaire avec le kit de rentrée.</p>
+        </div>
+        <div class="verbe" style="--couleur: var(--vert)">
+          <h3>Embellir</h3>
+          <p>Prendre soin de notre cadre de vie : Sét Séttal, potagers Toll mi sur les terrasses, et une carte où chacun peut signaler ce qui doit être réparé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-beton">
+    <div class="conteneur ambition">
+      <div>
+        <h2>Connaître le quartier pour mieux agir</h2>
+        <p>L'ingénierie de quartier, c'est décider à partir de données fiables plutôt qu'au jugé. PRODEV4 se dote d'une base géographique de son territoire, construite avec les habitants et mise à jour sur le terrain.</p>
+        <a class="bouton bouton-contour" href="carte.html"><i data-lucide="map-pinned"></i>Ouvrir le portail cartographique</a>
+      </div>
+      <ul>
+        <li><i data-lucide="house"></i><div><strong>Recenser, maison par maison</strong><span>Composition des foyers, scolarité, activité : de quoi cibler la boutique solidaire et les kits scolaires là où ils comptent.</span></div></li>
+        <li><i data-lucide="layers"></i><div><strong>Cartographier le cadre de vie</strong><span>Écoles, daaras, équipements sportifs, voirie, éclairage, réseaux, arrêts de bus, zones inondables.</span></div></li>
+        <li><i data-lucide="megaphone"></i><div><strong>Écouter les habitants</strong><span>Dépôts sauvages, lampadaires en panne, bâtiments dangereux : chaque signalement est localisé et suivi jusqu'à sa résolution.</span></div></li>
+        <li><i data-lucide="chart-column"></i><div><strong>Rendre des comptes</strong><span>Des indicateurs publics pour suivre l'avancement des programmes et l'impact sur le quartier.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2>Treize programmes pour le quartier</h2>
+        <p>Santé, solidarité, éducation, environnement, sécurité, économie locale et moments de fête.</p>
+      </div>
+      <div class="poles" id="apercu-programmes" aria-live="polite"></div>
+      <p style="margin-top:2rem"><a class="bouton bouton-contour" href="projets.html">Voir le détail des programmes</a></p>
+    </div>
+  </section>
+
+  <section class="section section-beton">
+    <div class="conteneur">
+      <div class="intro-section">
+        <h2>Prochains rendez-vous</h2>
+      </div>
+      <ul class="rdv" id="prochains-rdv"></ul>
+      <p style="margin-top:1.5rem"><a class="bouton bouton-contour" href="agenda.html"><i data-lucide="calendar-days"></i>Tout l'agenda</a></p>
+    </div>
+  </section>
+
+  <section class="section bandeau-carte">
+    <div class="conteneur">
+      <div>
+        <h2>Un problème dans la rue ?</h2>
+        <p>Dépôt d'ordures, lampadaire éteint, eau stagnante, bâtiment qui menace de s'effondrer : placez-le sur la carte en une minute. PRODEV4 le transmet au service compétent et vous suivez son traitement.</p>
+      </div>
+      <div class="actions">
+        <a class="bouton bouton-signaler" href="carte.html#signaler"><i data-lucide="megaphone"></i>Signaler un problème</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <div class="presse">
+        <i data-lucide="newspaper"></i>
+        <p>Seneweb a consacré un article à PRODEV4 et à ces jeunes des Parcelles Assainies qui changent le visage de leur cité par l'action citoyenne. <a id="lien-presse" href="#" target="_blank" rel="noopener">Lire l'article sur Seneweb</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="pied"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script src="assets/js/accueil.js"></script>
+</body>
+</html>

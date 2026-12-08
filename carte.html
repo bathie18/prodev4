@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte du quartier et signalements | PRODEV4</title>
+<meta name="description" content="Portail cartographique PRODEV4 : équipements, lieux et signalements des Unités 03 et 04 des Parcelles Assainies.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="assets/css/prodev4.css">
+<link rel="stylesheet" href="assets/css/carte.css">
+</head>
+<body data-page="carte" class="page-carte">
+<a class="lien-evitement" href="#panneau">Aller au panneau de la carte</a>
+<header id="entete"></header>
+
+<main class="portail">
+  <aside class="panneau" id="panneau" aria-label="Panneau de la carte">
+    <div class="panneau-onglets" role="tablist">
+      <button role="tab" aria-selected="true" data-vue="couches" id="tab-couches"><i data-lucide="layers"></i>Couches</button>
+      <button role="tab" aria-selected="false" data-vue="lieux" id="tab-lieux"><i data-lucide="list"></i>Lieux</button>
+      <button role="tab" aria-selected="false" data-vue="signaler" id="tab-signaler"><i data-lucide="megaphone"></i>Signaler</button>
+    </div>
+
+    <!-- Couches -->
+    <section class="vue" data-vue="couches" role="tabpanel" aria-labelledby="tab-couches">
+      <h2>Couches du quartier</h2>
+      <div id="mode-info" class="info-mode"></div>
+      <div id="liste-couches"></div>
+      <h3>Fond de carte</h3>
+      <div class="fonds" id="fonds">
+        <label><input type="radio" name="fond" value="plan" checked> Plan (OpenStreetMap)</label>
+        <label><input type="radio" name="fond" value="satellite"> Vue satellite</label>
+      </div>
+    </section>
+
+    <!-- Lieux -->
+    <section class="vue" data-vue="lieux" role="tabpanel" aria-labelledby="tab-lieux" hidden>
+      <h2>Lieux et signalements</h2>
+      <label class="champ"><span>Rechercher</span>
+        <input type="search" id="recherche" placeholder="École, pharmacie, marché…" autocomplete="off"></label>
+      <ul class="liste-lieux" id="liste-lieux"></ul>
+    </section>
+
+    <!-- Signaler -->
+    <section class="vue" data-vue="signaler" role="tabpanel" aria-labelledby="tab-signaler" hidden>
+      <h2>Signaler un problème</h2>
+      <ol class="etapes">
+        <li id="etape-lieu">
+          <strong>Indiquez l'endroit</strong>
+          <p class="aide" id="aide-position">Touchez la carte à l'endroit du problème, ou utilisez votre position.</p>
+          <button type="button" class="bouton bouton-contour petit" id="ma-position"><i data-lucide="locate-fixed"></i>Utiliser ma position</button>
+          <p class="position-choisie" id="position-choisie" hidden></p>
+        </li>
+        <li>
+          <strong>Décrivez le problème</strong>
+          <form id="form-signalement" novalidate>
+            <label class="champ"><span>Type de problème</span>
+              <select id="sig-type" required></select></label>
+            <label class="champ"><span>Description</span>
+              <textarea id="sig-description" rows="4" required minlength="5" maxlength="2000" placeholder="Ex. : tas d'ordures devant la villa 312 depuis une semaine"></textarea></label>
+            <label class="champ"><span>Repère ou adresse <em>(facultatif)</em></span>
+              <input type="text" id="sig-adresse" maxlength="200" placeholder="Ex. : près de la pharmacie Chérif"></label>
+            <details class="contact">
+              <summary>Être recontacté <em>(facultatif)</em></summary>
+              <p class="aide">Vos coordonnées restent confidentielles : seule l'équipe PRODEV4 les voit.</p>
+              <label class="champ"><span>Nom</span><input type="text" id="sig-nom" maxlength="120" autocomplete="name"></label>
+              <label class="champ"><span>Téléphone</span><input type="tel" id="sig-tel" maxlength="30" autocomplete="tel"></label>
+            </details>
+            <p class="erreur-form" id="erreur-form" role="alert"></p>
+            <button type="submit" class="bouton bouton-signaler large"><i data-lucide="send"></i>Envoyer le signalement</button>
+          </form>
+        </li>
+      </ol>
+    </section>
+  </aside>
+
+  <div class="zone-carte">
+    <div id="carte" role="application" aria-label="Carte interactive des Unités 03 et 04"></div>
+    <button class="bouton bouton-signaler flottant" id="btn-signaler-flottant"><i data-lucide="megaphone"></i>Signaler</button>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/commun.js"></script>
+<script src="assets/js/carte.js"></script>
+</body>
+</html>

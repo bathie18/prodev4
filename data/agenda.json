@@ -1,0 +1,125 @@
+{
+  "_note": "Événements d'EXEMPLE (exemple: true) : dates et contenus indicatifs à remplacer par le calendrier réel de PRODEV4. Retirer le champ exemple une fois l'événement confirmé.",
+  "evenements": [
+    {
+      "slug": "tournee-ecoq-2026",
+      "titre": "Tournée EcoQ : rencontre des commerçants de l'Unité 03",
+      "code_prog": "TOURNEE_ECOQ",
+      "categorie": "Économie",
+      "date_debut": "2026-10-17T09:30:00Z",
+      "date_fin": "2026-10-17T13:00:00Z",
+      "lieu": "Marché U3",
+      "coords": [-17.424457, 14.765721],
+      "resume": "Porte-à-porte auprès des commerçants et artisans pour recenser leurs besoins et présenter les programmes PRODEV4.",
+      "exemple": true
+    },
+    {
+      "slug": "set-settal-novembre-2026",
+      "titre": "Sét Séttal : grand nettoyage de l'Unité 04",
+      "code_prog": "SET_SETTAL",
+      "categorie": "Environnement",
+      "date_debut": "2026-11-21T08:00:00Z",
+      "date_fin": "2026-11-21T12:00:00Z",
+      "lieu": "Départ devant l'École PAZ Unité 04",
+      "coords": [-17.421587, 14.764996],
+      "resume": "Matinée de nettoyage et d'embellissement : ramassage des dépôts sauvages, désherbage, peinture des bordures.",
+      "exemple": true
+    },
+    {
+      "slug": "lancement-plateforme",
+      "titre": "Lancement de la plateforme web PRODEV4",
+      "code_prog": null,
+      "categorie": "Vie de l'association",
+      "date_debut": "2026-12-19T16:00:00Z",
+      "date_fin": "2026-12-19T18:00:00Z",
+      "lieu": "Groupe Scolaire Sileye Guissé",
+      "coords": [-17.424367, 14.764501],
+      "resume": "Présentation de la plateforme aux habitants : carte du quartier, signalements, agenda et programmes. Démonstration sur smartphone.",
+      "exemple": true
+    },
+    {
+      "slug": "qhealth-bilan-janvier-2027",
+      "titre": "Qhealth : journée de bilan médical gratuit",
+      "code_prog": "QHEALTH",
+      "categorie": "Santé",
+      "date_debut": "2027-01-23T08:30:00Z",
+      "date_fin": "2027-01-23T14:00:00Z",
+      "lieu": "Unité 04",
+      "coords": [-17.4212, 14.7655],
+      "resume": "Contrôle de la tension, de la glycémie et du poids pour les aînés et les personnes atteintes de maladies chroniques, suivi d'un temps d'échange sur l'hygiène de vie.",
+      "exemple": true
+    },
+    {
+      "slug": "atelier-numerique-smartphone",
+      "titre": "Atelier numérique : bien utiliser son smartphone",
+      "code_prog": "INCLUSION_NUMERIQUE",
+      "categorie": "Numérique",
+      "date_debut": "2027-02-06T10:00:00Z",
+      "date_fin": "2027-02-06T12:30:00Z",
+      "lieu": "Groupe Scolaire Sileye Guissé",
+      "coords": [-17.424367, 14.764501],
+      "resume": "Applications utiles, démarches en ligne, sécurité des comptes et premiers pas pour signaler un problème sur la carte du quartier.",
+      "exemple": true
+    },
+    {
+      "slug": "qhealth-don-de-sang",
+      "titre": "Qhealth : collecte de sang des jeunes du quartier",
+      "code_prog": "QHEALTH",
+      "categorie": "Santé",
+      "date_debut": "2027-03-13T09:00:00Z",
+      "date_fin": "2027-03-13T15:00:00Z",
+      "lieu": "Unité 03",
+      "coords": [-17.4235, 14.7652],
+      "resume": "Collecte organisée avec un centre de transfusion sanguine. Sensibilisation au don et à l'hygiène alimentaire.",
+      "exemple": true
+    },
+    {
+      "slug": "grande-braderie-2027",
+      "titre": "La grande braderie de quartier",
+      "code_prog": "BRADERIE",
+      "categorie": "Économie",
+      "date_debut": "2027-04-17T09:00:00Z",
+      "date_fin": "2027-04-17T18:00:00Z",
+      "lieu": "Rues des Unités 03 et 04",
+      "coords": [-17.4225, 14.7660],
+      "resume": "Vêtements, chaussures, équipements : chacun vend ce dont il n'a plus l'usage. Inscriptions des exposants auprès de PRODEV4.",
+      "exemple": true
+    },
+    {
+      "slug": "fete-des-voisins-2027",
+      "titre": "La fête des voisins",
+      "code_prog": "FETE_VOISINS",
+      "categorie": "Vivre-ensemble",
+      "date_debut": "2027-05-29T17:00:00Z",
+      "date_fin": "2027-05-29T22:00:00Z",
+      "lieu": "Unité 04",
+      "coords": [-17.4205, 14.7668],
+      "resume": "Grand banquet partagé entre habitants : chacun apporte un plat, on déguste et on fait connaissance.",
+      "exemple": true
+    },
+    {
+      "slug": "olympiades-2027",
+      "titre": "Les olympiades de quartiers",
+      "code_prog": "OLYMPIADES",
+      "categorie": "Vivre-ensemble",
+      "date_debut": "2027-07-10T09:00:00Z",
+      "date_fin": "2027-07-11T19:00:00Z",
+      "lieu": "Terrains des Unités 03 et 04",
+      "coords": [-17.4230, 14.7660],
+      "resume": "Football, course de relais, tir à la corde, jeux traditionnels : les unités s'affrontent dans la bonne humeur.",
+      "exemple": true
+    },
+    {
+      "slug": "kit-scolaire-2027",
+      "titre": "Distribution des kits scolaires",
+      "code_prog": "KIT_SCOLAIRE",
+      "categorie": "Éducation",
+      "date_debut": "2027-10-02T09:00:00Z",
+      "date_fin": "2027-10-02T13:00:00Z",
+      "lieu": "Groupe Scolaire Sileye Guissé",
+      "coords": [-17.424367, 14.764501],
+      "resume": "Remise des kits aux élèves inscrits, avec une attention particulière aux classes d'examen (CM2, BFEM, BAC).",
+      "exemple": true
+    }
+  ]
+}
