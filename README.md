@@ -28,7 +28,11 @@ PRODEV4 (Projet de développement de l'Unité 04) est l'association citoyenne de
 | Opérateur Qsafe | Supervision des caméras, journal des rondes et incidents |
 | Gestionnaire PRODEV4 | Tableau de bord, modération des signalements et des annonces, traitement des demandes, Qsafe |
 | Partenaire mairie / régie | Reçoit les signalements transmis et les passe en cours puis résolus |
-| Administrateur | Tout, plus la gestion des comptes et le journal d'activité |
+| Administrateur | Tout, plus la validation des inscriptions, l'attribution des profils, la suspension des comptes et le journal d'activité |
+
+**Inscriptions** : un résident qui crée son compte peut aussitôt signaler et faire des demandes ; la publication d'annonces est ouverte après validation de son inscription par un administrateur (rubrique « Comptes et inscriptions »).
+
+**Mise à jour des fiches** : sur la carte, un clic sur un objet (bâtiment, lampadaire, voie, réseau, ouvrage, arrêt, parking, zone inondable, équipement) ouvre sa fiche. Les profils autorisés (agent de terrain, gestionnaire, administrateur ; opérateur Qsafe pour les caméras) voient un bouton « Modifier la fiche ». La date du relevé, l'auteur et le niveau de fiabilité sont enregistrés ; la case « Vérifié sur le terrain » retire la mention fictive. Côté serveur, seuls les champs autorisés de chaque couche sont modifiables et chaque modification est tracée dans le journal.
 
 ## Deux modes de fonctionnement
 
@@ -74,6 +78,10 @@ Installation directe : `./database/00_installer.sh prodev4`
 **Protection des données** : le schéma `menage` et les demandes ne sont jamais exposés au public ; les statistiques publiées sont agrégées (au moins 5 domiciles). Les coordonnées des déclarants de signalements ne sont visibles que par l'équipe. L'URL des flux vidéo n'est jamais publique. Les photos envoyées sont ré-encodées, ce qui supprime leurs métadonnées EXIF, dont la position GPS. Avant toute collecte de données personnelles, faire une déclaration auprès de la CDP (loi n° 2008-12).
 
 ## Ajouter vos photos à la photothèque
+
+**En mode connecté** : espace gestionnaire, rubrique « Photothèque » : créer un album puis déposer plusieurs photos à la fois, directement depuis le navigateur (redimensionnement et suppression des métadonnées faits par le serveur).
+
+**Sur la version de démonstration** (GitHub Pages), avec le script :
 
 ```bash
 # 1. un dossier par album, avec un album.json facultatif :

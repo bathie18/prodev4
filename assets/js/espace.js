@@ -26,7 +26,9 @@
     { id: "demandes", titre: "Demandes", icone: "inbox", groupe: "Gestion", visible: () => P.peut("demande.traiter"), rendre: rendreDemandes, badge: async () => (await P.admin.demandes()).filter(x => x.statut === "RECUE").length },
     { id: "qsafe", titre: "Supervision Qsafe", icone: "cctv", groupe: "Sécurité", visible: () => P.peut("camera.superviser"), rendre: rendreQsafe },
     { id: "referentiel", titre: "Collecte des données", icone: "clipboard-list", groupe: "Données", visible: () => P.peut("referentiel.editer"), rendre: rendreReferentiel },
-    { id: "comptes", titre: "Comptes et profils", icone: "users", groupe: "Administration", visible: () => P.peut("*"), rendre: rendreComptes },
+    { id: "phototheque", titre: "Photothèque", icone: "images", groupe: "Données", visible: () => P.peut("phototheque.editer"), rendre: rendrePhototheque },
+    { id: "comptes", titre: "Comptes et inscriptions", icone: "users", groupe: "Administration", visible: () => P.peut("*"), rendre: rendreComptes,
+      badge: async () => (await P.admin.utilisateurs()).filter(u => u.statut_compte === "EN_ATTENTE").length },
     { id: "journal", titre: "Journal d'activité", icone: "history", groupe: "Administration", visible: () => P.peut("*"), rendre: rendreJournal }
   ].filter(r => r.visible());
 
@@ -60,6 +62,7 @@
       (lignes.length ? `<div class="liste-admin">${lignes.join("")}</div>` : `<p class="vide">${vide}</p>`);
     zone.innerHTML = `<h1>Bonjour ${e(s.nom.split(" ")[0])}</h1>
       <p class="aide">Retrouvez ici vos signalements, vos annonces et vos demandes, et suivez leur traitement.</p>
+      ${s.statut_compte === "EN_ATTENTE" ? `<p class="note-fictif"><i data-lucide="hourglass"></i>Votre compte est en attente de validation par l'équipe PRODEV4. En attendant, vous pouvez signaler un problème et faire des demandes ; la publication d'annonces sera possible après validation.</p>` : ""}
       <p><a class="bouton bouton-signaler petit" href="carte.html#signaler"><i data-lucide="megaphone"></i>Nouveau signalement</a>
          <a class="bouton bouton-contour petit" href="annonces.html"><i data-lucide="store"></i>Publier une annonce</a>
          <a class="bouton bouton-contour petit" href="demarches.html"><i data-lucide="file-check"></i>Faire une demande</a></p>` +
@@ -93,6 +96,7 @@
         <div class="kpi"><span>Annonces à valider</span><b>${t.annonces_en_attente ?? 0}</b></div>
         <div class="kpi"><span>Demandes ouvertes</span><b>${t.demandes_ouvertes ?? 0}</b></div>
         <div class="kpi"><span>Caméras en ligne</span><b>${cam.EN_LIGNE || 0} / ${Object.values(cam).reduce((a, b) => a + b, 0)}</b></div>
+        ${P.peut("*") ? `<div class="kpi alerte"><span>Inscriptions à valider</span><b>${t.comptes_en_attente ?? (await P.admin.utilisateurs()).filter(u => u.statut_compte === "EN_ATTENTE").length}</b></div>` : ""}
       </div>
       <h2 style="font-size:1.25rem">Signalements par statut</h2>
       <div class="barre-statuts" role="img" aria-label="Répartition des signalements par statut">
@@ -204,9 +208,16 @@
       <div class="qsafe">
         <div id="carte-qsafe" aria-label="Carte des caméras"></div>
         <div class="mur">${actives.slice(0, 6).map(f => { const p = f.properties; const cls = { HORS_LIGNE: "hors", MAINTENANCE: "maintenance" }[p.statut] || "";
+          const video = p.statut === "EN_LIGNE" && p.flux_url;
           return `<div class="ecran ${cls}"><span class="tag">${e(p.code_camera)}</span><span class="point"></span>
-            <span>${p.statut === "EN_LIGNE" ? (p.flux_url ? "Flux disponible" : "Flux vidéo à raccorder") : e(CAM[p.statut][0])}<br><small>${e(p.nom || "")}</small></span></div>`; }).join("")}</div>
+            ${video ? `<video data-flux="${e(p.flux_url)}" muted autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>`
+              : `<span>${p.statut === "EN_LIGNE" ? "Flux vidéo à raccorder" : e(CAM[p.statut][0])}<br><small>${e(p.nom || "")}</small></span>`}</div>`; }).join("")}</div>
       </div>
+      <h2 style="font-size:1.25rem;margin-top:2rem">Parc de caméras</h2>
+      <table class="tableau"><thead><tr><th scope="col">Caméra</th><th scope="col">Emplacement</th><th scope="col">Statut</th><th scope="col">Flux</th><th scope="col"></th></tr></thead>
+        <tbody>${cams.features.map((f, i) => { const p = f.properties; return `<tr><td>${e(p.code_camera)}</td><td>${e(p.nom || "")}</td>
+          <td>${etiquette(p.statut, CAM[p.statut][0])}</td><td>${p.flux_url ? "Raccordé" : "À raccorder"}</td>
+          <td>${P.edition.peutModifier("cameras") ? `<button class="lien-action" data-cam="${i}"><i data-lucide="pencil"></i>Modifier</button>` : ""}</td></tr>`; }).join("")}</tbody></table>
       ${P.peut("incident.creer") ? `<h2 style="font-size:1.25rem;margin-top:2rem">Consigner une ronde ou un incident</h2>
       <form id="form-incident" class="champs-2" style="align-items:end">
         <label class="champ"><span>Nature</span><select id="i-nature">${Object.entries(NATURES).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select></label>
@@ -239,6 +250,20 @@
       L.circleMarker([lat, lon], { radius: 7, color: "#fff", weight: 2, fillColor: c, fillOpacity: 1 }).addTo(carteQ)
         .bindPopup(`<strong>${e(p.code_camera)}</strong><br>${e(p.nom || "")}<br>${e(CAM[p.statut][0])}${p.type_camera ? "<br>Type : " + e(p.type_camera.toLowerCase()) : ""}`);
     });
+    zone.querySelectorAll("[data-cam]").forEach(b => b.onclick = async () => {
+      if (await P.edition.ouvrir("cameras", cams.features[+b.dataset.cam].properties)) { await rendreQsafe(); P.icones(); }
+    });
+    // lecture des flux HLS (.m3u8) : lecteur natif (Safari) ou hls.js chargé à la demande
+    const videos = [...zone.querySelectorAll("video[data-flux]")];
+    if (videos.length) {
+      const natif = document.createElement("video").canPlayType("application/vnd.apple.mpegurl");
+      if (!natif && !window.Hls) await new Promise(ok => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+      videos.forEach(v => {
+        const url = v.dataset.flux;
+        if (natif || !/\.m3u8/.test(url)) v.src = url;
+        else if (window.Hls && window.Hls.isSupported()) { const h = new window.Hls(); h.loadSource(url); h.attachMedia(v); }
+      });
+    }
     const fi = zone.querySelector("#form-incident");
     if (fi) fi.onsubmit = async (ev) => {
       ev.preventDefault();
@@ -271,6 +296,7 @@
         <li>Relever sur smartphone avec QField (formulaires générés depuis la base PostGIS), photo à l'appui.</li>
         <li>Contrôler, puis basculer chaque entité en fiabilité « Bonne » et retirer la mention fictive.</li>
       </ol>
+      <p class="note-fictif"><i data-lucide="pencil"></i>Pour corriger une fiche : ouvrez la <a href="carte.html">carte</a>, cliquez sur un bâtiment, un lampadaire, une voie… puis « Modifier la fiche ». Cochez « Vérifié sur le terrain » une fois l'information contrôlée.</p>
       <h2 style="font-size:1.25rem;margin-top:1.5rem">Couches de travail (GeoJSON, WGS 84)</h2>
       <table class="tableau"><thead><tr><th scope="col">Couche</th><th scope="col">Fichier</th></tr></thead>
         <tbody>${couches.map(([k, l]) => `<tr><td>${l}</td><td><a href="data/referentiel/${k}.geojson" download>${k}.geojson</a></td></tr>`).join("")}</tbody></table>
@@ -278,25 +304,97 @@
   }
 
   // ------------------------------------------------------------------ Comptes
-  async function rendreComptes() {
+  async function rendreComptes(filtre = "EN_ATTENTE") {
+    const tous = await P.admin.utilisateurs();
+    const LIB_ST = { EN_ATTENTE: "En attente", VALIDE: "Validé", SUSPENDU: "Suspendu" };
+    const liste = tous.filter(u => filtre === "TOUS" || u.statut_compte === filtre);
+    const nb = (st) => tous.filter(u => u.statut_compte === st).length;
+    zone.innerHTML = `<h1>Comptes et inscriptions</h1>
+      <p class="aide">Validez les inscriptions des résidents (vérifiez qu'ils habitent bien le quartier), attribuez les profils de l'équipe et suspendez les comptes en cas d'abus.</p>
+      <fieldset class="filtres" id="f-comptes">${[["EN_ATTENTE", `À valider (${nb("EN_ATTENTE")})`], ["VALIDE", `Validés (${nb("VALIDE")})`], ["SUSPENDU", `Suspendus (${nb("SUSPENDU")})`], ["TOUS", "Tous"]]
+        .map(([k, l]) => `<button type="button" class="puce" data-v="${k}" aria-pressed="${k === filtre}">${l}</button>`).join("")}</fieldset>
+      <div class="liste-admin">${liste.length ? liste.map(u => `
+        <div class="ligne-admin"><div><h3>${e(u.nom_complet)}</h3>
+          <div class="meta-l"><span>${e(u.telephone || "")}</span><span>${e(u.email || "")}</span>
+            ${u.id_quart ? `<span>${u.id_quart === "parc_ass_03" ? "Unité 03" : "Unité 04"}${u.num_villa ? ", villa " + e(u.num_villa) : ""}</span>` : ""}
+            <span>Inscrit le ${P.dateCourte(u.date_creation)}</span></div></div>
+          <div class="actions-l">${etiquette(u.statut_compte === "VALIDE" ? "ACCEPTEE" : u.statut_compte === "SUSPENDU" ? "REFUSEE" : "EN_ATTENTE", LIB_ST[u.statut_compte])}
+            <select data-profil="${e(u.id_utilisateur)}" aria-label="Profil">${Object.entries(P.PROFILS).map(([k, p]) => `<option value="${k}" ${k === u.profil ? "selected" : ""}>${e(p.libelle)}</option>`).join("")}</select>
+            ${u.statut_compte !== "VALIDE" ? `<button class="bouton bouton-vert petit" data-statut="VALIDE" data-u="${e(u.id_utilisateur)}"><i data-lucide="check"></i>${u.statut_compte === "SUSPENDU" ? "Réactiver" : "Valider l'inscription"}</button>` : ""}
+            <button class="bouton bouton-contour petit" data-statut="" data-u="${e(u.id_utilisateur)}">Enregistrer le profil</button>
+            ${u.statut_compte !== "SUSPENDU" ? `<button class="lien-action" data-statut="SUSPENDU" data-u="${e(u.id_utilisateur)}">Suspendre</button>` : ""}</div></div>`).join("")
+        : `<p class="vide">Aucun compte dans cette catégorie.</p>`}</div>
+      ${P.connecte ? "" : `<p class="aide" style="margin-top:1rem">Démonstration : les comptes sont fictifs. Créez-en un depuis la page de connexion (« Créer un compte ») pour le voir apparaître ici.</p>`}`;
+    zone.querySelector("#f-comptes").onclick = (ev) => { const b = ev.target.closest(".puce"); if (b) rendreComptes(b.dataset.v).then(() => P.icones()); };
+    zone.querySelectorAll("[data-u]").forEach(b => b.onclick = async () => {
+      const id = b.dataset.u, m = { profil: zone.querySelector(`[data-profil="${CSS.escape(id)}"]`).value };
+      if (b.dataset.statut) m.statut_compte = b.dataset.statut;
+      try {
+        await P.admin.majUtilisateur(id, m);
+        P.toast(m.statut_compte === "VALIDE" ? "Inscription validée." : m.statut_compte === "SUSPENDU" ? "Compte suspendu." : "Profil enregistré.");
+        await rendreComptes(filtre); P.icones(); majBadges();
+      } catch (x) { P.toast(x.message, true); }
+    });
+  }
+
+  // ------------------------------------------------------------------ Photothèque
+  async function rendrePhototheque() {
+    const albums = await P.phototheque();
+    const { programmes } = await P.programmes();
     if (!P.connecte) {
-      zone.innerHTML = `<h1>Comptes et profils</h1><p>En mode connecté, l'administrateur attribue ici les profils et désactive les comptes. Profils disponibles :</p>
-        <table class="tableau"><thead><tr><th scope="col">Profil</th><th scope="col">Rôle</th></tr></thead><tbody>
-        ${Object.values(P.PROFILS).map(p => `<tr><td><strong>${e(p.libelle)}</strong></td><td>${e(p.desc)}</td></tr>`).join("")}</tbody></table>`;
+      zone.innerHTML = `<h1>Photothèque</h1>
+        <p>En mode connecté, cette rubrique permet de créer un album et d'y déposer des photos directement depuis le navigateur, sans passer par un développeur.</p>
+        <p>Sur la version de démonstration, les photos s'ajoutent avec le script <code>scripts/importer_photos.py</code> (voir le README), puis le site est republié.</p>
+        <h2 style="font-size:1.25rem">Albums actuels</h2>
+        <table class="tableau"><thead><tr><th scope="col">Album</th><th scope="col">Date</th><th scope="col">Photos</th></tr></thead>
+        <tbody>${albums.map(a => `<tr><td>${e(a.titre)}${a.exemple ? ' <span class="badge-exemple">Exemple</span>' : ""}</td><td>${a.date ? P.dateCourte(a.date) : ""}</td><td>${a.photos.length}</td></tr>`).join("")}</tbody></table>`;
       return;
     }
-    const liste = await P.admin.utilisateurs();
-    zone.innerHTML = `<h1>Comptes et profils</h1>
-      <table class="tableau"><thead><tr><th scope="col">Nom</th><th scope="col">Contact</th><th scope="col">Profil</th><th scope="col">Actif</th><th scope="col"></th></tr></thead><tbody>
-      ${liste.map(u => `<tr><td>${e(u.nom_complet)}<br><small class="aide">Inscrit le ${P.dateCourte(u.date_creation)}</small></td><td>${e(u.email || "")}<br>${e(u.telephone || "")}</td>
-        <td><select data-p="${u.id_utilisateur}">${Object.entries(P.PROFILS).map(([k, p]) => `<option value="${k}" ${k === u.profil ? "selected" : ""}>${e(p.libelle)}</option>`).join("")}</select></td>
-        <td><input type="checkbox" data-a="${u.id_utilisateur}" ${u.actif ? "checked" : ""} aria-label="Compte actif"></td>
-        <td><button class="bouton bouton-vert petit" data-u="${u.id_utilisateur}">Enregistrer</button></td></tr>`).join("")}</tbody></table>`;
-    zone.querySelectorAll("[data-u]").forEach(b => b.onclick = async () => {
-      const id = b.dataset.u;
-      try { await P.admin.majUtilisateur(id, { profil: zone.querySelector(`[data-p="${id}"]`).value, actif: zone.querySelector(`[data-a="${id}"]`).checked }); P.toast("Compte mis à jour."); }
-      catch (x) { P.toast(x.message, true); }
-    });
+    zone.innerHTML = `<h1>Photothèque</h1>
+      <h2 style="font-size:1.25rem">Ajouter des photos</h2>
+      <form id="f-photos" class="champs-2" style="align-items:end">
+        <label class="champ"><span>Album</span><select id="p-album"><option value="">Nouvel album…</option>${albums.map(a => `<option value="${e(a.slug)}">${e(a.titre)}</option>`).join("")}</select></label>
+        <label class="champ"><span>Légende commune <em>(facultatif)</em></span><input id="p-legende" maxlength="300"></label>
+        <div id="nouvel-album" class="champs-2" style="grid-column:1/-1">
+          <label class="champ"><span>Titre du nouvel album</span><input id="a-titre" maxlength="120" placeholder="Ex. : Sét Séttal de décembre"></label>
+          <label class="champ"><span>Date de l'activité</span><input id="a-date" type="date"></label>
+          <label class="champ"><span>Programme</span><select id="a-prog"><option value="">Aucun</option>${programmes.map(p => `<option value="${p.code}">${e(p.nom)}</option>`).join("")}</select></label>
+          <label class="champ"><span>Description <em>(facultatif)</em></span><input id="a-desc" maxlength="600"></label>
+        </div>
+        <label class="champ" style="grid-column:1/-1"><span>Photos (vous pouvez en sélectionner plusieurs)</span><input id="p-fichiers" type="file" accept="image/*" multiple></label>
+        <p class="aide" style="grid-column:1/-1">Les photos sont redimensionnées et leurs métadonnées (dont la position GPS) supprimées. Ne publiez que des photos dont les personnes reconnaissables ont donné leur accord.</p>
+        <button class="bouton bouton-vert" type="submit"><i data-lucide="upload"></i>Envoyer les photos</button>
+        <p id="p-progres" class="aide" aria-live="polite"></p>
+      </form>
+      <h2 style="font-size:1.25rem;margin-top:2rem">Albums</h2>
+      <div class="liste-admin">${albums.map(a => `<div class="ligne-admin"><div><h3>${e(a.titre)}</h3>
+        <div class="meta-l"><span>${a.date ? P.dateCourte(a.date) : ""}</span><span>${a.photos.length} photo(s)</span></div>
+        <div class="vignettes">${a.photos.slice(0, 8).map(ph => `<img src="${e(ph.vignette || ph.fichier)}" alt="${e(ph.legende || "")}">`).join("")}</div></div>
+        <div class="actions-l"><a class="bouton bouton-contour petit" href="phototheque.html#${e(a.slug)}" target="_blank">Voir l'album</a></div></div>`).join("")}</div>`;
+    const sel = zone.querySelector("#p-album"), bloc = zone.querySelector("#nouvel-album");
+    sel.onchange = () => bloc.hidden = !!sel.value;
+    zone.querySelector("#f-photos").onsubmit = async (ev) => {
+      ev.preventDefault();
+      const fichiers = [...zone.querySelector("#p-fichiers").files];
+      const prog = zone.querySelector("#p-progres");
+      if (!fichiers.length) return P.toast("Sélectionnez au moins une photo.", true);
+      let slug = sel.value;
+      try {
+        if (!slug) {
+          const titre = zone.querySelector("#a-titre").value.trim();
+          if (titre.length < 3) return P.toast("Donnez un titre au nouvel album.", true);
+          slug = titre.toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50);
+          await P.admin.ajouterAlbum({ slug, titre, date_album: zone.querySelector("#a-date").value || null,
+            code_prog: zone.querySelector("#a-prog").value || null, description: zone.querySelector("#a-desc").value.trim() || null });
+        }
+        const leg = zone.querySelector("#p-legende").value.trim() || null;
+        for (let i = 0; i < fichiers.length; i++) {
+          prog.textContent = `Envoi ${i + 1} sur ${fichiers.length}…`;
+          await P.admin.ajouterPhoto(slug, fichiers[i], leg);
+        }
+        P.toast(`${fichiers.length} photo(s) ajoutée(s).`); await rendrePhototheque(); P.icones();
+      } catch (x) { prog.textContent = ""; P.toast(x.message, true); }
+    };
   }
 
   async function rendreJournal() {
@@ -307,5 +405,6 @@
         : `<tr><td colspan="4">Aucune action enregistrée.</td></tr>`}</tbody></table>`;
   }
 
+  window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (RUBRIQUES.some(r => r.id === id)) ouvrir(id); });
   await ouvrir(location.hash.slice(1) || (RUBRIQUES.find(r => r.id === "tableau") ? "tableau" : "activite"));
 })();

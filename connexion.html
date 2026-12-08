@@ -53,6 +53,19 @@
         <h1 style="font-size:1.6rem;text-align:center">Espace membres</h1>
         <p class="aide" style="text-align:center">Version de démonstration : choisissez un profil pour découvrir ce que chacun peut faire. Aucun mot de passe n'est demandé.</p>
         <div class="profils-demo" id="profils"></div>
+        <details style="margin-top:1.25rem">
+          <summary style="cursor:pointer;font-weight:700">Créer un compte résident</summary>
+          <form id="form-demo-inscription" style="margin-top:.8rem">
+            <label class="champ"><span>Nom et prénom</span><input id="di-nom" required maxlength="120"></label>
+            <div class="champs-2">
+              <label class="champ"><span>Téléphone</span><input id="di-tel" type="tel" maxlength="30"></label>
+              <label class="champ"><span>Quartier</span><select id="di-quart"><option value="parc_ass_04">Unité 04</option><option value="parc_ass_03">Unité 03</option></select></label>
+            </div>
+            <label class="champ"><span>N° de villa <em>(facultatif)</em></span><input id="di-villa" maxlength="20"></label>
+            <button class="bouton bouton-vert large" type="submit"><i data-lucide="user-plus"></i>Créer mon compte</button>
+            <div id="di-ok" class="note-fictif" hidden style="margin-top:.8rem"></div>
+          </form>
+        </details>
       </div>
 
       <div id="bloc-connecte" hidden style="text-align:center">
@@ -90,6 +103,15 @@
     });
   }
   document.getElementById("deconnexion").addEventListener("click", () => { P.deconnexion(); location.reload(); });
+  document.getElementById("form-demo-inscription").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    if (v("di-nom").length < 3) return P.toast("Indiquez votre nom et prénom.", true);
+    P.inscriptionDemo({ nom_complet: v("di-nom"), telephone: v("di-tel") || null, id_quart: v("di-quart"), num_villa: v("di-villa") || null });
+    const ok = document.getElementById("di-ok"); ok.hidden = false;
+    ok.textContent = "Compte créé, en attente de validation. Pour tester la validation : choisissez le profil Administrateur ci-dessus, puis la rubrique « Comptes et inscriptions ».";
+    ev.target.querySelector("button").disabled = true;
+  });
 
   const oC = document.getElementById("o-connexion"), oI = document.getElementById("o-inscription");
   const fC = document.getElementById("form-connexion"), fI = document.getElementById("form-inscription");

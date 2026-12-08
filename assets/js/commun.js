@@ -88,6 +88,9 @@
     if (!r.ok) throw new Error(j.detail ? (typeof j.detail === "string" ? j.detail : "Données invalides : vérifiez le formulaire.") : "Le service ne répond pas. Réessayez dans un instant.");
     return j;
   }
+  // les médias envoyés (photos) sont servis par le serveur de l'API
+  const media = (u) => (u && BASE_API && u.startsWith("/media/")) ? BASE_API + u : u;
+  const medias = (o, champs) => { champs.forEach(c => { if (Array.isArray(o[c])) o[c] = o[c].map(media); else if (o[c]) o[c] = media(o[c]); }); return o; };
   const local = (f) => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
   const maintenantISO = () => new Date().toISOString();
   const refDemo = (prefixe, n) => `${prefixe}-LOCAL-${String(n).padStart(4, "0")}`;
@@ -115,6 +118,18 @@
     cameras: "data/referentiel/cameras.geojson"
   };
 
+  // identifiant de chaque entité en démonstration (codes uniques des fichiers GeoJSON)
+  const CLES_DEMO = { batiments: "code_bat", voirie: "code_voie", eclairage: "num_poteau", reseaux: "code_troncon", ouvrages: "code_ouvrage",
+    stationnement: "nom", zones_inondables: "nom", transport_arrets: "nom_arret", equipements: "nom", cameras: "code_camera" };
+  function appliquerMaj(nom, fc) {
+    const m = (LS.lire("referentiel_maj", {}))[nom];
+    if (!m || !CLES_DEMO[nom]) return fc;
+    fc.features.forEach(f => { const x = m[f.properties[CLES_DEMO[nom]]]; if (x) Object.assign(f.properties, x); });
+    return fc;
+  }
+  let seeds = null;   // éléments en attente pour la démonstration de l'administration
+  const moderationDemo = async () => seeds || (seeds = await local("data/moderation_demo.json"));
+
   const P = window.PRODEV4 = {
     connecte: Boolean(BASE_API),
     PROFILS, session, peut, LS,
@@ -135,19 +150,30 @@
       if (P.connecte) return api("/api/couches/" + nom);
       if (nom === "equipements") {
         const [a, b] = await Promise.all([local(FICHIERS.equipements_reels), local("data/referentiel/equipements_fictifs.geojson")]);
-        return { type: "FeatureCollection", features: [...a.features, ...b.features] };
+        return appliquerMaj(nom, { type: "FeatureCollection", features: [...a.features, ...b.features] });
       }
       if (nom === "cameras") {   // public : position et statut uniquement
-        const fc = await local(FICHIERS.cameras);
+        const fc = appliquerMaj("cameras", await local(FICHIERS.cameras));
         return { type: "FeatureCollection", features: fc.features.filter(f => f.properties.statut !== "EN_PROJET")
           .map(f => ({ ...f, properties: { code_camera: f.properties.code_camera, nom: f.properties.nom, statut: f.properties.statut, donnees_fictives: true } })) };
       }
-      return FICHIERS[nom] ? local(FICHIERS[nom]) : { type: "FeatureCollection", features: [] };
+      return FICHIERS[nom] ? appliquerMaj(nom, await local(FICHIERS[nom])) : { type: "FeatureCollection", features: [] };
+    },
+
+    // Mise à jour d'une fiche du référentiel (droits vérifiés par l'API en mode connecté)
+    async majEntite(couche, cle, valeurs) {
+      if (P.connecte) return api(`/api/admin/referentiel/${couche}/${encodeURIComponent(cle)}`, { method: "PATCH", body: JSON.stringify(valeurs) });
+      const tout = LS.lire("referentiel_maj", {});
+      tout[couche] = tout[couche] || {};
+      const s = session();
+      tout[couche][cle] = { ...(tout[couche][cle] || {}), ...valeurs, date_releve: new Date().toISOString().slice(0, 10), releve_par: s ? s.nom : null };
+      LS.ecrire("referentiel_maj", tout);
+      journalDemo("referentiel." + couche, String(cle), valeurs);
     },
 
     // ---------------- signalements
     async signalements() {
-      if (P.connecte) return api("/api/signalements");
+      if (P.connecte) { const fc = await api("/api/signalements"); fc.features.forEach(f => medias(f.properties, ["photos", "photo_url"])); return fc; }
       const d = demo.lire();
       const ex = (await local("data/signalements_demo.geojson")).features;
       const tous = [...d.signalements, ...ex].map(f => {
@@ -160,7 +186,7 @@
     async envoyerPhoto(fichier) {
       if (P.connecte) {
         const fd = new FormData(); fd.append("fichier", fichier);
-        return (await api("/api/photos", { method: "POST", body: fd })).url;
+        return (await api("/api/photos", { method: "POST", body: fd })).url;   // chemin relatif, préfixé à l'affichage
       }
       return compresser(fichier, 900, .72);   // démonstration : image réduite conservée dans le navigateur
     },
@@ -189,7 +215,7 @@
 
     // ---------------- annonces
     async annonces() {
-      if (P.connecte) return api("/api/annonces");
+      if (P.connecte) return (await api("/api/annonces")).map(a => medias(a, ["photos"]));
       const d = demo.lire();
       const ex = (await local("data/annonces.json")).annonces.map(a => ({ ...a, statut: "PUBLIEE", exemple: true }));
       return [...d.annonces.map(a => ({ ...a, ...(d.maj[a.reference] || {}) })), ...ex]
@@ -211,7 +237,8 @@
     async phototheque() {
       if (P.connecte) {
         const albums = await api("/api/phototheque");
-        return albums.map(a => ({ ...a, date: a.date_album, programme: a.code_prog }));
+        return albums.map(a => ({ ...medias(a, ["couverture"]), date: a.date_album, programme: a.code_prog,
+          photos: (a.photos || []).map(ph => medias(ph, ["fichier", "vignette"])) }));
       }
       return (await local("data/phototheque.json")).albums;
     },
@@ -229,12 +256,12 @@
     // ---------------- comptes
     async connexion(identifiant, mot_de_passe) {
       const r = await api("/api/auth/connexion", { method: "POST", body: JSON.stringify({ identifiant, mot_de_passe }) });
-      LS.ecrire("session", { jeton: r.jeton, nom: r.utilisateur.nom, profil: r.utilisateur.profil, permissions: r.utilisateur.permissions });
+      LS.ecrire("session", { jeton: r.jeton, nom: r.utilisateur.nom, profil: r.utilisateur.profil, permissions: r.utilisateur.permissions, statut_compte: r.utilisateur.statut_compte });
       return session();
     },
     async inscription(donnees) {
       const r = await api("/api/auth/inscription", { method: "POST", body: JSON.stringify(donnees) });
-      LS.ecrire("session", { jeton: r.jeton, nom: r.utilisateur.nom, profil: r.utilisateur.profil, permissions: r.utilisateur.permissions });
+      LS.ecrire("session", { jeton: r.jeton, nom: r.utilisateur.nom, profil: r.utilisateur.profil, permissions: r.utilisateur.permissions, statut_compte: r.utilisateur.statut_compte });
       return session();
     },
     connexionDemo(profil) {
@@ -245,6 +272,15 @@
       return session();
     },
     deconnexion() { LS.effacer("session"); },
+    inscriptionDemo(donnees) {
+      const d = demo.lire();
+      d.comptes = d.comptes || [];
+      const id = "DEMO-U" + String(d.comptes.length + 1).padStart(3, "0");
+      d.comptes.unshift({ id_utilisateur: id, nom_complet: donnees.nom_complet, email: donnees.email, telephone: donnees.telephone,
+        id_quart: donnees.id_quart, num_villa: donnees.num_villa, profil: "RESIDENT", statut_compte: "EN_ATTENTE", actif: true, date_creation: maintenantISO() });
+      ecrireOuAlerter(d);
+      return id;
+    },
 
     async mesDonnees() {
       if (P.connecte) {
@@ -260,7 +296,7 @@
     // ---------------- administration
     admin: {
       async signalements() {
-        if (P.connecte) return api("/api/admin/signalements");
+        if (P.connecte) return (await api("/api/admin/signalements")).map(x => medias(x, ["photos"]));
         const fc = await P.signalements();
         const d = demo.lire();
         const rejetes = d.signalements.filter(f => (d.maj[f.properties.reference] || {}).statut === "REJETE");
@@ -272,9 +308,9 @@
           ...(statut === "RESOLU" ? { date_resolution: maintenantISO() } : {}) }, "signalement.statut");
       },
       async annonces() {
-        if (P.connecte) return api("/api/admin/annonces");
-        const d = demo.lire();
-        return d.annonces.map(a => ({ ...a, id_annonce: a.reference, ...(d.maj[a.reference] || {}) }));
+        if (P.connecte) return (await api("/api/admin/annonces")).map(x => medias(x, ["photos"]));
+        const d = demo.lire(), sd = await moderationDemo();
+        return [...d.annonces, ...sd.annonces].map(a => ({ ...a, id_annonce: a.reference, ...(d.maj[a.reference] || {}) }));
       },
       async majAnnonce(id, statut, motif_refus) {
         if (P.connecte) return api("/api/admin/annonces/" + id, { method: "PATCH", body: JSON.stringify({ statut, motif_refus }) });
@@ -282,8 +318,8 @@
       },
       async demandes() {
         if (P.connecte) return api("/api/admin/demandes");
-        const d = demo.lire();
-        return d.demandes.map(x => ({ ...x, id_demande: x.reference, ...(d.maj[x.reference] || {}) }));
+        const d = demo.lire(), sd = await moderationDemo();
+        return [...d.demandes, ...sd.demandes].map(x => ({ ...x, id_demande: x.reference, ...(d.maj[x.reference] || {}) }));
       },
       async majDemande(id, statut, reponse) {
         if (P.connecte) return api("/api/admin/demandes/" + id, { method: "PATCH", body: JSON.stringify({ statut, reponse }) });
@@ -291,7 +327,7 @@
       },
       async cameras() {
         if (P.connecte) return api("/api/admin/cameras");
-        return local(FICHIERS.cameras);
+        return appliquerMaj("cameras", await local(FICHIERS.cameras));
       },
       async incidents() {
         if (P.connecte) return api("/api/admin/incidents");
@@ -314,11 +350,24 @@
           delai_moyen_j: resolus.length ? (resolus.reduce((t, s) => t + (new Date(s.date_resolution) - new Date(s.date_creation)) / 864e5, 0) / resolus.length).toFixed(1) : null,
           annonces_en_attente: ann.filter(a => a.statut === "EN_ATTENTE").length,
           demandes_ouvertes: dem.filter(x => ["RECUE", "EN_COURS"].includes(x.statut)).length,
-          cameras: c, comptes_actifs: null, referentiel: ref };
+          cameras: c, comptes_actifs: null, comptes_en_attente: (await P.admin.utilisateurs()).filter(u => u.statut_compte === "EN_ATTENTE").length, referentiel: ref };
       },
-      async utilisateurs() { return P.connecte ? api("/api/admin/utilisateurs") : []; },
-      async majUtilisateur(id, m) { return api("/api/admin/utilisateurs/" + id, { method: "PATCH", body: JSON.stringify(m) }); },
-      async journal() { return P.connecte ? api("/api/admin/journal") : LS.lire("journal_demo", []); }
+      async utilisateurs() {
+        if (P.connecte) return api("/api/admin/utilisateurs");
+        const d = demo.lire(), sd = await moderationDemo();
+        return [...(d.comptes || []), ...sd.comptes].map(u => ({ ...u, ...(d.maj[u.id_utilisateur] || {}) }));
+      },
+      async majUtilisateur(id, m) {
+        if (P.connecte) return api("/api/admin/utilisateurs/" + id, { method: "PATCH", body: JSON.stringify(m) });
+        majLocale(id, m, "compte.modifier");
+      },
+      async journal() { return P.connecte ? api("/api/admin/journal") : LS.lire("journal_demo", []); },
+      async ajouterAlbum(a) { return api("/api/admin/albums", { method: "POST", body: JSON.stringify(a) }); },
+      async ajouterPhoto(slug, fichier, legende) {
+        const fd = new FormData(); fd.append("fichier", fichier); if (legende) fd.append("legende", legende);
+        return api(`/api/admin/albums/${encodeURIComponent(slug)}/photos`, { method: "POST", body: fd });
+      },
+      async masquerPhoto(id) { return api(`/api/admin/photos/${id}`, { method: "PATCH", body: JSON.stringify({ publie: false }) }); }
     },
 
     async syntheseReferentiel() {
@@ -345,6 +394,7 @@
     jour: (d) => new Date(d).toLocaleDateString("fr-FR", { day: "numeric", timeZone: "Africa/Dakar" }),
     moisCourt: (d) => new Date(d).toLocaleDateString("fr-FR", { month: "short", timeZone: "Africa/Dakar" }).replace(".", ""),
     moisAnnee: (d) => { const s = new Date(d).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "Africa/Dakar" }); return s[0].toUpperCase() + s.slice(1); },
+    media,
     fcfa: (n) => n == null ? "" : new Intl.NumberFormat("fr-FR").format(n) + " FCFA",
     echapper,
     LIBELLES_STATUT: null,
@@ -400,8 +450,11 @@
     const d = demo.lire();
     d.maj[ref] = { ...(d.maj[ref] || {}), ...changements };
     ecrireOuAlerter(d);
+    journalDemo(action, ref, changements);
+  }
+  function journalDemo(action, objet, details) {
     const j = LS.lire("journal_demo", []);
-    j.unshift({ date_evt: maintenantISO(), nom_complet: (session() || {}).nom, action, objet: ref, details: changements });
+    j.unshift({ date_evt: maintenantISO(), nom_complet: (session() || {}).nom, action, objet, details });
     LS.ecrire("journal_demo", j.slice(0, 200));
   }
   function ecrireOuAlerter(d) {

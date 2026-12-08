@@ -38,7 +38,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import jwt
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
@@ -101,7 +101,12 @@ async def geojson(vue, where="", params=()):
 
 
 def erreur_pg(e, defaut):
-    msg = getattr(getattr(e, "diag", None), "message_primary", None)
+    diag = getattr(e, "diag", None)
+    etat = getattr(diag, "sqlstate", None)
+    if etat in ("23503", "23514", "22P02", "22007"):   # valeur hors nomenclature, contrainte, format
+        champ = getattr(diag, "column_name", None) or getattr(diag, "constraint_name", None) or ""
+        raise HTTPException(422, f"Valeur non autorisée{' (' + champ + ')' if champ else ''} : vérifiez le formulaire.")
+    msg = getattr(diag, "message_primary", None) if etat == "P0001" else None   # messages métier en français (RAISE EXCEPTION)
     raise HTTPException(422, msg or defaut)
 
 
@@ -117,7 +122,7 @@ bearer = HTTPBearer(auto_error=False)
 def creer_jeton(u):
     exp = datetime.now(timezone.utc) + timedelta(hours=DUREE_SESSION_H)
     return jwt.encode({"sub": str(u["id_utilisateur"]), "nom": u["nom_complet"], "profil": u["profil"],
-                       "perm": u["permissions"], "exp": exp}, SECRET, algorithm="HS256")
+                       "perm": u["permissions"], "statut": u.get("statut_compte"), "exp": exp}, SECRET, algorithm="HS256")
 
 
 async def utilisateur_optionnel(c: HTTPAuthorizationCredentials | None = Depends(bearer)):
@@ -172,7 +177,9 @@ async def inscription(i: Inscription):
         if "unique" in str(e).lower():
             raise HTTPException(409, "Un compte existe déjà avec cet e-mail ou ce téléphone.")
         erreur_pg(e, "Inscription impossible.")
-    return await connexion(Connexion(identifiant=i.email or i.telephone, mot_de_passe=i.mot_de_passe))
+    r = await connexion(Connexion(identifiant=i.email or i.telephone, mot_de_passe=i.mot_de_passe))
+    r["message"] = "Compte créé. Il sera activé après validation par l'équipe PRODEV4 ; en attendant, vous pouvez signaler et faire des demandes."
+    return r
 
 
 @app.post("/api/auth/connexion")
@@ -184,13 +191,14 @@ async def connexion(c: Connexion):
     if not u:
         raise HTTPException(401, "Identifiant ou mot de passe incorrect.")
     return {"jeton": creer_jeton(u),
-            "utilisateur": {"nom": u["nom_complet"], "profil": u["profil"], "permissions": u["permissions"]}}
+            "utilisateur": {"nom": u["nom_complet"], "profil": u["profil"], "permissions": u["permissions"],
+                            "statut_compte": u["statut_compte"]}}
 
 
 @app.get("/api/moi")
 async def moi(u=Depends(utilisateur)):
     return await une("""SELECT u.id_utilisateur, u.nom_complet, u.email, u.telephone, u.profil, p.libelle AS profil_libelle,
-                        p.permissions, u.id_quart, u.num_villa, u.date_creation
+                        p.permissions, u.statut_compte, u.id_quart, u.num_villa, u.date_creation
                         FROM auth.utilisateur u JOIN ref.profil p ON p.code = u.profil WHERE u.id_utilisateur = %s""", (u["sub"],))
 
 
@@ -521,25 +529,157 @@ async def nouvel_incident(i: NouvelIncident, u=Depends(exige("incident.creer")))
 
 @app.get("/api/admin/utilisateurs")
 async def utilisateurs(u=Depends(exige("*"))):
-    return await lignes("""SELECT id_utilisateur, nom_complet, email, telephone, profil, id_quart, actif, date_creation, derniere_connexion
-                           FROM auth.utilisateur ORDER BY date_creation DESC""")
+    return await lignes("""SELECT id_utilisateur, nom_complet, email, telephone, profil, statut_compte, id_quart, num_villa, actif,
+                           date_creation, derniere_connexion FROM auth.utilisateur
+                           ORDER BY (statut_compte = 'EN_ATTENTE') DESC, date_creation DESC""")
 
 
 class MajUtilisateur(BaseModel):
     profil: str | None = None
     actif: bool | None = None
+    statut_compte: str | None = Field(None, pattern="^(EN_ATTENTE|VALIDE|SUSPENDU)$")
 
 
 @app.patch("/api/admin/utilisateurs/{uid}")
 async def maj_utilisateur(uid: uuid.UUID, m: MajUtilisateur, u=Depends(exige("*"))):
+    if str(uid) == u["sub"] and (m.statut_compte == "SUSPENDU" or m.actif is False or (m.profil and m.profil != "ADMINISTRATEUR")):
+        raise HTTPException(422, "Vous ne pouvez pas suspendre votre propre compte ni retirer vos droits d'administrateur.")
     try:
-        r = await une("""UPDATE auth.utilisateur SET profil = coalesce(%s, profil), actif = coalesce(%s, actif)
-                         WHERE id_utilisateur = %s RETURNING nom_complet, profil, actif""", (m.profil, m.actif, uid))
+        r = await une("""UPDATE auth.utilisateur SET profil = coalesce(%s, profil), actif = coalesce(%s, actif),
+                         statut_compte = coalesce(%s, statut_compte),
+                         valide_par = CASE WHEN %s = 'VALIDE' THEN %s::uuid ELSE valide_par END,
+                         date_validation = CASE WHEN %s = 'VALIDE' THEN now() ELSE date_validation END
+                         WHERE id_utilisateur = %s RETURNING nom_complet, profil, statut_compte, actif""",
+                      (m.profil, m.actif, m.statut_compte, m.statut_compte, u["sub"], m.statut_compte, uid))
     except Exception as e:
         erreur_pg(e, "Profil inconnu")
     if not r:
         raise HTTPException(404, "Compte introuvable")
     await journal(u["sub"], "compte.modifier", str(uid), m.model_dump(exclude_none=True))
+    return r
+
+
+# ----------------------------------------------------------------- modification du référentiel
+# couche -> (table, clé primaire, permission, champs modifiables, colonnes de métadonnées présentes)
+REFERENTIEL = {
+    "batiments": ("geo.batiment", "id_bat", "referentiel.editer",
+                  ["num_villa", "type_bat", "usage_secondaire", "nom", "statut_occupation", "nb_niveaux", "nb_logements", "nb_menages_estime",
+                   "annee_construction", "type_toiture", "materiau_murs", "etat", "fissures_visibles", "raccord_electricite", "raccord_eau",
+                   "assainissement", "acces_pmr"], ["date_releve", "releve_par"]),
+    "voirie": ("geo.voirie", "id_voie", "referentiel.editer",
+               ["nom_voie", "nom_usage", "classe", "revetement", "etat", "largeur_chaussee_m", "sens_circulation", "trottoirs",
+                "trottoirs_encombres", "caniveau", "eclairee", "ralentisseurs", "stationnement", "ensablement", "inondable",
+                "date_derniere_refection"], ["date_releve"]),
+    "eclairage": ("geo.poteau_electrique", "id_poteau", "referentiel.editer",
+                  ["num_poteau", "type_support", "lampadaire", "etat_fonctionnement", "type_lampe", "puissance_w", "alimentation",
+                   "etat_support", "incline", "cables_pendants", "branchements_sauvages", "gestionnaire", "date_derniere_verif"], ["date_releve"]),
+    "reseaux": ("geo.reseau_troncon", "id_troncon", "referentiel.editer",
+                ["gestionnaire", "mode_pose", "materiau", "diametre_mm", "etat", "obstrue", "date_dernier_curage"], ["date_releve"]),
+    "ouvrages": ("geo.reseau_ouvrage", "id_ouvrage", "referentiel.editer", ["couvercle", "etat", "obstrue", "profondeur_m", "date_controle"], []),
+    "stationnement": ("geo.stationnement", "id_stat", "referentiel.editer",
+                      ["nom", "exploitant", "telephone", "capacite", "payant", "tarif_fcfa", "tarif_unite", "horaires", "gardiennage",
+                       "eclaire", "nuisances", "etat"], []),
+    "zones_inondables": ("geo.zone_inondable", "id_zi", "referentiel.editer",
+                         ["nom", "niveau_alea", "hauteur_max_cm", "duree_stagnation_j", "frequence", "cause", "mesures_existantes",
+                          "mesures_proposees"], []),
+    "transport_arrets": ("geo.transport_arret", "id_arret", "referentiel.editer", ["nom_arret", "abri", "banc", "eclaire"], []),
+    "equipements": ("geo.equipement", "id_equip", "referentiel.editer",
+                    ["nom", "adresse", "telephone", "horaires", "gestionnaire", "etat", "description"], []),
+    "cameras": ("geo.camera", "code_camera", "camera.superviser",
+                ["nom", "statut", "type_camera", "orientation_deg", "angle_champ_deg", "portee_m", "vision_nocturne", "flux_url"], []),
+}
+
+
+@app.patch("/api/admin/referentiel/{couche}/{cle}")
+async def modifier_entite(couche: str, cle: str, valeurs: dict, u=Depends(utilisateur)):
+    if couche not in REFERENTIEL:
+        raise HTTPException(404, "Couche inconnue")
+    table, pk, perm, champs, meta = REFERENTIEL[couche]
+    if not autorise(u, perm):
+        raise HTTPException(403, "Votre profil ne permet pas de modifier cette couche.")
+    autorises = set(champs) | ({"fiabilite", "donnees_fictives"} if couche != "cameras" else set())
+    maj = {k: (None if v == "" else v) for k, v in valeurs.items() if k in autorises}   # liste blanche des colonnes
+    if not maj:
+        raise HTTPException(422, "Aucun champ modifiable fourni.")
+    sets = [f"{k} = %s" for k in maj]
+    params = list(maj.values())
+    if "date_releve" in meta:
+        sets.append("date_releve = current_date")
+    if "releve_par" in meta:
+        sets.append("releve_par = %s"); params.append(u["nom"])
+    cle_val = cle if pk == "code_camera" else int(cle) if cle.isdigit() else None
+    if cle_val is None:
+        raise HTTPException(422, "Identifiant invalide.")
+    try:
+        r = await une(f"UPDATE {table} SET {', '.join(sets)} WHERE {pk} = %s RETURNING {pk}", (*params, cle_val))
+    except Exception as e:
+        erreur_pg(e, "Valeur refusée par la base")
+    if not r:
+        raise HTTPException(404, "Entité introuvable")
+    if couche in ("batiments", "zones_inondables"):
+        await lignes("SELECT geo.calculer_exposition_inondation()")
+    await journal(u["sub"], "referentiel." + couche, str(cle), maj)
+    return {"couche": couche, "cle": cle, "modifie": list(maj)}
+
+
+# ----------------------------------------------------------------- gestion de la photothèque
+class NouvelAlbum(BaseModel):
+    slug: str = Field(..., pattern="^[a-z0-9-]{3,60}$")
+    titre: str = Field(..., min_length=3, max_length=120)
+    description: str | None = Field(None, max_length=600)
+    date_album: str | None = None
+    code_prog: str | None = None
+
+
+@app.post("/api/admin/albums", status_code=201)
+async def creer_album(a: NouvelAlbum, u=Depends(exige("phototheque.editer"))):
+    try:
+        await lignes("INSERT INTO citoyen.album (slug, titre, description, date_album, code_prog) VALUES (%s,%s,%s,%s,%s)",
+                     (a.slug, a.titre, a.description, a.date_album, a.code_prog))
+    except Exception as e:
+        if "unique" in str(e).lower() or "duplicate" in str(e).lower():
+            raise HTTPException(409, "Un album porte déjà cet identifiant.")
+        erreur_pg(e, "Album refusé")
+    await journal(u["sub"], "album.creer", a.slug)
+    return {"slug": a.slug}
+
+
+@app.post("/api/admin/albums/{slug}/photos", status_code=201)
+async def ajouter_photo(slug: str, fichier: UploadFile = File(...), legende: str | None = Form(None), u=Depends(exige("phototheque.editer"))):
+    if not await une("SELECT 1 AS ok FROM citoyen.album WHERE slug = %s", (slug,)):
+        raise HTTPException(404, "Album introuvable")
+    donnees = await fichier.read(TAILLE_MAX * 3 + 1)
+    if len(donnees) > TAILLE_MAX * 3:
+        raise HTTPException(413, "Photo trop lourde (24 Mo maximum).")
+    try:
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(donnees))).convert("RGB")
+    except Exception:
+        raise HTTPException(422, "Ce fichier n'est pas une image lisible.")
+    dossier = MEDIA_DIR / "phototheque" / slug
+    dossier.mkdir(parents=True, exist_ok=True)
+    nom = uuid.uuid4().hex[:12]
+    grande = im.copy(); grande.thumbnail((1600, 1600))
+    grande.save(dossier / f"{nom}.jpg", "JPEG", quality=84, optimize=True, progressive=True)   # EXIF supprimés
+    ImageOps.fit(im, (480, 360)).save(dossier / f"v-{nom}.jpg", "JPEG", quality=78, optimize=True)
+    base = f"{MEDIA_URL}/phototheque/{slug}"
+    r = await une("""INSERT INTO citoyen.photo (album, fichier, vignette, legende, credit, largeur, hauteur, ordre)
+                     VALUES (%s,%s,%s,%s,'PRODEV4',%s,%s,(SELECT coalesce(max(ordre),0)+1 FROM citoyen.photo WHERE album=%s))
+                     RETURNING id_photo""", (slug, f"{base}/{nom}.jpg", f"{base}/v-{nom}.jpg", legende, grande.width, grande.height, slug))
+    await lignes("UPDATE citoyen.album SET couverture = %s WHERE slug = %s AND couverture IS NULL", (f"{base}/v-{nom}.jpg", slug))
+    return {"id_photo": r["id_photo"], "fichier": f"{base}/{nom}.jpg"}
+
+
+class MajPhoto(BaseModel):
+    publie: bool | None = None
+    legende: str | None = Field(None, max_length=300)
+
+
+@app.patch("/api/admin/photos/{id_photo}")
+async def maj_photo(id_photo: int, m: MajPhoto, u=Depends(exige("phototheque.editer"))):
+    r = await une("UPDATE citoyen.photo SET publie = coalesce(%s, publie), legende = coalesce(%s, legende) WHERE id_photo = %s RETURNING id_photo",
+                  (m.publie, m.legende, id_photo))
+    if not r:
+        raise HTTPException(404, "Photo introuvable")
     return r
 
 

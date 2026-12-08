@@ -40,6 +40,9 @@ CREATE TABLE auth.utilisateur (
   id_quart        text REFERENCES geo.quartier,
   num_villa       text,
   actif           boolean NOT NULL DEFAULT true,
+  statut_compte   text NOT NULL DEFAULT 'EN_ATTENTE' CHECK (statut_compte IN ('EN_ATTENTE','VALIDE','SUSPENDU')),
+  valide_par      uuid,
+  date_validation timestamptz,
   email_verifie   boolean NOT NULL DEFAULT false,
   date_creation   timestamptz NOT NULL DEFAULT now(),
   derniere_connexion timestamptz,
@@ -74,21 +77,25 @@ RETURNS uuid LANGUAGE plpgsql AS $$
 DECLARE v uuid;
 BEGIN
   IF length(p_mdp) < 8 THEN RAISE EXCEPTION 'Le mot de passe doit contenir au moins 8 caractères'; END IF;
-  INSERT INTO auth.utilisateur (nom_complet, mot_de_passe, email, telephone, profil, id_quart, num_villa)
-  VALUES (p_nom, crypt(p_mdp, gen_salt('bf', 10)), lower(nullif(p_email,'')), nullif(p_tel,''), p_profil, p_quart, p_villa)
+  INSERT INTO auth.utilisateur (nom_complet, mot_de_passe, email, telephone, profil, id_quart, num_villa, statut_compte)
+  VALUES (p_nom, crypt(p_mdp, gen_salt('bf', 10)), lower(nullif(p_email,'')), nullif(p_tel,''), p_profil, p_quart, p_villa,
+          CASE WHEN p_profil = 'RESIDENT' THEN 'EN_ATTENTE' ELSE 'VALIDE' END)
   RETURNING id_utilisateur INTO v;
   RETURN v;
 END $$;
 
 -- Vérification des identifiants (email ou téléphone) avec verrouillage après 5 échecs
 CREATE OR REPLACE FUNCTION auth.verifier(p_identifiant text, p_mdp text)
-RETURNS TABLE (id_utilisateur uuid, nom_complet text, profil text, permissions text[])
+RETURNS TABLE (id_utilisateur uuid, nom_complet text, profil text, permissions text[], statut_compte text)
 LANGUAGE plpgsql AS $$
 DECLARE u auth.utilisateur;
 BEGIN
   SELECT * INTO u FROM auth.utilisateur
   WHERE (email = lower(p_identifiant) OR telephone = p_identifiant) AND actif;
   IF NOT FOUND THEN RETURN; END IF;
+  IF u.statut_compte = 'SUSPENDU' THEN
+    RAISE EXCEPTION 'Ce compte est suspendu. Contactez l''équipe PRODEV4.';
+  END IF;
   IF u.bloque_jusqua IS NOT NULL AND u.bloque_jusqua > now() THEN
     RAISE EXCEPTION 'Compte temporairement bloqué. Réessayez dans quelques minutes.';
   END IF;
@@ -96,7 +103,12 @@ BEGIN
     UPDATE auth.utilisateur SET derniere_connexion = now(), tentatives_echouees = 0, bloque_jusqua = NULL
     WHERE auth.utilisateur.id_utilisateur = u.id_utilisateur;
     INSERT INTO auth.journal (id_utilisateur, action) VALUES (u.id_utilisateur, 'connexion');
-    RETURN QUERY SELECT u.id_utilisateur, u.nom_complet, u.profil, p.permissions FROM ref.profil p WHERE p.code = u.profil;
+    -- compte en attente de validation : droits réduits (signaler, faire une demande, consulter son espace)
+    RETURN QUERY SELECT u.id_utilisateur, u.nom_complet, u.profil,
+      CASE WHEN u.statut_compte = 'VALIDE' THEN p.permissions
+           ELSE ARRAY['compte.lire_siens','signalement.creer','demande.creer'] END,
+      u.statut_compte
+    FROM ref.profil p WHERE p.code = u.profil;
   ELSE
     UPDATE auth.utilisateur SET tentatives_echouees = tentatives_echouees + 1,
       bloque_jusqua = CASE WHEN tentatives_echouees + 1 >= 5 THEN now() + interval '15 minutes' END

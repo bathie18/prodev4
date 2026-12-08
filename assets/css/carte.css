@@ -101,3 +101,5 @@
 .etiquette-quartier { background: transparent; border: 0; box-shadow: none; font: 800 17px var(--titre); color: var(--vert-fonce);
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 6px #fff; }
 .etiquette-quartier::before { display: none; }
+
+#carte.fond-vide { background: #ffffff; }

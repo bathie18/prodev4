@@ -83,7 +83,24 @@
   };
   const MASQUES = new Set(["donnees_fictives", "id_bat", "id_voie", "id_troncon", "id_ouvrage", "id_poteau", "id_stat", "id_zi", "id_arret", "ordre", "mode_releve", "releve_par", "couleur", "id_ligne"]);
   const QUARTIERS = { parc_ass_03: "Unité 03", parc_ass_04: "Unité 04" };
+  // libellés des valeurs codées, repris des formulaires de modification (assets/js/edition.js)
+  const LIB_VALEURS = {};
+  Object.values((P.edition || {}).FORMULAIRES || {}).forEach(f => f.champs.forEach(([k, , t]) => {
+    if (t && typeof t === "object") LIB_VALEURS[k] = { ...(LIB_VALEURS[k] || {}), ...t };
+  }));
+  Object.assign(LIB_VALEURS, {
+    type_reseau: { ELEC_BT: "Électricité basse tension", ELEC_MT: "Électricité moyenne tension", ECLAIRAGE: "Éclairage public", ASS_EU: "Eaux usées", ASS_EP: "Eaux pluviales", EAU_POTABLE: "Eau potable", TELECOM: "Télécoms" },
+    nature: { TRANSFORMATEUR: "Transformateur", REGARD: "Regard", AVALOIR: "Avaloir", BORNE_FONTAINE: "Borne fontaine", COFFRET: "Coffret", ARMOIRE_ECLAIRAGE: "Armoire d'éclairage" },
+    statut_juridique: { NATIONALE: "Nationale", DEPARTEMENTALE: "Départementale", COMMUNALE: "Communale", PRIVEE: "Privée", NON_CLASSEE: "Non classée" },
+    usage: { DISTRIBUTION: "Distribution", ECLAIRAGE: "Éclairage", MIXTE: "Mixte" },
+    type_stat: { PARKING: "Parking", GARAGE_MECANIQUE: "Garage mécanique", GARAGE_PRIVE: "Garage privé", GARE_ROUTIERE: "Gare routière", STATION_TAXI: "Station de taxis", STATION_CLANDO: "Station de clandos", STATIONNEMENT_RUE: "Stationnement de rue" },
+    vehicules: { VOITURES: "Voitures", DEUX_ROUES: "Deux-roues", POIDS_LOURDS: "Poids lourds", TAXIS: "Taxis", MIXTE: "Tous véhicules" },
+    fiabilite: { A_VERIFIER: "À vérifier", FAIBLE: "Faible", MOYENNE: "Moyenne", BONNE: "Bonne", CERTIFIEE: "Certifiée" },
+    expose_inondation: { FAIBLE: "Aléa faible", MOYEN: "Aléa moyen", FORT: "Aléa fort", TRES_FORT: "Aléa très fort" },
+    statut: { EN_LIGNE: "En ligne", HORS_LIGNE: "Hors ligne", MAINTENANCE: "Maintenance", EN_PROJET: "En projet" }
+  });
   const valeur = (k, v) => {
+    if (LIB_VALEURS[k] && typeof v === "string" && LIB_VALEURS[k][v]) return LIB_VALEURS[k][v];
     if (v === true) return "Oui";
     if (v === false) return "Non";
     if (Array.isArray(v)) return v.join(", ");
@@ -115,19 +132,22 @@
 
   // ================================================================ carte
   const carte = L.map("carte", { zoomControl: true, minZoom: 13, maxZoom: 21, preferCanvas: true }).setView(C.CENTRE, C.ZOOM);
+  window.__carte = carte;   // accès console pour le débogage
   const fonds = {
     plan: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 21, maxNativeZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }),
-    clair: L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 21, maxNativeZoom: 20, attribution: '© OpenStreetMap, © CARTO' }),
+    vide: L.layerGroup(),   // fond blanc : seules les couches du quartier sont affichées
     satellite: L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 21, maxNativeZoom: 19, attribution: "Imagerie © Esri, Maxar, Earthstar Geographics" })
   };
   fonds.plan.addTo(carte);
   document.getElementById("fonds").addEventListener("change", (ev) => {
     Object.values(fonds).forEach(f => carte.removeLayer(f));
-    fonds[ev.target.value].addTo(carte).bringToBack();
+    fonds[ev.target.value].addTo(carte);
+    carte.getContainer().classList.toggle("fond-vide", ev.target.value === "vide");
   });
   L.control.scale({ imperial: false }).addTo(carte);
-  carte.createPane("surfaces").style.zIndex = 390;
-  carte.createPane("lignes").style.zIndex = 410;
+  // Un seul canevas pour toutes les couches vectorielles : avec plusieurs canevas superposés,
+  // celui du dessus interceptait les clics destinés aux couches du dessous (bâti notamment).
+  const R = L.canvas({ padding: .5, tolerance: 6 });
 
   document.getElementById("mode-info").innerHTML = P.connecte
     ? "Données en direct depuis la base PRODEV4."
@@ -140,9 +160,9 @@
 
   const COUCHES = [
     { groupe: "Territoire", id: "zone_intervention", libelle: "Périmètre PRODEV4", symbole: "surface", couleur: "#6FBF44", actif: true,
-      construire: (fc) => { perimetre = fc; return L.geoJSON(fc, { pane: "surfaces", interactive: false, style: { color: "#18211A", weight: 3, fillColor: "#6FBF44", fillOpacity: .08, dashArray: "8 6" } }); } },
+      construire: (fc) => { perimetre = fc; return L.geoJSON(fc, { renderer: R, interactive: false, style: { color: "#18211A", weight: 3, fillColor: "#6FBF44", fillOpacity: .08, dashArray: "8 6" } }); } },
     { groupe: "Territoire", id: "quartiers", libelle: "Unités 03 et 04", symbole: "surface", couleur: "#ffffff", fictif: true,
-      construire: (fc) => L.geoJSON(fc, { pane: "surfaces", style: { color: "#1E4D2B", weight: 2, fillOpacity: 0, dashArray: "2 6" },
+      construire: (fc) => L.geoJSON(fc, { renderer: R, style: { color: "#1E4D2B", weight: 2, fillOpacity: 0, dashArray: "2 6" },
         onEachFeature: (f, l) => l.bindTooltip(f.properties.nom_quart, { permanent: true, direction: "center", className: "etiquette-quartier" }) }) },
 
     { groupe: "Lieux du quartier", id: "equipements", libelle: "Équipements et lieux", symbole: "point", couleur: "#2f6fd6", actif: true,
@@ -183,7 +203,7 @@
 
     { groupe: "Référentiel urbain", id: "batiments", libelle: "Bâti", symbole: "surface", couleur: "#c9cfc2", fictif: true, actif: true,
       legende: Object.values(BATI).filter(b => b[0] !== "Autre").map(b => [b[0], b[1], "s"]),
-      construire: (fc) => L.geoJSON(fc, { pane: "surfaces",
+      construire: (fc) => L.geoJSON(fc, { renderer: R,
         style: (f) => ({ color: "#5d6659", weight: .6, fillColor: (BATI[f.properties.type_bat] || BATI.AUTRE)[1], fillOpacity: f.properties.type_bat === "HABITATION" ? .65 : .9 }),
         onEachFeature: (f, l) => { const p = f.properties;
           l.bindPopup(`<h3>${e(p.nom || (BATI[p.type_bat] || BATI.AUTRE)[0])}${fictif(p)}</h3><p class="popup-meta">Villa ${e(p.num_villa || "?")}, ${e(QUARTIERS[p.id_quart] || "")}</p>${tableAttributs(p, ["nom", "num_villa", "type_libelle"])}`, { maxWidth: 320 });
@@ -191,7 +211,7 @@
 
     { groupe: "Référentiel urbain", id: "voirie", libelle: "Voirie", symbole: "ligne", couleur: "#e08a1e", fictif: true, actif: true,
       legende: [...["AXE_PRINCIPAL", "VOIE_SECONDAIRE", "RUE_DESSERTE", "RUELLE"].map(k => [VOIE[k][0], VOIE[k][1], "l"]), ["Tracé en pointillés : mauvais état", "repeating-linear-gradient(90deg,#7c8577 0 3px,transparent 3px 6px)", "l"]],
-      construire: (fc) => L.geoJSON(fc, { pane: "lignes",
+      construire: (fc) => L.geoJSON(fc, { renderer: R,
         style: (f) => { const v = VOIE[f.properties.classe] || VOIE.RUE_DESSERTE; return { color: v[1], weight: v[2], opacity: .85, dashArray: f.properties.etat === "MAUVAIS" ? "1 6" : null, lineCap: "round" }; },
         onEachFeature: (f, l) => { const p = f.properties;
           l.bindPopup(`<h3>${e(p.nom_voie || p.code_voie)}${fictif(p)}</h3><p class="popup-meta">${e((VOIE[p.classe] || [""])[0])}</p>${tableAttributs(p, ["nom_voie", "classe", "classe_libelle"])}`, { maxWidth: 320 });
@@ -201,14 +221,14 @@
       legende: Object.values(LAMPE).map(x => [x[0], x[1]]),
       construire: (fc) => L.geoJSON(fc, {
         pointToLayer: (f, ll) => { const p = f.properties, k = p.lampadaire ? (p.etat_fonctionnement || "ALLUME") : "SANS";
-          return L.circleMarker(ll, { radius: p.lampadaire ? 5 : 3.5, color: "#18211A", weight: 1, fillColor: LAMPE[k][1], fillOpacity: 1 }); },
+          return L.circleMarker(ll, { renderer: R, radius: p.lampadaire ? 5 : 3.5, color: "#18211A", weight: 1, fillColor: LAMPE[k][1], fillOpacity: 1 }); },
         onEachFeature: (f, l) => { const p = f.properties;
           l.bindPopup(`<h3>${p.lampadaire ? "Lampadaire" : "Poteau"} ${e(p.num_poteau || "")}${fictif(p)}</h3>${tableAttributs(p, ["num_poteau"])}
             ${p.lampadaire && p.etat_fonctionnement !== "ALLUME" ? `<p><button class="lien-action" data-signaler="LAMPADAIRE" data-lat="${f.geometry.coordinates[1]}" data-lon="${f.geometry.coordinates[0]}">Signaler ce lampadaire</button></p>` : ""}`, { maxWidth: 320 }); } }) },
 
     { groupe: "Référentiel urbain", id: "reseaux", libelle: "Réseaux (électricité, assainissement)", symbole: "ligne", couleur: "#6d4c41", fictif: true,
       legende: Object.values(RESEAU).slice(0, 5).map(r => [r[0], r[1], "l"]),
-      construire: (fc) => L.geoJSON(fc, { pane: "lignes",
+      construire: (fc) => L.geoJSON(fc, { renderer: R,
         style: (f) => { const r = RESEAU[f.properties.type_reseau] || ["", "#555", null]; return { color: r[1], weight: f.properties.obstrue ? 4 : 2.2, dashArray: r[2], opacity: .9 }; },
         onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<h3>${e((RESEAU[p.type_reseau] || [p.type_reseau])[0])}${fictif(p)}</h3>${tableAttributs(p, ["type_reseau", "type_libelle"])}`, { maxWidth: 320 }); } }) },
     { groupe: "Référentiel urbain", id: "ouvrages", libelle: "Regards, avaloirs, transformateurs", symbole: "point", couleur: "#00838f", fictif: true,
@@ -217,11 +237,11 @@
         pointToLayer: (f, ll) => { const p = f.properties, c = { REGARD: "#6d4c41", AVALOIR: "#1e88e5", TRANSFORMATEUR: "#8e24aa", BORNE_FONTAINE: "#0277bd" }[p.nature] || "#555";
           const gros = ["TRANSFORMATEUR", "BORNE_FONTAINE"].includes(p.nature);
           return gros ? L.marker(ll, { icon: marqueur(c, p.nature === "TRANSFORMATEUR" ? "zap" : "droplet", "petit carre") })
-            : L.circleMarker(ll, { radius: 3.5, color: p.obstrue ? "#c8432b" : "#fff", weight: p.obstrue ? 2 : 1, fillColor: c, fillOpacity: 1 }); },
+            : L.circleMarker(ll, { renderer: R, radius: 3.5, color: p.obstrue ? "#c8432b" : "#fff", weight: p.obstrue ? 2 : 1, fillColor: c, fillOpacity: 1 }); },
         onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<h3>${e(valeur("nature", p.nature))} ${e(p.code_ouvrage || "")}${fictif(p)}</h3>${tableAttributs(p, ["nature", "code_ouvrage", "type_libelle"])}`, { maxWidth: 320 }); } }) },
 
     { groupe: "Mobilité", id: "transport_lignes", libelle: "Lignes de bus", symbole: "ligne", couleur: "#1565c0", fictif: true,
-      construire: (fc) => L.geoJSON(fc, { pane: "lignes", style: (f) => ({ color: f.properties.couleur || "#1565c0", weight: 5, opacity: .75 }),
+      construire: (fc) => L.geoJSON(fc, { renderer: R, style: (f) => ({ color: f.properties.couleur || "#1565c0", weight: 5, opacity: .75 }),
         onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<h3>${e(p.nom_ligne)}${fictif(p)}</h3>${tableAttributs(p, ["nom_ligne"])}`); } }) },
     { groupe: "Mobilité", id: "transport_arrets", libelle: "Arrêts de bus", symbole: "point", couleur: "#1565c0", fictif: true,
       construire: (fc) => L.geoJSON(fc, {
@@ -230,7 +250,7 @@
         onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<h3>${e(p.nom_arret)}${fictif(p)}</h3>${tableAttributs(p, ["nom_arret"])}`); } }) },
     { groupe: "Mobilité", id: "stationnement", libelle: "Parkings et garages", symbole: "point", couleur: "#455a64", fictif: true,
       legende: [["Parking", "#455a64"], ["Garage mécanique", "#795548"], ["Station taxis", "#f08c00"]],
-      construire: (fc) => L.geoJSON(fc, {
+      construire: (fc) => L.geoJSON(fc, { renderer: R,
         style: { color: "#455a64", weight: 1.5, fillColor: "#90a4ae", fillOpacity: .5 },
         pointToLayer: (f, ll) => { const t = f.properties.type_stat;
           const [c, ic] = t.startsWith("GARAGE") ? ["#795548", "wrench"] : t.startsWith("STATION") ? ["#f08c00", "car-taxi-front"] : ["#455a64", "square-parking"];
@@ -240,7 +260,7 @@
 
     { groupe: "Risques et sécurité", id: "zones_inondables", libelle: "Zones inondables", symbole: "surface", couleur: "#2166ac", fictif: true,
       legende: Object.values(ALEA).map(a => ["Aléa " + a[0].toLowerCase(), a[1], "s"]),
-      construire: (fc) => L.geoJSON(fc, { pane: "surfaces",
+      construire: (fc) => L.geoJSON(fc, { renderer: R,
         style: (f) => ({ color: (ALEA[f.properties.niveau_alea] || ALEA.MOYEN)[1], weight: 1.5, fillColor: (ALEA[f.properties.niveau_alea] || ALEA.MOYEN)[1], fillOpacity: .42 }),
         onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<h3>${e(p.nom || "Zone inondable")}${fictif(p)}</h3>${tableAttributs({ ...p, surface_m2_zi: p.surface_m2 }, ["nom", "alea_libelle"])}`, { maxWidth: 330 }); } }) },
     { groupe: "Risques et sécurité", id: "cameras", libelle: "Caméras Qsafe", symbole: "point", couleur: "#5b4bc4", fictif: true,
@@ -255,6 +275,14 @@
     if (etat[def.id] && etat[def.id].charge) return etat[def.id];
     const fc = def.charger ? await def.charger() : await P.couche(def.id);
     const calque = def.construire(fc);
+    if (P.edition && P.edition.peutModifier(def.id)) {
+      calque.eachLayer(l => { const pp = l.getPopup && l.getPopup();
+        if (pp) l.setPopupContent(pp.getContent() + `<p style="margin-top:.6rem"><button class="bouton bouton-vert petit" data-modifier="${def.id}"><i data-lucide="pencil"></i>Modifier la fiche</button></p>`); });
+    }
+    if (def.id === "signalements" && P.peut("signalement.moderer")) {
+      calque.eachLayer(l => { const pp = l.getPopup && l.getPopup();
+        if (pp) l.setPopupContent(pp.getContent() + `<p style="margin-top:.6rem"><a class="bouton bouton-vert petit" href="espace.html#signalements">Traiter ce signalement</a></p>`); });
+    }
     etat[def.id] = { calque, nb: fc.features.length, charge: true };
     const nb = document.querySelector(`[data-nb="${def.id}"]`);
     if (nb) nb.textContent = fc.features.length;
@@ -308,6 +336,13 @@
   });
   // compteurs des couches non chargées (en arrière-plan)
   COUCHES.filter(d => !d.actif).forEach(def => charger(def).catch(() => { document.querySelector(`[data-nb="${def.id}"]`).textContent = "–"; }));
+
+  // ordre d'affichage sur le canevas commun : surfaces, puis lignes, puis points
+  const ORDRE = ["zone_intervention", "quartiers", "zones_inondables", "batiments", "stationnement", "voirie", "reseaux", "transport_lignes", "eclairage", "ouvrages"];
+  function reordonner() {
+    ORDRE.forEach(id => { const st = etat[id]; if (st && carte.hasLayer(st.calque) && st.calque.bringToFront) st.calque.bringToFront(); });
+  }
+  carte.on("layeradd", () => { clearTimeout(reordonner.t); reordonner.t = setTimeout(reordonner, 30); });
 
   function majBandeau() {
     const actifFictif = COUCHES.some(d => d.fictif && etat[d.id] && carte.hasLayer(etat[d.id].calque));
@@ -413,6 +448,26 @@
   }
 
   carte.on("click", (ev) => { if (vue === "signaler") placer(ev.latlng, "carte"); });
+  // « Modifier la fiche » (profils autorisés)
+  carte.on("popupopen", (ev) => {
+    P.icones();
+    const b = ev.popup.getElement().querySelector("[data-modifier]");
+    if (!b) return;
+    b.addEventListener("click", async () => {
+      const couche = b.dataset.modifier, couches = ev.popup._source;
+      const props = couches && couches.feature ? couches.feature.properties : null;
+      if (!props) return;
+      carte.closePopup();
+      const r = await P.edition.ouvrir(couche, props);
+      if (!r) return;
+      const def = COUCHES.find(d => d.id === couche);
+      carte.removeLayer(etat[couche].calque);
+      for (let i = lieux.length - 1; i >= 0; i--) if (lieux[i].couche && lieux[i].couche.feature && etat[couche].calque.hasLayer(lieux[i].couche)) lieux.splice(i, 1);
+      etat[couche] = null;
+      (await charger(def)).calque.addTo(carte);
+      rendreLieux(document.getElementById("recherche").value);
+    });
+  });
   // « Signaler ce lampadaire » depuis une fiche
   carte.on("popupopen", (ev) => {
     const b = ev.popup.getElement().querySelector("[data-signaler]");

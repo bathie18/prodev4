@@ -100,7 +100,9 @@
   let filtre = "";
 
   const tel = (t) => String(t || "").replace(/\D/g, "");
-  const wa = (t) => { const n = tel(t); return "https://wa.me/" + (n.length === 9 ? "221" + n : n); };
+  // lien WhatsApp : numéro au format international (221 + 9 chiffres) et message prérempli
+  const wa = (t, titre) => { const n = tel(t); return "https://wa.me/" + (n.length === 9 ? "221" + n : n)
+    + "?text=" + encodeURIComponent(`Bonjour, je vous contacte au sujet de votre annonce « ${titre} » vue sur la plateforme PRODEV4.`); };
 
   function carte(a) {
     const photo = (a.photos || [])[0];
@@ -116,8 +118,8 @@
         ${a.horaires ? `<span class="lieu"><i data-lucide="clock"></i>${e(a.horaires)}</span>` : ""}
         <span class="lieu"><i data-lucide="user-round"></i>${e(a.nom_contact)}, ${P.dateCourte(a.date_publication || a.date_creation)}</span>
         <div class="annonce-contact">
-          <a class="bouton bouton-contour" href="tel:${tel(a.telephone)}"><i data-lucide="phone"></i>Appeler</a>
-          ${a.whatsapp ? `<a class="bouton bouton-whatsapp" href="${wa(a.telephone)}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a>` : ""}
+          <a class="bouton bouton-contour" href="tel:${tel(a.telephone).length === 9 ? "+221" + tel(a.telephone) : tel(a.telephone)}"><i data-lucide="phone"></i>Appeler</a>
+          ${a.whatsapp ? `<a class="bouton bouton-whatsapp" href="${wa(a.telephone, a.titre)}" target="_blank" rel="noopener"><i data-lucide="message-circle"></i>WhatsApp</a>` : ""}
         </div>
       </div></article>`;
   }

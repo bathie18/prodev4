@@ -1,0 +1,39 @@
+{
+  "_note": "Éléments FICTIFS en attente de traitement, pour tester l'espace d'administration en démonstration.",
+  "annonces": [
+    {
+      "reference": "ANN-DEMO-101", "type_annonce": "VENTE", "rubrique": "MAISON", "statut": "EN_ATTENTE",
+      "titre": "Ventilateur sur pied", "description": "Ventilateur 3 vitesses, fonctionne bien, quelques rayures sur le socle.",
+      "prix_fcfa": 12000, "prix_negociable": true, "etat_article": "BON", "nom_contact": "Khady (fictif)", "telephone": "77 000 01 01",
+      "whatsapp": true, "adresse": "Unité 04", "photos": [], "date_creation": "2026-12-07T17:20:00Z"
+    },
+    {
+      "reference": "ANN-DEMO-102", "type_annonce": "COMMERCE", "rubrique": "MODE_BEAUTE", "statut": "EN_ATTENTE",
+      "titre": "Salon de coiffure Belle Dame", "description": "Tresses, tissages et soins. Ouverture d'un nouveau salon près du marché.",
+      "nom_contact": "Aminata (fictif)", "telephone": "78 000 01 02", "whatsapp": true, "adresse": "Près du marché U3",
+      "horaires": "Mardi au dimanche, 10 h - 21 h", "photos": [], "date_creation": "2026-12-08T09:05:00Z"
+    }
+  ],
+  "demandes": [
+    { "reference": "DEM-DEMO-001", "type_demande": "BOUTIQUE_SOLIDAIRE", "nom": "Mame Diarra (fictif)", "telephone": "77 000 02 01",
+      "id_quart": "parc_ass_04", "num_villa": "231", "nb_personnes": 9, "message": "Famille de 9 personnes, mon mari est malade.", "statut": "RECUE", "date_creation": "2026-12-06T10:00:00Z" },
+    { "reference": "DEM-DEMO-002", "type_demande": "KIT_SCOLAIRE", "nom": "Abdou (fictif)", "telephone": "76 000 02 02",
+      "id_quart": "parc_ass_03", "num_villa": "118", "nb_personnes": 3, "message": "Trois enfants : CM2, 4e et seconde.", "statut": "RECUE", "date_creation": "2026-12-05T16:40:00Z" },
+    { "reference": "DEM-DEMO-003", "type_demande": "BENEVOLAT", "nom": "Seynabou (fictif)", "telephone": "70 000 02 03",
+      "id_quart": "parc_ass_04", "message": "Étudiante en géographie, je peux aider pour la collecte des données.", "statut": "EN_COURS", "date_creation": "2026-12-01T12:00:00Z" }
+  ],
+  "comptes": [
+    { "id_utilisateur": "DEMO-C001", "nom_complet": "Ousmane Diallo (fictif)", "telephone": "77 000 03 01", "email": null, "id_quart": "parc_ass_04", "num_villa": "305",
+      "profil": "RESIDENT", "statut_compte": "EN_ATTENTE", "actif": true, "date_creation": "2026-12-07T20:15:00Z" },
+    { "id_utilisateur": "DEMO-C002", "nom_complet": "Rokhaya Ba (fictif)", "telephone": "78 000 03 02", "email": "rokhaya@exemple.sn", "id_quart": "parc_ass_03", "num_villa": "142",
+      "profil": "RESIDENT", "statut_compte": "EN_ATTENTE", "actif": true, "date_creation": "2026-12-08T08:30:00Z" },
+    { "id_utilisateur": "DEMO-C003", "nom_complet": "Awa Diop (fictif)", "telephone": "77 000 03 03", "email": null, "id_quart": "parc_ass_04", "num_villa": "214",
+      "profil": "RESIDENT", "statut_compte": "VALIDE", "actif": true, "date_creation": "2026-11-20T10:00:00Z" },
+    { "id_utilisateur": "DEMO-C004", "nom_complet": "Moussa Ndiaye (fictif)", "telephone": "76 000 03 04", "email": null, "id_quart": "parc_ass_04", "num_villa": "260",
+      "profil": "AGENT_TERRAIN", "statut_compte": "VALIDE", "actif": true, "date_creation": "2026-11-02T09:00:00Z" },
+    { "id_utilisateur": "DEMO-C005", "nom_complet": "Cheikh Fall (fictif)", "telephone": "70 000 03 05", "email": null, "id_quart": "parc_ass_03", "num_villa": "101",
+      "profil": "OPERATEUR_QSAFE", "statut_compte": "VALIDE", "actif": true, "date_creation": "2026-10-28T09:00:00Z" },
+    { "id_utilisateur": "DEMO-C006", "nom_complet": "Service technique (fictif)", "telephone": null, "email": "technique@mairie-exemple.sn", "id_quart": null, "num_villa": null,
+      "profil": "PARTENAIRE_MAIRIE", "statut_compte": "VALIDE", "actif": true, "date_creation": "2026-10-15T09:00:00Z" }
+  ]
+}
