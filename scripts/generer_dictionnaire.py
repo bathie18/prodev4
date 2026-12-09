@@ -30,6 +30,9 @@ TABLES = [
     ("geo.zone_inondable", "Zones inondables", "Secteurs où l'eau stagne après les pluies, avec niveau d'aléa et exposition."),
     ("geo.equipement", "Équipements", "Écoles, daaras, santé, sport, parcs, bancs, points de collecte…"),
     ("geo.camera", "Caméras Qsafe", "Parc de vidéoprotection du programme Quartier sûr."),
+    ("geo.parcelle", "Parcellaire", "Parcelles cadastrales ; titre foncier et superficie à l'acte à obtenir auprès des Domaines."),
+    ("geo.arbre", "Arbres plantés", "Patrimoine arboré planté par PRODEV4 et ses partenaires, pour suivre le taux de survie."),
+    ("geo.etablissement_scolaire", "Fiches des établissements scolaires", "Effectifs, classes et équipements des écoles, daaras et cases des tout-petits (complète geo.equipement)."),
     ("menage.domicile", "Domiciles (recensement)", "Fiche de recensement par villa. Données personnelles : accès restreint."),
 ]
 
@@ -97,7 +100,7 @@ with psycopg.connect(DSN) as cn:
 
     for t, titre, desc in TABLES:
         sch, tab = t.split(".")
-        n = cur.execute(f"SELECT count(*), count(*) FILTER (WHERE donnees_fictives) FROM {t}" if tab not in ("domicile",) else f"SELECT count(*), 0 FROM {t}").fetchone()
+        n = cur.execute(f"SELECT count(*), count(*) FILTER (WHERE donnees_fictives) FROM {t}" if tab not in ("domicile", "etablissement_scolaire") else f"SELECT count(*), 0 FROM {t}").fetchone()
         gtype = cur.execute("SELECT type FROM geometry_columns WHERE f_table_schema=%s AND f_table_name=%s", (sch, tab)).fetchone()
         md += ["", f"## {titre}", "", f"Table `{t}`. {desc}", "",
                f"Géométrie : **{gtype[0] if gtype else 'aucune'}**. Entités en base : {n[0]} (dont {n[1]} fictives).", "",

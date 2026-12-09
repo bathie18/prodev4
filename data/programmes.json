@@ -1,274 +1,457 @@
 {
-  "poles": {
-    "SANTE": {
-      "libelle": "Santé",
-      "couleur": "#d64545"
-    },
-    "SOLIDARITE": {
-      "libelle": "Solidarité",
-      "couleur": "#e08a1e"
-    },
-    "EDUCATION_NUMERIQUE": {
-      "libelle": "Éducation & numérique",
-      "couleur": "#2f6fd6"
-    },
-    "ENVIRONNEMENT": {
-      "libelle": "Environnement & cadre de vie",
-      "couleur": "#2e8b57"
-    },
-    "SECURITE": {
-      "libelle": "Sécurité",
-      "couleur": "#5b4bc4"
-    },
-    "ECONOMIE": {
-      "libelle": "Économie locale",
-      "couleur": "#0f8a8a"
-    },
-    "EVENEMENTIEL": {
-      "libelle": "Vivre-ensemble",
-      "couleur": "#c2410c"
-    }
+ "poles": {
+  "SANTE": {
+   "libelle": "Santé",
+   "couleur": "#d64545"
   },
-  "programmes": [
+  "SOLIDARITE": {
+   "libelle": "Solidarité",
+   "couleur": "#e08a1e"
+  },
+  "EDUCATION_NUMERIQUE": {
+   "libelle": "Éducation & numérique",
+   "couleur": "#2f6fd6"
+  },
+  "ENVIRONNEMENT": {
+   "libelle": "Environnement & cadre de vie",
+   "couleur": "#2e8b57"
+  },
+  "SECURITE": {
+   "libelle": "Sécurité",
+   "couleur": "#5b4bc4"
+  },
+  "ECONOMIE": {
+   "libelle": "Économie locale",
+   "couleur": "#0f8a8a"
+  },
+  "EVENEMENTIEL": {
+   "libelle": "Vivre-ensemble",
+   "couleur": "#c2410c"
+  }
+ },
+ "programmes": [
+  {
+   "code": "REBOISEMENT",
+   "nom": "Reboisement du quartier",
+   "sous_titre": "Des arbres plantés, arrosés et protégés par les riverains",
+   "pole": "ENVIRONNEMENT",
+   "statut": "REALISE",
+   "frequence": "Deux campagnes, suivi permanent",
+   "icone": "tree-deciduous",
+   "description": "En 2019, lors de la Journée de l'environnement, PRODEV4 a planté 100 arbres avec Camp Climat sn et 1twito 1arbre : plus de 80 % sont arrivés à maturité. Une deuxième phase de 135 plants a suivi lors de la Journée nationale de l'Arbre, avec l'ONG Nebeday.",
+   "bilan": [
+    "100 arbres plantés en 2019, plus de 80 % arrivés à maturité",
+    "135 plants lors de la 2e phase (Journée nationale de l'Arbre)",
+    "Arrosage confié aux familles riveraines, troncs protégés et peints"
+   ],
+   "partenaires": [
+    "Camp Climat sn",
+    "1twito 1arbre",
+    "ONG Nebeday"
+   ],
+   "objectifs": [
+    "Rafraîchir les rues et lutter contre l'ensablement",
+    "Confier chaque arbre à une famille qui l'arrose",
+    "Suivre le taux de survie sur la carte (couche « Arbres plantés »)"
+   ],
+   "public_cible": "Tous les riverains, écoles du quartier"
+  },
+  {
+   "code": "ALLEE_CINEMA",
+   "nom": "Aménagement de la grande allée du Cinéma",
+   "sous_titre": "D'un dépotoir à un espace vert",
+   "pole": "ENVIRONNEMENT",
+   "statut": "REALISE",
+   "frequence": "Chantier de 3 jours",
+   "icone": "shovel",
+   "description": "Les 72 mètres de la grande allée du Cinéma, longtemps occupés par un dépotoir et une écurie, ont été transformés en espace vert en trois jours de chantier citoyen, avec l'association And Defar Golf Sud.",
+   "bilan": [
+    "72 m d'allée débarrassés des déchets et de l'écurie",
+    "Plantations et mobilier installés en 3 jours"
+   ],
+   "partenaires": [
+    "And Defar Golf Sud"
+   ],
+   "objectifs": [
+    "Rendre l'allée aux piétons et aux familles",
+    "Empêcher le retour du dépôt sauvage"
+   ],
+   "public_cible": "Riverains de l'allée, enfants"
+  },
+  {
+   "code": "ADRESSAGE",
+   "nom": "Adressage et embellissement",
+   "sous_titre": "Une plaque numérotée sur chaque maison",
+   "pole": "ENVIRONNEMENT",
+   "statut": "REALISE",
+   "frequence": "25 et 26 décembre 2021",
+   "icone": "signpost",
+   "description": "Les 25 et 26 décembre 2021, PRODEV4 a posé des plaques numérotées sur les maisons, installé des poubelles et décoré les rues, avec des journées dédiées aux femmes du quartier. L'adressage facilite les secours, les livraisons et l'enquête domiciles.",
+   "bilan": [
+    "Plaques numérotées posées sur les maisons",
+    "Poubelles installées dans les rues",
+    "Rues nettoyées et décorées"
+   ],
+   "objectifs": [
+    "Donner une adresse à chaque foyer",
+    "Faciliter l'intervention des secours et des services",
+    "Relier chaque plaque à la fiche du bâtiment sur la carte"
+   ],
+   "public_cible": "Toutes les maisons de l'Unité 04"
+  },
+  {
+   "code": "NETTOYAGE_PRE_HIVERNAL",
+   "nom": "Grand nettoyage pré-hivernal",
+   "sous_titre": "Curer avant les pluies",
+   "pole": "ENVIRONNEMENT",
+   "statut": "REALISE",
+   "frequence": "Chaque année avant l'hivernage",
+   "icone": "sparkles",
+   "description": "Avant la saison des pluies, les habitants curent les caniveaux, dégagent les avaloirs et enlèvent les dépôts sauvages pour limiter les eaux stagnantes. Édition 2026 réalisée début juillet.",
+   "bilan": [
+    "Édition 2026 réalisée début juillet",
+    "Peinture des troncs d'arbres et des pots de fleurs le 12 juillet 2026"
+   ],
+   "objectifs": [
+    "Réduire les inondations et les eaux stagnantes",
+    "Cibler en priorité les regards et avaloirs signalés obstrués sur la carte"
+   ],
+   "public_cible": "Tous les habitants"
+  },
+  {
+   "code": "MATERIEL_MEDICAL",
+   "nom": "Matériel médical",
+   "sous_titre": "Équiper le quartier pour soigner au plus près",
+   "pole": "SANTE",
+   "statut": "A_VENIR",
+   "frequence": "Campagne de collecte",
+   "icone": "stethoscope",
+   "description": "Acquisition de matériel médical mis à disposition des structures de santé et des familles du quartier : appareil d'échographie, scanner, béquilles, fauteuils roulants, lunettes, lits médicalisés.",
+   "objectifs": [
+    "Rapprocher le diagnostic des habitants",
+    "Prêter du matériel de mobilité aux personnes à mobilité réduite",
+    "Mobiliser la diaspora et les partenaires autour de dons ciblés"
+   ],
+   "public_cible": "Structures de santé de proximité, personnes âgées, personnes en situation de handicap",
+   "besoins": [
     {
-      "code": "MATERIEL_MEDICAL",
-      "nom": "Matériel médical",
-      "sous_titre": "Équiper le quartier pour soigner au plus près",
-      "pole": "SANTE",
-      "statut": "A_VENIR",
-      "frequence": "Campagne de collecte",
-      "icone": "stethoscope",
-      "description": "Acquisition de matériel médical mis à disposition des structures de santé et des familles du quartier : appareil d'échographie, scanner, béquilles, fauteuils roulants, lunettes, lits médicalisés.",
-      "objectifs": [
-        "Rapprocher le diagnostic des habitants",
-        "Prêter du matériel de mobilité aux personnes à mobilité réduite",
-        "Mobiliser la diaspora et les partenaires autour de dons ciblés"
-      ],
-      "public_cible": "Structures de santé de proximité, personnes âgées, personnes en situation de handicap",
-      "besoins": [
-        {
-          "designation": "Appareil d'échographie",
-          "quantite": 1,
-          "priorite": 1
-        },
-        {
-          "designation": "Scanner",
-          "quantite": 1,
-          "priorite": 2
-        },
-        {
-          "designation": "Fauteuils roulants",
-          "quantite": 10,
-          "priorite": 1
-        },
-        {
-          "designation": "Béquilles (paires)",
-          "quantite": 20,
-          "priorite": 1
-        },
-        {
-          "designation": "Lits médicalisés",
-          "quantite": 5,
-          "priorite": 2
-        },
-        {
-          "designation": "Lunettes de vue / loupes",
-          "quantite": 100,
-          "priorite": 3
-        }
-      ]
+     "designation": "Appareil d'échographie",
+     "quantite": 1,
+     "priorite": 1
     },
     {
-      "code": "BOUTIQUE_SOLIDAIRE",
-      "nom": "Boutique solidaire",
-      "sous_titre": "Un kit alimentaire mensuel pour alléger le coût de la vie",
-      "pole": "SOLIDARITE",
-      "statut": "A_VENIR",
-      "frequence": "Mensuelle",
-      "icone": "shopping-basket",
-      "description": "Programme alimentaire permettant aux familles, en priorité les plus modestes, d'accéder chaque mois à un kit de denrées de base (riz, huile, sucre, lait…) à prix solidaire, pour réduire fortement le coût de la vie.",
-      "objectifs": [
-        "Réduire la part du budget alimentaire des ménages modestes",
-        "Organiser des achats groupés auprès de fournisseurs locaux",
-        "Cibler les familles à partir du recensement PRODEV4"
-      ],
-      "public_cible": "Familles du quartier, en priorité les ménages modestes"
+     "designation": "Scanner",
+     "quantite": 1,
+     "priorite": 2
     },
     {
-      "code": "KIT_SCOLAIRE",
-      "nom": "Kit scolaire",
-      "sous_titre": "Un coup de pouce à chaque rentrée des classes",
-      "pole": "EDUCATION_NUMERIQUE",
-      "statut": "A_VENIR",
-      "frequence": "Annuelle (octobre)",
-      "icone": "backpack",
-      "description": "Distribution de kits scolaires (cartable, cahiers, stylos, ardoises, géométrie) aux élèves du quartier à chaque rentrée, avec une attention particulière aux classes d'examen (CM2, BFEM, BAC).",
-      "objectifs": [
-        "Équiper chaque élève dès la rentrée",
-        "Soutenir les candidats aux examens",
-        "Réduire les dépenses de rentrée des familles"
-      ],
-      "public_cible": "Élèves du primaire au lycée"
+     "designation": "Fauteuils roulants",
+     "quantite": 10,
+     "priorite": 1
     },
     {
-      "code": "TICKET_SANTE",
-      "nom": "Ticket santé",
-      "sous_titre": "Des réductions sur les médicaments du quotidien",
-      "pole": "SANTE",
-      "statut": "A_VENIR",
-      "frequence": "Permanente",
-      "icone": "ticket",
-      "description": "Un reçu nominatif donnant droit à une réduction sur certains produits pharmaceutiques courants (aspirine, paracétamol, pansements…) dans les pharmacies partenaires du quartier.",
-      "objectifs": [
-        "Faciliter l'accès aux soins de premier recours",
-        "Conventionner les pharmacies partenaires du quartier",
-        "Suivre les produits les plus demandés"
-      ],
-      "public_cible": "Ménages inscrits au programme"
+     "designation": "Béquilles (paires)",
+     "quantite": 20,
+     "priorite": 1
     },
     {
-      "code": "QHEALTH",
-      "nom": "Qhealth",
-      "sous_titre": "Le quartier sanitaire",
-      "pole": "SANTE",
-      "statut": "A_VENIR",
-      "frequence": "Campagnes périodiques",
-      "icone": "heart-pulse",
-      "description": "Programme de santé communautaire à plusieurs volets : bilan médical gratuit pour les personnes d'âge mûr et les malades chroniques, collecte de sang auprès des plus jeunes, et temps de sensibilisation sur l'hygiène alimentaire et l'hygiène de vie.",
-      "objectifs": [
-        "Bilan médical gratuit (tension, glycémie…) pour les aînés et les malades chroniques",
-        "Organiser des collectes de don de sang avec les jeunes",
-        "Sensibiliser à l'hygiène alimentaire et de vie"
-      ],
-      "public_cible": "Aînés, personnes atteintes de maladies chroniques, jeunes donneurs"
+     "designation": "Lits médicalisés",
+     "quantite": 5,
+     "priorite": 2
     },
     {
-      "code": "INCLUSION_NUMERIQUE",
-      "nom": "Ateliers d'inclusion numérique",
-      "sous_titre": "Se former et s'approprier les outils numériques",
-      "pole": "EDUCATION_NUMERIQUE",
-      "statut": "A_VENIR",
-      "frequence": "Sessions de formation",
-      "icone": "laptop",
-      "description": "Périodes de formation et d'acculturation aux outils numériques : usage du smartphone et de l'ordinateur, démarches en ligne, bureautique, sécurité numérique, initiation à la cartographie participative.",
-      "objectifs": [
-        "Réduire la fracture numérique entre générations",
-        "Rendre les habitants autonomes dans leurs démarches en ligne",
-        "Former des contributeurs à la carte du quartier"
-      ],
-      "public_cible": "Tous les habitants, des jeunes aux aînés"
-    },
-    {
-      "code": "TOLL_MI",
-      "nom": "Toll mi",
-      "sous_titre": "Le jardin, le champ",
-      "pole": "ENVIRONNEMENT",
-      "statut": "A_VENIR",
-      "frequence": "Saisonnière",
-      "icone": "sprout",
-      "description": "Projet botanique où l'on apprend à cultiver sur sa terrasse ou son balcon, et où l'on fait pousser principalement des légumes. Une façon de verdir le quartier et de consommer local.",
-      "objectifs": [
-        "Apprendre à cultiver en bacs sur les terrasses et balcons",
-        "Produire des légumes au cœur du quartier",
-        "Verdir et rafraîchir l'espace urbain"
-      ],
-      "public_cible": "Familles, jeunes, écoles"
-    },
-    {
-      "code": "QSAFE",
-      "nom": "Qsafe",
-      "sous_titre": "Le programme Quartier sûr",
-      "pole": "SECURITE",
-      "statut": "A_VENIR",
-      "frequence": "Permanente",
-      "icone": "shield-check",
-      "description": "Programme de sécurisation du quartier combinant caméras de vidéoprotection, rondes de veille et une antenne de supervision couvrant les différentes localités du quartier.",
-      "objectifs": [
-        "Installer des caméras aux points sensibles",
-        "Organiser une ronde de veille citoyenne",
-        "Créer une antenne de supervision reliée à la carte"
-      ],
-      "public_cible": "Tous les habitants"
-    },
-    {
-      "code": "BRADERIE",
-      "nom": "La grande braderie de quartier",
-      "sous_titre": "Vendre, acheter, faire circuler",
-      "pole": "ECONOMIE",
-      "statut": "A_VENIR",
-      "frequence": "1 à 2 fois par an",
-      "icone": "tag",
-      "description": "Une ou deux fois par an, les habitants vendent ce dont ils n'ont plus l'usage : vêtements, chaussures, équipements et autres objets. Un moment d'économie circulaire et de rencontre.",
-      "objectifs": [
-        "Donner une seconde vie aux objets",
-        "Créer un revenu d'appoint pour les familles",
-        "Animer les rues du quartier"
-      ],
-      "public_cible": "Tous les habitants"
-    },
-    {
-      "code": "OLYMPIADES",
-      "nom": "Les olympiades de quartiers",
-      "sous_titre": "Le sport et la bonne humeur",
-      "pole": "EVENEMENTIEL",
-      "statut": "A_VENIR",
-      "frequence": "Annuelle",
-      "icone": "trophy",
-      "description": "Un événement sportif qui réunit tous les habitants autour de jeux, de compétitions amicales et de la bonne humeur, entre unités du quartier.",
-      "objectifs": [
-        "Rassembler toutes les générations",
-        "Promouvoir l'activité physique",
-        "Renforcer la fierté d'appartenance"
-      ],
-      "public_cible": "Tous les habitants"
-    },
-    {
-      "code": "FETE_VOISINS",
-      "nom": "La fête des voisins",
-      "sous_titre": "Le grand banquet annuel",
-      "pole": "EVENEMENTIEL",
-      "statut": "A_VENIR",
-      "frequence": "Annuelle",
-      "icone": "utensils",
-      "description": "Un événement annuel où les habitants se retrouvent autour d'un grand banquet pour déguster et échanger entre voisins.",
-      "objectifs": [
-        "Tisser des liens entre voisins",
-        "Valoriser la cuisine et la culture du quartier",
-        "Accueillir les nouveaux habitants"
-      ],
-      "public_cible": "Tous les habitants"
-    },
-    {
-      "code": "SET_SETTAL",
-      "nom": "Sét Séttal",
-      "sous_titre": "Gants, bottes et bonne volonté",
-      "pole": "ENVIRONNEMENT",
-      "statut": "A_VENIR",
-      "frequence": "Ponctuelle",
-      "icone": "sparkles",
-      "description": "Un rendez-vous ponctuel où tous les habitants mettent gants et bottes pour nettoyer et embellir le quartier. Les dépôts sauvages signalés sur la carte orientent les équipes.",
-      "objectifs": [
-        "Résorber les dépôts sauvages",
-        "Embellir rues et espaces publics",
-        "Mobiliser jeunes et moins jeunes"
-      ],
-      "public_cible": "Tous les habitants"
-    },
-    {
-      "code": "TOURNEE_ECOQ",
-      "nom": "La tournée EcoQ",
-      "sous_titre": "À la rencontre des acteurs économiques",
-      "pole": "ECONOMIE",
-      "statut": "A_VENIR",
-      "frequence": "Annuelle",
-      "icone": "briefcase",
-      "description": "Une tournée économique à l'échelle des quartiers pour aller à la rencontre des commerçants, artisans et entrepreneurs, recenser leurs besoins et construire des partenariats.",
-      "objectifs": [
-        "Cartographier le tissu économique local",
-        "Recueillir les besoins des commerçants et artisans",
-        "Nouer des partenariats pour les programmes PRODEV4"
-      ],
-      "public_cible": "Commerçants, artisans, entrepreneurs"
+     "designation": "Lunettes de vue / loupes",
+     "quantite": 100,
+     "priorite": 3
     }
-  ]
+   ]
+  },
+  {
+   "code": "BOUTIQUE_SOLIDAIRE",
+   "nom": "Boutique solidaire",
+   "sous_titre": "Un kit alimentaire mensuel pour alléger le coût de la vie",
+   "pole": "SOLIDARITE",
+   "statut": "A_VENIR",
+   "frequence": "Mensuelle",
+   "icone": "shopping-basket",
+   "description": "Programme alimentaire permettant aux familles, en priorité les plus modestes, d'accéder chaque mois à un kit de denrées de base (riz, huile, sucre, lait…) à prix solidaire, pour réduire fortement le coût de la vie.",
+   "objectifs": [
+    "Réduire la part du budget alimentaire des ménages modestes",
+    "Organiser des achats groupés auprès de fournisseurs locaux",
+    "Cibler les familles à partir du recensement PRODEV4"
+   ],
+   "public_cible": "Familles du quartier, en priorité les ménages modestes"
+  },
+  {
+   "code": "KIT_SCOLAIRE",
+   "nom": "Kit scolaire",
+   "sous_titre": "Un coup de pouce à chaque rentrée des classes",
+   "pole": "EDUCATION_NUMERIQUE",
+   "statut": "A_VENIR",
+   "frequence": "Annuelle (octobre)",
+   "icone": "backpack",
+   "description": "Distribution de kits scolaires (cartable, cahiers, stylos, ardoises, géométrie) aux élèves du quartier à chaque rentrée, avec une attention particulière aux classes d'examen (CM2, BFEM, BAC).",
+   "objectifs": [
+    "Équiper chaque élève dès la rentrée",
+    "Soutenir les candidats aux examens",
+    "Réduire les dépenses de rentrée des familles"
+   ],
+   "public_cible": "Élèves du primaire au lycée"
+  },
+  {
+   "code": "TICKET_SANTE",
+   "nom": "Ticket santé",
+   "sous_titre": "Des réductions sur les médicaments du quotidien",
+   "pole": "SANTE",
+   "statut": "A_VENIR",
+   "frequence": "Permanente",
+   "icone": "ticket",
+   "description": "Un reçu nominatif donnant droit à une réduction sur certains produits pharmaceutiques courants (aspirine, paracétamol, pansements…) dans les pharmacies partenaires du quartier.",
+   "objectifs": [
+    "Faciliter l'accès aux soins de premier recours",
+    "Conventionner les pharmacies partenaires du quartier",
+    "Suivre les produits les plus demandés",
+    "Créer une pharmacie solidaire de première nécessité",
+    "Fabriquer avec les menuisiers du quartier des boîtes à pharmacie pour les familles"
+   ],
+   "public_cible": "Ménages inscrits au programme"
+  },
+  {
+   "code": "QHEALTH",
+   "nom": "Qhealth",
+   "sous_titre": "Le quartier sanitaire",
+   "pole": "SANTE",
+   "statut": "A_VENIR",
+   "frequence": "Campagnes périodiques",
+   "icone": "heart-pulse",
+   "description": "Programme de santé communautaire à plusieurs volets : bilan médical gratuit pour les personnes d'âge mûr et les malades chroniques, collecte de sang auprès des plus jeunes, et temps de sensibilisation sur l'hygiène alimentaire et l'hygiène de vie.",
+   "objectifs": [
+    "Bilan médical gratuit (tension, glycémie…) pour les aînés et les malades chroniques",
+    "Organiser des collectes de don de sang avec les jeunes",
+    "Sensibiliser à l'hygiène alimentaire et de vie"
+   ],
+   "public_cible": "Aînés, personnes atteintes de maladies chroniques, jeunes donneurs"
+  },
+  {
+   "code": "INCLUSION_NUMERIQUE",
+   "nom": "Ateliers d'inclusion numérique",
+   "sous_titre": "Se former et s'approprier les outils numériques",
+   "pole": "EDUCATION_NUMERIQUE",
+   "statut": "A_VENIR",
+   "frequence": "Sessions de formation",
+   "icone": "laptop",
+   "description": "Périodes de formation et d'acculturation aux outils numériques : usage du smartphone et de l'ordinateur, démarches en ligne, bureautique, sécurité numérique, initiation à la cartographie participative.",
+   "objectifs": [
+    "Réduire la fracture numérique entre générations",
+    "Rendre les habitants autonomes dans leurs démarches en ligne",
+    "Former des contributeurs à la carte du quartier"
+   ],
+   "public_cible": "Tous les habitants, des jeunes aux aînés"
+  },
+  {
+   "code": "TOLL_MI",
+   "nom": "Toll mi",
+   "sous_titre": "Le jardin, le champ",
+   "pole": "ENVIRONNEMENT",
+   "statut": "A_VENIR",
+   "frequence": "Saisonnière",
+   "icone": "sprout",
+   "description": "Projet botanique où l'on apprend à cultiver sur sa terrasse ou son balcon, et où l'on fait pousser principalement des légumes. Une façon de verdir le quartier et de consommer local.",
+   "objectifs": [
+    "Apprendre à cultiver en bacs sur les terrasses et balcons",
+    "Produire des légumes au cœur du quartier",
+    "Verdir et rafraîchir l'espace urbain"
+   ],
+   "public_cible": "Familles, jeunes, écoles"
+  },
+  {
+   "code": "QSAFE",
+   "nom": "Qsafe",
+   "sous_titre": "Le programme Quartier sûr",
+   "pole": "SECURITE",
+   "statut": "A_VENIR",
+   "frequence": "Permanente",
+   "icone": "shield-check",
+   "description": "Programme de sécurisation du quartier combinant caméras de vidéoprotection, rondes de veille et une antenne de supervision couvrant les différentes localités du quartier.",
+   "objectifs": [
+    "Installer des caméras aux points sensibles",
+    "Organiser une ronde de veille citoyenne",
+    "Créer une antenne de supervision reliée à la carte",
+    "Organiser des rondes de nuit avec les Agents de sécurité de proximité (ASP)",
+    "Mettre en place un numéro unique de veille joignable 24 h/24 et un poste de veille"
+   ],
+   "public_cible": "Tous les habitants"
+  },
+  {
+   "code": "BRADERIE",
+   "nom": "La grande braderie de quartier",
+   "sous_titre": "Vendre, acheter, faire circuler",
+   "pole": "ECONOMIE",
+   "statut": "A_VENIR",
+   "frequence": "1 à 2 fois par an",
+   "icone": "tag",
+   "description": "Une ou deux fois par an, les habitants vendent ce dont ils n'ont plus l'usage : vêtements, chaussures, équipements et autres objets. Un moment d'économie circulaire et de rencontre.",
+   "objectifs": [
+    "Donner une seconde vie aux objets",
+    "Créer un revenu d'appoint pour les familles",
+    "Animer les rues du quartier"
+   ],
+   "public_cible": "Tous les habitants"
+  },
+  {
+   "code": "OLYMPIADES",
+   "nom": "Les olympiades de quartiers",
+   "sous_titre": "Le sport et la bonne humeur",
+   "pole": "EVENEMENTIEL",
+   "statut": "A_VENIR",
+   "frequence": "Annuelle",
+   "icone": "trophy",
+   "description": "Un événement sportif qui réunit tous les habitants autour de jeux, de compétitions amicales et de la bonne humeur, entre unités du quartier.",
+   "objectifs": [
+    "Rassembler toutes les générations",
+    "Promouvoir l'activité physique",
+    "Renforcer la fierté d'appartenance"
+   ],
+   "public_cible": "Tous les habitants"
+  },
+  {
+   "code": "FETE_VOISINS",
+   "nom": "La fête des voisins",
+   "sous_titre": "Le grand banquet annuel",
+   "pole": "EVENEMENTIEL",
+   "statut": "A_VENIR",
+   "frequence": "Annuelle",
+   "icone": "utensils",
+   "description": "Un événement annuel où les habitants se retrouvent autour d'un grand banquet pour déguster et échanger entre voisins.",
+   "objectifs": [
+    "Tisser des liens entre voisins",
+    "Valoriser la cuisine et la culture du quartier",
+    "Accueillir les nouveaux habitants"
+   ],
+   "public_cible": "Tous les habitants"
+  },
+  {
+   "code": "SET_SETTAL",
+   "nom": "Sét Séttal",
+   "sous_titre": "Gants, bottes et bonne volonté",
+   "pole": "ENVIRONNEMENT",
+   "statut": "A_VENIR",
+   "frequence": "Ponctuelle",
+   "icone": "sparkles",
+   "description": "Un rendez-vous ponctuel où tous les habitants mettent gants et bottes pour nettoyer et embellir le quartier. Les dépôts sauvages signalés sur la carte orientent les équipes.",
+   "objectifs": [
+    "Résorber les dépôts sauvages",
+    "Embellir rues et espaces publics",
+    "Mobiliser jeunes et moins jeunes"
+   ],
+   "public_cible": "Tous les habitants"
+  },
+  {
+   "code": "TOURNEE_ECOQ",
+   "nom": "La tournée EcoQ",
+   "sous_titre": "À la rencontre des acteurs économiques",
+   "pole": "ECONOMIE",
+   "statut": "A_VENIR",
+   "frequence": "Annuelle",
+   "icone": "briefcase",
+   "description": "Une tournée économique à l'échelle des quartiers pour aller à la rencontre des commerçants, artisans et entrepreneurs, recenser leurs besoins et construire des partenariats.",
+   "objectifs": [
+    "Cartographier le tissu économique local",
+    "Recueillir les besoins des commerçants et artisans",
+    "Nouer des partenariats pour les programmes PRODEV4"
+   ],
+   "public_cible": "Commerçants, artisans, entrepreneurs"
+  },
+  {
+   "code": "COLIS_SOLIDAIRE",
+   "nom": "Colis solidaire",
+   "sous_titre": "Être présents dans les moments difficiles",
+   "pole": "SOLIDARITE",
+   "statut": "A_VENIR",
+   "frequence": "À la demande",
+   "icone": "hand-heart",
+   "description": "Un fonds alimenté par les cotisations des membres pour soutenir les familles lors d'un décès, d'une naissance ou d'un événement familial : colis de denrées, aide à l'organisation, prêt de matériel (bâches, chaises).",
+   "objectifs": [
+    "Apporter une aide rapide et discrète aux familles",
+    "Mutualiser le matériel d'accueil du quartier"
+   ],
+   "public_cible": "Familles du quartier"
+  },
+  {
+   "code": "BUS_EVENEMENTS",
+   "nom": "Bus des grands événements",
+   "sous_titre": "Voyager ensemble aux événements religieux",
+   "pole": "SOLIDARITE",
+   "statut": "A_VENIR",
+   "frequence": "Selon le calendrier religieux",
+   "icone": "bus",
+   "description": "Location groupée de bus pour les grands événements religieux (Magal, Gamou...) afin de réduire le coût et les risques du trajet pour les habitants.",
+   "objectifs": [
+    "Baisser le coût du transport par personne",
+    "Voyager en sécurité avec des transporteurs choisis"
+   ],
+   "public_cible": "Habitants de toutes confessions"
+  },
+  {
+   "code": "MJCQ",
+   "nom": "Maison de la jeunesse et de la culture du quartier",
+   "sous_titre": "Un lieu pour apprendre, créer et se retrouver",
+   "pole": "EDUCATION_NUMERIQUE",
+   "statut": "A_VENIR",
+   "frequence": "Projet d'équipement",
+   "icone": "music",
+   "description": "Un local associatif ouvert aux jeunes : soutien scolaire, salle informatique, répétitions, ateliers d'écriture de CV et de préparation aux entretiens, projections de ciné-club.",
+   "objectifs": [
+    "Offrir un lieu encadré aux jeunes du quartier",
+    "Accueillir les ateliers d'insertion professionnelle",
+    "Héberger le point d'accès numérique"
+   ],
+   "public_cible": "Jeunes de 12 à 30 ans"
+  },
+  {
+   "code": "INSERTION",
+   "nom": "Ateliers d'insertion professionnelle",
+   "sous_titre": "CV, entretien, premier emploi",
+   "pole": "ECONOMIE",
+   "statut": "A_VENIR",
+   "frequence": "Sessions mensuelles",
+   "icone": "briefcase-business",
+   "description": "Des cadres et professionnels du quartier et de la diaspora animent des ateliers pour rédiger un CV, se préparer à un entretien, chercher une formation ou créer une activité.",
+   "objectifs": [
+    "Rapprocher les jeunes diplômés de l'emploi",
+    "Mobiliser les compétences des habitants et de la diaspora"
+   ],
+   "public_cible": "Jeunes en recherche d'emploi, femmes porteuses de projet"
+  },
+  {
+   "code": "TIRELIRE",
+   "nom": "Tirelire communautaire",
+   "sous_titre": "Financer ensemble les projets du quartier",
+   "pole": "ECONOMIE",
+   "statut": "A_VENIR",
+   "frequence": "Permanente",
+   "icone": "piggy-bank",
+   "description": "Une cagnotte participative ouverte aux habitants et à la diaspora pour cofinancer les projets de PRODEV4 (équipements, foncier pour un jardin ou une activité agricole), avec un suivi public des montants collectés et dépensés.",
+   "objectifs": [
+    "Diversifier les ressources au-delà des cotisations",
+    "Rendre compte publiquement de chaque franc collecté"
+   ],
+   "public_cible": "Habitants, diaspora, entreprises"
+  },
+  {
+   "code": "JOURNEE_CIVIQUE",
+   "nom": "Journée civique",
+   "sous_titre": "Levée des couleurs et mémoire du quartier",
+   "pole": "EVENEMENTIEL",
+   "statut": "A_VENIR",
+   "frequence": "Trimestrielle",
+   "icone": "flag",
+   "description": "Une matinée citoyenne chaque trimestre : levée des couleurs, hommage aux notables et aux anciens du quartier, travaux d'intérêt collectif, et le soir une séance de cinéma en plein air.",
+   "objectifs": [
+    "Transmettre le sens du civisme aux plus jeunes",
+    "Honorer celles et ceux qui ont construit le quartier"
+   ],
+   "public_cible": "Toutes les générations"
+  }
+ ]
 }

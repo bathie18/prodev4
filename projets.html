@@ -80,6 +80,9 @@
         <div class="meta"><span class="etiquette statut-${p.statut}">${STATUTS[p.statut]}</span>
           <span class="etiquette">${pole.libelle}</span>${p.frequence ? `<span class="etiquette">${e(p.frequence)}</span>` : ""}</div>
         <p>${e(p.description)}</p>
+        ${p.bilan ? `<ul class="bilan">${p.bilan.map(b => `<li><i data-lucide="check"></i>${e(b)}</li>`).join("")}</ul>` : ""}
+        ${p.code === "QSAFE" && window.PRODEV4_CONFIG.NUMERO_VEILLE ? `<p class="partenaires-programme"><strong>Numéro de veille :</strong> <a href="tel:${e(window.PRODEV4_CONFIG.NUMERO_VEILLE.replace(/\s/g, ""))}">${e(window.PRODEV4_CONFIG.NUMERO_VEILLE)}</a></p>` : ""}
+        ${p.partenaires ? `<p class="partenaires-programme"><strong>Avec :</strong> ${p.partenaires.map(e).join(", ")}</p>` : ""}
         <details><summary>Objectifs et public visé</summary>
           <ul class="objectifs">${(p.objectifs || []).map(o => `<li>${e(o)}</li>`).join("")}</ul>
           ${p.public_cible ? `<p style="margin-top:.75rem"><strong>Pour qui :</strong> ${e(p.public_cible)}</p>` : ""}

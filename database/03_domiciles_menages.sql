@@ -29,6 +29,8 @@ CREATE TABLE menage.domicile (
   nbr_cm2                smallint CHECK (nbr_cm2        >= 0),              -- élèves de CM2 (CFEE)
   nbr_avec_activite_rem  smallint CHECK (nbr_avec_activite_rem >= 0),      -- activité rémunérée avec employeur
   salaire_moyen          text REFERENCES ref.tranche_salaire,               -- tranche de revenu moyen
+  nbr_chomeurs           smallint CHECK (nbr_chomeurs  >= 0),               -- personnes en recherche d'emploi (programmes d'insertion)
+  nbr_handicap           smallint CHECK (nbr_handicap  >= 0),               -- personnes en situation de handicap (accessibilité, aides)
   -- métadonnées d'enquête
   consentement           boolean NOT NULL DEFAULT false,                    -- accord du ménage pour l'enquête
   enqueteur              text,

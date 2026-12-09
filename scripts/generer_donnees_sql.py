@@ -42,11 +42,13 @@ lines = ["-- ===================================================================
 
 # Référentiel territorial
 lines += [
+    "-- Les Unités 01 à 06 des Parcelles Assainies relèvent de la commune de Golf Sud",
+    "-- (département de Guédiawaye, arrondissement de Sam Notaire, région de Dakar).",
     "INSERT INTO geo.commune (id_commune, nom_commune, departement, region) VALUES",
-    "  ('parc_ass', 'Parcelles Assainies', 'Dakar', 'Dakar') ON CONFLICT DO NOTHING;",
+    "  ('golf_sud', 'Golf Sud', 'Guédiawaye', 'Dakar') ON CONFLICT DO NOTHING;",
     "INSERT INTO geo.quartier (id_quart, nom_quart, comm_quart, id_commune) VALUES",
-    "  ('parc_ass_03', 'Unité 03', 'Parcelles Assainies', 'parc_ass'),",
-    "  ('parc_ass_04', 'Unité 04', 'Parcelles Assainies', 'parc_ass') ON CONFLICT DO NOTHING;",
+    "  ('parc_ass_03', 'Unité 03', 'Golf Sud', 'golf_sud'),",
+    "  ('parc_ass_04', 'Unité 04', 'Golf Sud', 'golf_sud') ON CONFLICT DO NOTHING;",
     "-- NB : les limites individuelles des Unités 03 et 04 restent à numériser (geom NULL).",
     "",
 ]

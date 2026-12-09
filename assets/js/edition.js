@@ -12,6 +12,7 @@
   const FORMULAIRES = {
     batiments: { titre: "Bâtiment", cle: "code_bat", cleApi: "id_bat", permission: "referentiel.editer", champs: [
       ["num_villa", "N° de villa", "texte"],
+      ["plaque_adresse", "Plaque d'adresse", L({ POSEE: "Posée", ABSENTE: "Absente", DEGRADEE: "Dégradée", INCONNU: "Inconnu" })],
       ["type_bat", "Usage principal", L({ HABITATION: "Habitation", ENSEIGNEMENT: "Enseignement", DAARA: "Daara", SANTE: "Santé", COMMERCE: "Commerce", MARCHE: "Marché", RELIGIEUX: "Lieu de culte", ADMINISTRATIF: "Administratif", INDUSTRIEL: "Industriel / artisanal", HOTEL: "Hôtel", SPORT: "Sport", CULTUREL: "Culturel / associatif", RUINE: "Ruine / abandonné", CHANTIER: "En construction", AUTRE: "Autre" })],
       ["usage_secondaire", "Usage secondaire", L({ "": "Aucun", COMMERCE: "Commerce", ADMINISTRATIF: "Administratif", INDUSTRIEL: "Artisanat", CULTUREL: "Associatif" })],
       ["nom", "Nom de l'établissement", "texte"],
@@ -80,6 +81,13 @@
       ["nom", "Nom", "texte"], ["adresse", "Adresse", "texte"], ["telephone", "Téléphone", "texte"], ["horaires", "Horaires", "texte"],
       ["gestionnaire", "Gestionnaire", "texte"], ["etat", "État", ETAT], ["description", "Description", "long"]] },
 
+    arbres: { titre: "Arbre planté", cle: "code_arbre", cleApi: "id_arbre", permission: "referentiel.editer", champs: [
+      ["espece", "Espèce", "texte"],
+      ["etat", "État", L({ VIVANT: "Vivant", FRAGILE: "Fragile", MORT: "Mort, à remplacer", REMPLACE: "Remplacé", ABATTU: "Abattu" })],
+      ["protection", "Protection", L({ AUCUNE: "Aucune", PNEU: "Pneu", GRILLAGE: "Grillage", MURET: "Muret" })],
+      ["hauteur_m", "Hauteur (m)", "decimal"], ["tronc_peint", "Tronc peint", OUI_NON],
+      ["parrain", "Famille qui arrose (non publié)", "texte"], ["date_derniere_visite", "Dernière visite", "date"],
+      ["observations", "Observations", "texte"]] },
     cameras: { titre: "Caméra", cle: "code_camera", cleApi: "code_camera", permission: "camera.superviser", champs: [
       ["nom", "Nom", "texte"], ["statut", "Statut", L({ EN_PROJET: "En projet", EN_LIGNE: "En ligne", HORS_LIGNE: "Hors ligne", MAINTENANCE: "Maintenance" })],
       ["type_camera", "Type", L({ FIXE: "Fixe", DOME: "Dôme", PTZ: "Motorisée (PTZ)", LECTURE_PLAQUE: "Lecture de plaques" })],

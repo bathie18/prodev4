@@ -108,6 +108,8 @@
         <div class="kpi"><span>Voirie en mauvais état</span><b>${r.pct_voirie_mauvais_etat ?? "–"} %</b><span>de ${r.km_voirie ?? "–"} km</span></div>
         <div class="kpi alerte"><span>Regards et avaloirs obstrués</span><b>${r.nb_ouvrages_obstrues ?? "–"}</b></div>
         <div class="kpi"><span>Bâtiments en zone inondable</span><b>${r.nb_batiments_inondables ?? "–"}</b><span>sur ${r.nb_batiments ?? "–"}</span></div>
+        <div class="kpi"><span>Arbres plantés encore vivants</span><b>${r.pct_arbres_vivants ?? "–"} %</b><span>sur ${r.nb_arbres ?? "–"} arbres suivis</span></div>
+        <div class="kpi"><span>Maisons avec plaque d'adresse</span><b>${r.pct_plaques_posees ?? "–"} %</b></div>
       </div>
       ${r.contient_donnees_fictives ? `<p class="note-fictif"><i data-lucide="flask-conical"></i>Indicateurs du quartier calculés sur le référentiel fictif : ils deviendront réels après la campagne de collecte.</p>` : ""}`;
   }

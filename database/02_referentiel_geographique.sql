@@ -66,6 +66,7 @@ CREATE TABLE geo.batiment (
   id_quart            text REFERENCES geo.quartier,
   id_ilot             text REFERENCES geo.ilot,
   num_villa           text,                            -- numéro de villa (adresse)
+  plaque_adresse      text CHECK (plaque_adresse IN ('POSEE','ABSENTE','DEGRADEE','INCONNU')),  -- plaque numérotée (campagne d'adressage PRODEV4, déc. 2021)
   -- usage
   type_bat            text NOT NULL DEFAULT 'HABITATION' REFERENCES ref.type_batiment,
   usage_secondaire    text REFERENCES ref.type_batiment,   -- ex. commerce au RDC
@@ -369,6 +370,77 @@ CREATE TABLE geo.stat_population (
 );
 
 -- ---------------------------------------------------------------------
+-- Parcellaire (cadastre) : le numéro de titre foncier et la superficie
+-- officielle sont à obtenir auprès du service du Cadastre / des Domaines.
+-- ---------------------------------------------------------------------
+CREATE TABLE geo.parcelle (
+  id_parcelle      bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  code_parcelle    text UNIQUE,                       -- ex. 'U04-I07-P3A'
+  id_quart         text REFERENCES geo.quartier,
+  id_ilot          text REFERENCES geo.ilot,
+  num_lot          text,                              -- numéro de lot du lotissement
+  titre_foncier    text,                              -- n° TF / bail / permis d'occuper
+  statut_foncier   text CHECK (statut_foncier IN ('TITRE_FONCIER','BAIL','PERMIS_OCCUPER','DELIBERATION','INCONNU')),
+  superficie_acte_m2 numeric(8,1),                    -- superficie portée à l'acte
+  usage            text CHECK (usage IN ('BATI','NON_BATI','EQUIPEMENT','ESPACE_PUBLIC')),
+  source           text,
+  fiabilite        text DEFAULT 'A_VERIFIER' CHECK (ref.fiabilite_ok(fiabilite)),
+  donnees_fictives boolean NOT NULL DEFAULT false,
+  geom             geometry(MultiPolygon,4326) NOT NULL,
+  surface_m2       numeric GENERATED ALWAYS AS (round(ST_Area(ST_Transform(geom,32628))::numeric,1)) STORED,
+  date_modif       timestamptz DEFAULT now()
+);
+
+-- ---------------------------------------------------------------------
+-- Patrimoine arboré : arbres plantés par PRODEV4 et ses partenaires
+-- (2019 : 100 arbres, Journée de l'environnement ; 2e phase : 135 plants,
+-- Journée nationale de l'Arbre). Permet de suivre le taux de survie.
+-- ---------------------------------------------------------------------
+CREATE TABLE geo.arbre (
+  id_arbre         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  code_arbre       text UNIQUE,                       -- ex. 'ARB-2019-042'
+  id_quart         text REFERENCES geo.quartier,
+  espece           text,                              -- nom courant (neem, filao, cocotier, flamboyant...)
+  campagne         text,                              -- ex. 'Journée de l''environnement 2019'
+  date_plantation  date,
+  partenaire       text,                              -- ex. Camp Climat, Nebeday
+  parrain          text,                              -- famille / riverain qui arrose
+  protection       text CHECK (protection IN ('AUCUNE','PNEU','GRILLAGE','MURET')),
+  etat             text NOT NULL DEFAULT 'VIVANT' CHECK (etat IN ('VIVANT','FRAGILE','MORT','REMPLACE','ABATTU')),
+  hauteur_m        numeric(4,1),
+  tronc_peint      boolean,                           -- peinture blanche des troncs
+  date_derniere_visite date,
+  observations     text,
+  source           text,
+  fiabilite        text DEFAULT 'A_VERIFIER' CHECK (ref.fiabilite_ok(fiabilite)),
+  donnees_fictives boolean NOT NULL DEFAULT false,
+  geom             geometry(Point,4326) NOT NULL,
+  date_modif       timestamptz DEFAULT now()
+);
+
+-- ---------------------------------------------------------------------
+-- Fiche détaillée des établissements scolaires (complète geo.equipement)
+-- ---------------------------------------------------------------------
+CREATE TABLE geo.etablissement_scolaire (
+  id_equip         bigint PRIMARY KEY REFERENCES geo.equipement ON DELETE CASCADE,
+  statut           text CHECK (statut IN ('PUBLIC','PRIVE_LAIC','PRIVE_CONFESSIONNEL','COMMUNAUTAIRE')),
+  niveaux          text,                              -- ex. 'CI-CM2', 'Préscolaire', 'Daara'
+  nb_classes       smallint,
+  effectif_total   integer,
+  effectif_filles  integer,
+  nb_enseignants   smallint,
+  toilettes_fonctionnelles smallint,
+  point_eau        boolean,
+  electricite      boolean,
+  bibliotheque     boolean,
+  aire_de_jeux     boolean,
+  cantine          boolean,
+  annee_scolaire   text,                              -- ex. '2026-2027'
+  date_modif       timestamptz DEFAULT now()
+);
+
+
+-- ---------------------------------------------------------------------
 -- Index spatiaux et triggers
 -- ---------------------------------------------------------------------
 CREATE INDEX ON geo.commune            USING gist (geom);
@@ -386,6 +458,9 @@ CREATE INDEX ON geo.stationnement      USING gist (geom);
 CREATE INDEX ON geo.zone_inondable     USING gist (geom);
 CREATE INDEX ON geo.equipement         USING gist (geom);
 CREATE INDEX ON geo.camera             USING gist (geom);
+CREATE INDEX ON geo.parcelle           USING gist (geom);
+CREATE INDEX ON geo.arbre              USING gist (geom);
+CREATE INDEX ON geo.arbre (campagne);
 CREATE INDEX ON geo.batiment (type_bat);
 CREATE INDEX ON geo.equipement (type_equip);
 CREATE INDEX ON geo.poteau_electrique (etat_fonctionnement);
@@ -413,6 +488,11 @@ CREATE TRIGGER trg_batiment_quartier BEFORE INSERT OR UPDATE OF geom ON geo.bati
   FOR EACH ROW EXECUTE FUNCTION geo.affecter_quartier();
 CREATE TRIGGER trg_voirie_quartier BEFORE INSERT OR UPDATE OF geom ON geo.voirie
   FOR EACH ROW EXECUTE FUNCTION geo.affecter_quartier();
+CREATE TRIGGER trg_parcelle_quartier BEFORE INSERT OR UPDATE OF geom ON geo.parcelle
+  FOR EACH ROW EXECUTE FUNCTION geo.affecter_quartier();
+CREATE TRIGGER trg_arbre_quartier BEFORE INSERT OR UPDATE OF geom ON geo.arbre
+  FOR EACH ROW EXECUTE FUNCTION geo.affecter_quartier();
+CREATE TRIGGER trg_arbre_modif BEFORE UPDATE ON geo.arbre FOR EACH ROW EXECUTE FUNCTION ref.maj_date_modif();
 
 -- Exposition du bâti aux inondations (à relancer après mise à jour des zones)
 CREATE OR REPLACE FUNCTION geo.calculer_exposition_inondation() RETURNS integer

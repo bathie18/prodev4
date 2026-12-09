@@ -110,7 +110,7 @@ def ajouter(nom, geom_local, props):
 for q, part in (("parc_ass_03", box(umin - 50, vmin - 50, U_SPLIT, vmax + 50)),
                 ("parc_ass_04", box(U_SPLIT, vmin - 50, umax + 50, vmax + 50))):
     ajouter("quartiers", zl.intersection(part), {"id_quart": q, "nom_quart": "Unité " + q[-2:],
-            "comm_quart": "Parcelles Assainies", "source": SOURCE})
+            "comm_quart": "Golf Sud", "source": SOURCE})
 
 # ------------------------------------------------------------------ îlots et parcelles
 ilots, parcelles = [], []
@@ -223,9 +223,9 @@ def voie(line, classe, code, nom, extra=None):
     q = quart(g.centroid.x)
     base = {
         "AXE_PRINCIPAL": dict(statut_juridique="NATIONALE", gestionnaire="AGEROUTE (à confirmer)", largeur_chaussee_m=10.0, largeur_emprise_m=20.0, nb_voies=4, revetement="BITUME", trottoirs="DEUX_COTES", caniveau="COUVERT", vitesse_limite_kmh=50, stationnement="ANARCHIQUE"),
-        "VOIE_SECONDAIRE": dict(statut_juridique="COMMUNALE", gestionnaire="Commune des Parcelles Assainies", largeur_chaussee_m=7.0, largeur_emprise_m=12.0, nb_voies=2, revetement="BITUME", trottoirs=choix({"DEUX_COTES": 2, "UN_COTE": 1}), caniveau="OUVERT", vitesse_limite_kmh=30, stationnement="AUTORISE"),
-        "RUE_DESSERTE": dict(statut_juridique="COMMUNALE", gestionnaire="Commune des Parcelles Assainies", largeur_chaussee_m=5.0, largeur_emprise_m=8.0, nb_voies=2, revetement=choix({"PAVE": 5, "BITUME": 3, "SABLE": 3}), trottoirs=choix({"AUCUN": 3, "UN_COTE": 2}), caniveau=choix({"AUCUN": 2, "OUVERT": 1}), vitesse_limite_kmh=30, stationnement=choix({"AUTORISE": 3, "ANARCHIQUE": 2})),
-        "RUELLE": dict(statut_juridique="COMMUNALE", gestionnaire="Commune des Parcelles Assainies", largeur_chaussee_m=3.5, largeur_emprise_m=5.0, nb_voies=1, revetement=choix({"SABLE": 3, "PAVE": 1}), trottoirs="AUCUN", caniveau="AUCUN", vitesse_limite_kmh=20, stationnement="INTERDIT"),
+        "VOIE_SECONDAIRE": dict(statut_juridique="COMMUNALE", gestionnaire="Commune de Golf Sud", largeur_chaussee_m=7.0, largeur_emprise_m=12.0, nb_voies=2, revetement="BITUME", trottoirs=choix({"DEUX_COTES": 2, "UN_COTE": 1}), caniveau="OUVERT", vitesse_limite_kmh=30, stationnement="AUTORISE"),
+        "RUE_DESSERTE": dict(statut_juridique="COMMUNALE", gestionnaire="Commune de Golf Sud", largeur_chaussee_m=5.0, largeur_emprise_m=8.0, nb_voies=2, revetement=choix({"PAVE": 5, "BITUME": 3, "SABLE": 3}), trottoirs=choix({"AUCUN": 3, "UN_COTE": 2}), caniveau=choix({"AUCUN": 2, "OUVERT": 1}), vitesse_limite_kmh=30, stationnement=choix({"AUTORISE": 3, "ANARCHIQUE": 2})),
+        "RUELLE": dict(statut_juridique="COMMUNALE", gestionnaire="Commune de Golf Sud", largeur_chaussee_m=3.5, largeur_emprise_m=5.0, nb_voies=1, revetement=choix({"SABLE": 3, "PAVE": 1}), trottoirs="AUCUN", caniveau="AUCUN", vitesse_limite_kmh=20, stationnement="INTERDIT"),
     }[classe]
     revet = base["revetement"]
     voies.append({
@@ -495,6 +495,53 @@ for i, p in enumerate(random.sample(inters, 4)):
 for e in equip:
     e.update({"etat": choix({"BON": 2, "MOYEN": 2, "MAUVAIS": 1}), "source": SOURCE})
 
+
+# ------------------------------------------------------------------ AJOUTS (dossier PRODEV4 2019-2021)
+# Flux aléatoire séparé : les couches ci-dessus restent identiques d'une version à l'autre.
+rng = random.Random(2021)
+ch = lambda poids: rng.choices(list(poids), weights=list(poids.values()))[0]
+
+# Plaques d'adresse (campagne d'adressage des 25-26 décembre 2021)
+for b in batiments:
+    b["plaque_adresse"] = ch({"POSEE": 72, "ABSENTE": 18, "DEGRADEE": 10}) if b["type_bat"] == "HABITATION" else "INCONNU"
+
+# Parcellaire fictif (cadastre à obtenir auprès des Domaines)
+bat_par_code = {b["code_bat"] for b in batiments}
+parcellaire = []
+for p in parcelles:
+    code = f"{p['ilot']}-P{p['ip'] + 1}{'AB'[p['row']]}"
+    usage = "BATI" if code in bat_par_code else ("ESPACE_PUBLIC" if p["ilot"] == ilot_sport["code"] or p is parc_jardin else "NON_BATI")
+    parcellaire.append({"code_parcelle": code, "id_quart": p["q"], "id_ilot": p["ilot"], "num_lot": None,
+                        "titre_foncier": None, "statut_foncier": ch({"TITRE_FONCIER": 3, "BAIL": 5, "INCONNU": 2}),
+                        "superficie_acte_m2": LARG_PARC * PROF_PARC, "usage": usage, "source": SOURCE, "fiabilite": "A_VERIFIER",
+                        "_geom": p["geom"]})
+
+# Arbres plantés : 100 en 2019 (Journée de l'environnement, Camp Climat et 1twito 1arbre ; plus de 80 % arrivés à maturité)
+# puis 135 plants (2e phase, Journée nationale de l'Arbre, avec l'ONG Nebeday). Positions FICTIVES le long des rues.
+ESPECES = {"Neem": 5, "Filao": 2, "Cocotier": 2, "Flamboyant": 2, "Moringa": 2, "Acacia": 1, "Manguier": 1}
+rues = [v["_geom"] for v in voies if v["classe"] in ("RUE_DESSERTE", "VOIE_SECONDAIRE")]
+slots = []
+for g in rues:
+    for cote in (-3.2, 3.2):
+        off = decale(g, cote)
+        if off.is_empty or off.geom_type != "LineString":
+            continue
+        n = int(off.length // 14)
+        slots += [off.interpolate(i * 14 + 7) for i in range(n)]
+rng.shuffle(slots)
+slots = [p for p in slots if zl.buffer(-2).contains(p)]
+arbres = []
+def planter(n, annee, campagne, date_p, partenaire, survie):
+    for i in range(n):
+        etat = "VIVANT" if rng.random() < survie else ch({"MORT": 3, "FRAGILE": 1})
+        arbres.append({"code_arbre": f"ARB-{annee}-{i + 1:03d}", "espece": ch(ESPECES), "campagne": campagne, "date_plantation": date_p,
+                       "partenaire": partenaire, "parrain": None, "protection": ch({"PNEU": 5, "GRILLAGE": 2, "AUCUNE": 2}),
+                       "etat": etat, "hauteur_m": None if etat == "MORT" else round(rng.uniform(2.5, 6) if annee == "2019" else rng.uniform(1, 3.5), 1),
+                       "tronc_peint": rng.random() < .6, "date_derniere_visite": None, "observations": None,
+                       "source": SOURCE, "fiabilite": "A_VERIFIER", "_geom": slots.pop()})
+planter(100, "2019", "Journée de l'environnement 2019", None, "Camp Climat sn, 1twito 1arbre", .83)
+planter(135, "PH2", "Journée nationale de l'Arbre (2e phase)", None, "ONG Nebeday", .7)
+
 # ------------------------------------------------------------------ export GeoJSON
 def exporter(nom, objets):
     feats = []
@@ -518,6 +565,8 @@ stats = {
     "zones_inondables": exporter("zones_inondables", zones),
     "cameras": exporter("cameras", cams),
     "equipements_fictifs": exporter("equipements_fictifs", equip),
+    "arbres": exporter("arbres", arbres),
+    "parcelles": exporter("parcelles", parcellaire),
 }
 (OUT / "quartiers.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": couches["quartiers"]}, ensure_ascii=False))
 (OUT / "ilots.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": couches["ilots"]}, ensure_ascii=False))
@@ -560,7 +609,7 @@ def inserer(table, objets, cols, multi=False, extra=None):
                  f"({', '.join(vals + ex_vals)}, true, {geo(o['_geom'], multi)});")
     L.append("")
 
-cols_bat = ["code_bat", "id_quart", "id_ilot", "num_villa", "type_bat", "usage_secondaire", "nom", "statut_occupation", "nb_logements",
+cols_bat = ["code_bat", "id_quart", "id_ilot", "num_villa", "plaque_adresse", "type_bat", "usage_secondaire", "nom", "statut_occupation", "nb_logements",
             "nb_menages_estime", "presence_commerce", "nb_niveaux", "hauteur_m", "type_toiture", "materiau_murs", "annee_construction",
             "etat", "fissures_visibles", "raccord_electricite", "raccord_eau", "assainissement", "acces_pmr", "source", "mode_releve",
             "date_releve", "fiabilite"]
@@ -594,6 +643,21 @@ inserer("geo.zone_inondable", zones, ["nom", "niveau_alea", "hauteur_max_cm", "d
 inserer("geo.camera", cams, ["code_camera", "nom", "type_camera", "orientation_deg", "angle_champ_deg", "portee_m", "vision_nocturne",
                               "alimentation", "statut", "date_pose", "zone_couverte"])
 inserer("geo.equipement", equip, ["nom", "type_equip", "description", "capacite", "etat"])
+inserer("geo.parcelle", parcellaire, ["code_parcelle", "id_quart", "id_ilot", "num_lot", "titre_foncier", "statut_foncier",
+                                       "superficie_acte_m2", "usage", "source", "fiabilite"], True)
+inserer("geo.arbre", arbres, ["code_arbre", "espece", "campagne", "date_plantation", "partenaire", "parrain", "protection", "etat",
+                               "hauteur_m", "tronc_peint", "date_derniere_visite", "observations", "source", "fiabilite"])
+L += ["-- fiches scolaires FICTIVES (effectifs à collecter auprès des directions d'école / IEF)"]
+for nom, st, niv, ncl, eff, fil, ens, wc, eau, elec, bib, jeux, cant in (
+        ("Groupe Scolaire Sileye Guissé", "PUBLIC", "CI-CM2", 12, 540, 281, 14, 4, True, True, False, False, False),
+        ("Ecole PAZ unité 04", "PUBLIC", "CI-CM2", 10, 430, 219, 11, 3, True, True, True, False, True),
+        ("Daara Serigne Fallou (fictif)", "COMMUNAUTAIRE", "Daara", 3, 85, 20, 3, 1, False, True, False, False, False),
+        ("Case des tout-petits (fictif)", "PUBLIC", "Préscolaire", 3, 90, 47, 4, 2, True, True, False, True, True)):
+    L.append(f"INSERT INTO geo.etablissement_scolaire (id_equip, statut, niveaux, nb_classes, effectif_total, effectif_filles, nb_enseignants, "
+             f"toilettes_fonctionnelles, point_eau, electricite, bibliotheque, aire_de_jeux, cantine, annee_scolaire) "
+             f"SELECT id_equip, {q(st)}, {q(niv)}, {ncl}, {eff}, {fil}, {ens}, {wc}, {q(eau)}, {q(elec)}, {q(bib)}, {q(jeux)}, {q(cant)}, '2026-2027' "
+             f"FROM geo.equipement WHERE nom = {q(nom)} ON CONFLICT DO NOTHING;")
+L.append("")
 L += ["-- rattachement au quartier des entités chargées avant le découpage U3/U4",
       "UPDATE geo.equipement e SET id_quart = q.id_quart FROM geo.quartier q WHERE e.id_quart IS NULL AND ST_Intersects(q.geom, e.geom);",
       "UPDATE citoyen.signalement s SET id_quart = q.id_quart FROM geo.quartier q WHERE s.id_quart IS NULL AND ST_Intersects(q.geom, s.geom);",

@@ -62,7 +62,8 @@ COUCHES = {
     "equipements": "Équipements et lieux", "batiments": "Bâti", "voirie": "Voirie",
     "reseaux": "Réseaux", "ouvrages": "Ouvrages des réseaux", "eclairage": "Poteaux et lampadaires",
     "transport_lignes": "Lignes de bus", "transport_arrets": "Arrêts de bus", "stationnement": "Parkings et garages",
-    "zones_inondables": "Zones inondables", "cameras": "Caméras Qsafe", "signalements": "Signalements",
+    "zones_inondables": "Zones inondables", "cameras": "Caméras Qsafe", "arbres": "Arbres plantés",
+    "parcelles": "Parcellaire", "ecoles": "Écoles et daaras", "signalements": "Signalements",
     "evenements": "Agenda", "stats_quartier": "Statistiques par quartier",
 }
 
@@ -563,7 +564,7 @@ async def maj_utilisateur(uid: uuid.UUID, m: MajUtilisateur, u=Depends(exige("*"
 # couche -> (table, clé primaire, permission, champs modifiables, colonnes de métadonnées présentes)
 REFERENTIEL = {
     "batiments": ("geo.batiment", "id_bat", "referentiel.editer",
-                  ["num_villa", "type_bat", "usage_secondaire", "nom", "statut_occupation", "nb_niveaux", "nb_logements", "nb_menages_estime",
+                  ["num_villa", "plaque_adresse", "type_bat", "usage_secondaire", "nom", "statut_occupation", "nb_niveaux", "nb_logements", "nb_menages_estime",
                    "annee_construction", "type_toiture", "materiau_murs", "etat", "fissures_visibles", "raccord_electricite", "raccord_eau",
                    "assainissement", "acces_pmr"], ["date_releve", "releve_par"]),
     "voirie": ("geo.voirie", "id_voie", "referentiel.editer",
@@ -585,6 +586,8 @@ REFERENTIEL = {
     "transport_arrets": ("geo.transport_arret", "id_arret", "referentiel.editer", ["nom_arret", "abri", "banc", "eclaire"], []),
     "equipements": ("geo.equipement", "id_equip", "referentiel.editer",
                     ["nom", "adresse", "telephone", "horaires", "gestionnaire", "etat", "description"], []),
+    "arbres": ("geo.arbre", "id_arbre", "referentiel.editer",
+               ["espece", "etat", "protection", "hauteur_m", "tronc_peint", "parrain", "date_derniere_visite", "observations"], []),
     "cameras": ("geo.camera", "code_camera", "camera.superviser",
                 ["nom", "statut", "type_camera", "orientation_deg", "angle_champ_deg", "portee_m", "vision_nocturne", "flux_url"], []),
 }

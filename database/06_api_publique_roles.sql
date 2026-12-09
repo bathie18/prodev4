@@ -17,7 +17,7 @@ FROM geo.equipement e JOIN ref.type_equipement t ON t.code = e.type_equip;
 
 CREATE OR REPLACE VIEW api.batiments AS
 SELECT b.id_bat, b.code_bat, b.id_quart, b.id_ilot, b.num_villa, b.type_bat, t.libelle AS type_libelle,
-       b.usage_secondaire, b.nom, b.statut_occupation, b.nb_logements, b.presence_commerce,
+       b.plaque_adresse, b.usage_secondaire, b.nom, b.statut_occupation, b.nb_logements, b.presence_commerce,
        b.nb_niveaux, b.hauteur_m, b.type_toiture, b.materiau_murs, b.annee_construction, b.etat,
        b.fissures_visibles, b.raccord_electricite, b.raccord_eau, b.assainissement, b.acces_pmr,
        b.expose_inondation, b.surface_m2, b.fiabilite, b.donnees_fictives, b.geom
@@ -77,6 +77,21 @@ FROM geo.zone_inondable z JOIN ref.niveau_alea n ON n.code = z.niveau_alea;
 CREATE OR REPLACE VIEW api.cameras AS
 SELECT code_camera, nom, statut, donnees_fictives, geom FROM geo.camera WHERE statut <> 'EN_PROJET';
 
+CREATE OR REPLACE VIEW api.arbres AS
+SELECT id_arbre, code_arbre, id_quart, espece, campagne, date_plantation, partenaire, protection, etat, hauteur_m,
+       tronc_peint, date_derniere_visite, fiabilite, donnees_fictives, geom
+FROM geo.arbre;   -- le parrain (nom du riverain) n'est pas publié
+
+CREATE OR REPLACE VIEW api.parcelles AS
+SELECT id_parcelle, code_parcelle, id_quart, id_ilot, num_lot, statut_foncier, usage, surface_m2, fiabilite, donnees_fictives, geom
+FROM geo.parcelle;   -- le n° de titre foncier reste réservé aux gestionnaires
+
+CREATE OR REPLACE VIEW api.ecoles AS
+SELECT e.id_equip, e.nom, e.type_equip, s.statut, s.niveaux, s.nb_classes, s.effectif_total, s.effectif_filles,
+       s.nb_enseignants, s.toilettes_fonctionnelles, s.point_eau, s.electricite, s.bibliotheque, s.aire_de_jeux,
+       s.cantine, s.annee_scolaire, e.geom
+FROM geo.equipement e JOIN geo.etablissement_scolaire s USING (id_equip);
+
 -- Synthèse du référentiel (tableau de bord public)
 CREATE OR REPLACE VIEW api.synthese_referentiel AS
 SELECT
@@ -88,6 +103,9 @@ SELECT
   (SELECT count(*) FROM geo.poteau_electrique WHERE lampadaire AND etat_fonctionnement <> 'ALLUME') AS nb_lampadaires_defaillants,
   (SELECT count(*) FROM geo.reseau_ouvrage WHERE obstrue)                       AS nb_ouvrages_obstrues,
   (SELECT count(*) FROM geo.camera WHERE statut = 'EN_LIGNE')                   AS nb_cameras_en_ligne,
+  (SELECT count(*) FROM geo.arbre WHERE etat NOT IN ('ABATTU'))                 AS nb_arbres,
+  (SELECT round(100.0*count(*) FILTER (WHERE etat IN ('VIVANT','FRAGILE'))/nullif(count(*) FILTER (WHERE etat <> 'REMPLACE'),0),1) FROM geo.arbre) AS pct_arbres_vivants,
+  (SELECT round(100.0*count(*) FILTER (WHERE plaque_adresse='POSEE')/nullif(count(*) FILTER (WHERE type_bat='HABITATION'),0),1) FROM geo.batiment WHERE type_bat='HABITATION') AS pct_plaques_posees,
   (SELECT bool_or(donnees_fictives) FROM geo.batiment)                          AS contient_donnees_fictives;
 
 -- Signalements : sans coordonnées du déclarant, rejetés masqués

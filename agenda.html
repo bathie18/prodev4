@@ -77,7 +77,9 @@
         <div>
           <h3>${e(x.titre)}${x.exemple ? '<span class="badge-exemple">Exemple</span>' : ""}</h3>
           <div class="infos">
-            <span><i data-lucide="clock"></i>${P.dateLongue(x.date_debut)}, ${P.heure(x.date_debut)}${x.date_fin ? " à " + P.heure(x.date_fin) : ""}</span>
+            <span><i data-lucide="clock"></i>${x.date_fin && x.date_fin.slice(0, 10) !== x.date_debut.slice(0, 10)
+              ? `Du ${P.dateLongue(x.date_debut)} au ${P.dateLongue(x.date_fin)}`
+              : `${P.dateLongue(x.date_debut)}, ${P.heure(x.date_debut)}${x.date_fin ? " à " + P.heure(x.date_fin) : ""}`}${x.date_approximative ? " (date approximative)" : ""}</span>
             ${x.lieu ? `<span><i data-lucide="map-pin"></i>${e(x.lieu)}</span>` : ""}
             ${x.code_prog ? `<span><i data-lucide="tag"></i><a href="projets.html#${x.code_prog.toLowerCase()}">${e(nomsProg[x.code_prog] || x.code_prog)}</a></span>` : ""}
           </div>

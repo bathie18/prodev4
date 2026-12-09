@@ -1,7 +1,7 @@
 # PRODEV4 : plateforme web et cartographique
 
 **S'unir, bâtir, embellir.**
-PRODEV4 (Projet de développement de l'Unité 04) est l'association citoyenne de l'Unité 04 des Parcelles Assainies (Dakar). La plateforme présente le projet et ses programmes, donne aux habitants une carte détaillée du quartier où signaler les problèmes, et outille l'équipe pour piloter son action. Elle s'appuie sur une base PostgreSQL/PostGIS.
+PRODEV4 (Projet de développement de l'Unité 04) est l'association citoyenne de l'Unité 04 des Parcelles Assainies, commune de Golf Sud (département de Guédiawaye, Dakar). La plateforme présente le projet et ses programmes, donne aux habitants une carte détaillée du quartier où signaler les problèmes, et outille l'équipe pour piloter son action. Elle s'appuie sur une base PostgreSQL/PostGIS.
 
 - Site : https://bathie18.github.io/prodev4/
 - Dépôt provisoire : `bathie18/prodev4`, à migrer vers le compte PRODEV4
@@ -54,7 +54,7 @@ Script : `scripts/recalage_couches.py`. Fichiers d'origine conservés dans `data
 
 ### Référentiel urbain fictif
 
-En attendant la campagne de collecte et les données de la mairie, `scripts/generer_referentiel_fictif.py` produit un référentiel **fictif mais réaliste**, calé sur la trame des Parcelles Assainies (îlots de parcelles de 12 m × 16 m) et orienté selon le périmètre réel : 1 178 bâtiments, 35 voies, 363 poteaux, 88 tronçons de réseaux, 421 ouvrages, 2 lignes et 5 arrêts de bus, 8 parkings et garages, 4 zones inondables, 8 caméras, 18 équipements. Le découpage Unité 03 / Unité 04 est lui aussi fictif.
+En attendant la campagne de collecte et les données de la mairie, `scripts/generer_referentiel_fictif.py` produit un référentiel **fictif mais réaliste**, calé sur la trame des Parcelles Assainies (îlots de parcelles de 12 m × 16 m) et orienté selon le périmètre réel : 1 178 bâtiments, 35 voies, 363 poteaux, 88 tronçons de réseaux, 421 ouvrages, 2 lignes et 5 arrêts de bus, 8 parkings et garages, 4 zones inondables, 8 caméras, 18 équipements, 1 205 parcelles, 235 arbres plantés (100 en 2019 puis 135, positions fictives) et 4 fiches d'écoles. Le découpage Unité 03 / Unité 04 est lui aussi fictif.
 
 Chaque entité porte `donnees_fictives = true` et la mention apparaît partout sur le site. Pour purger avant la mise en service : `DELETE FROM geo.<table> WHERE donnees_fictives;`
 

@@ -77,7 +77,7 @@
     const ch = [
       [r.nb_batiments, "bâtiments recensés"], [r.km_voirie + " km", "de voirie"],
       [r.nb_lampadaires, "lampadaires"], [r.nb_lampadaires_defaillants, "lampadaires à réparer"],
-      [r.nb_batiments_inondables, "bâtiments en zone inondable"], [r.nb_ouvrages_obstrues, "regards et avaloirs obstrués"]
+      [r.nb_arbres, "arbres plantés et suivis"], [r.pct_arbres_vivants + " %", "des arbres plantés toujours vivants"]
     ];
     document.getElementById("chiffres").innerHTML = ch.map(([v, l]) => `<div class="chiffre"><b>${v}</b><span>${l}</span></div>`).join("");
     document.getElementById("note-fictif").hidden = !r.contient_donnees_fictives;
@@ -88,6 +88,8 @@
     const { poles, programmes } = await P.programmes();
     const parPole = {};
     programmes.forEach(p => (parPole[p.pole] = parPole[p.pole] || []).push(p));
+    const nbReal = programmes.filter(p => p.statut === "REALISE").length;
+    document.getElementById("titre-programmes").textContent = `${programmes.length} programmes, dont ${nbReal} déjà réalisés`;
     document.getElementById("apercu-programmes").innerHTML = Object.entries(parPole).map(([code, liste]) => `
       <div class="pole" style="--couleur:${poles[code].couleur}">
         <h3>${poles[code].libelle}</h3>

@@ -83,7 +83,7 @@ for shp, rec in zip(lim.shapes(), lim.records()):
         "id_zone": "parc_ass_u3u4",
         "nom": "Périmètre PRODEV4 - Unités 03 et 04",
         "quartiers": "Unité 03 ; Unité 04",
-        "commune": "Parcelles Assainies",
+        "commune": "Golf Sud",
         "source": rec["Name"],
     }
     lim_features.append({"type": "Feature", "properties": props,

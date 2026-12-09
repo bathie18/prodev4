@@ -69,7 +69,7 @@
     pied.className = "pied";
     pied.innerHTML = `<div class="conteneur">
       <div class="bloc-logo"><img src="assets/img/logo-prodev4-192.png" alt="Logo PRODEV4" width="84" height="84">
-        <div><h2>PRODEV4</h2><p>Projet de développement de l'Unité 04, association citoyenne des Parcelles Assainies (Dakar).<br>S'unir, bâtir, embellir.</p></div></div>
+        <div><h2>PRODEV4</h2><p>Projet de développement de l'Unité 04, association citoyenne des Parcelles Assainies, commune de Golf Sud (Dakar).<br>S'unir, bâtir, embellir.</p></div></div>
       <div><h2>Le projet</h2><ul><li><a href="projets.html">Projets</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="phototheque.html">Photothèque</a></li></ul></div>
       <div><h2>Services</h2><ul><li><a href="carte.html">Carte du quartier</a></li><li><a href="carte.html#signaler">Signaler un problème</a></li><li><a href="annonces.html">Petites annonces</a></li><li><a href="demarches.html">Démarches</a></li></ul></div>
       <div><h2>Contact</h2><ul><li><a href="mailto:${C.CONTACT_EMAIL}">${C.CONTACT_EMAIL}</a></li><li><a href="connexion.html">Espace membres</a></li>
@@ -115,12 +115,14 @@
     transport_arrets: "data/referentiel/transport_arrets.geojson",
     stationnement: "data/referentiel/stationnement.geojson",
     zones_inondables: "data/referentiel/zones_inondables.geojson",
-    cameras: "data/referentiel/cameras.geojson"
+    cameras: "data/referentiel/cameras.geojson",
+    arbres: "data/referentiel/arbres.geojson",
+    parcelles: "data/referentiel/parcelles.geojson"
   };
 
   // identifiant de chaque entité en démonstration (codes uniques des fichiers GeoJSON)
   const CLES_DEMO = { batiments: "code_bat", voirie: "code_voie", eclairage: "num_poteau", reseaux: "code_troncon", ouvrages: "code_ouvrage",
-    stationnement: "nom", zones_inondables: "nom", transport_arrets: "nom_arret", equipements: "nom", cameras: "code_camera" };
+    stationnement: "nom", zones_inondables: "nom", transport_arrets: "nom_arret", equipements: "nom", cameras: "code_camera", arbres: "code_arbre" };
   function appliquerMaj(nom, fc) {
     const m = (LS.lire("referentiel_maj", {}))[nom];
     if (!m || !CLES_DEMO[nom]) return fc;
@@ -137,6 +139,7 @@
     // ---------------- contenus
     programmes: () => local("data/programmes.json"),
     demarches: () => local("data/demarches.json"),
+    ecoles: () => P.connecte ? api("/api/couches/ecoles").then(fc => Object.fromEntries(fc.features.map(f => [f.properties.nom, f.properties]))) : local("data/referentiel/ecoles.json"),
 
     async evenements() {
       if (P.connecte) {
@@ -372,7 +375,9 @@
 
     async syntheseReferentiel() {
       if (P.connecte) return (await api("/api/stats")).referentiel;
-      const [bat, voi, ecl, ouv, cam] = await Promise.all(["batiments", "voirie", "eclairage", "ouvrages", "cameras"].map(n => local(FICHIERS[n])));
+      const [bat, voi, ecl, ouv, cam, arb] = await Promise.all(["batiments", "voirie", "eclairage", "ouvrages", "cameras", "arbres"].map(n => n === "arbres" ? P.couche(n) : local(FICHIERS[n])));
+      const hab = bat.features.filter(f => f.properties.type_bat === "HABITATION");
+      const arbresSuivis = arb.features.filter(f => f.properties.etat !== "REMPLACE");
       const L = voi.features.map(f => [f.properties.etat, longueur(f.geometry)]);
       const total = L.reduce((t, x) => t + x[1], 0);
       const lamp = ecl.features.filter(f => f.properties.lampadaire);
@@ -384,6 +389,9 @@
         nb_lampadaires_defaillants: lamp.filter(f => f.properties.etat_fonctionnement !== "ALLUME").length,
         nb_ouvrages_obstrues: ouv.features.filter(f => f.properties.obstrue).length,
         nb_cameras_en_ligne: cam.features.filter(f => f.properties.statut === "EN_LIGNE").length,
+        nb_arbres: arb.features.filter(f => f.properties.etat !== "ABATTU").length,
+        pct_arbres_vivants: (100 * arbresSuivis.filter(f => ["VIVANT", "FRAGILE"].includes(f.properties.etat)).length / arbresSuivis.length).toFixed(0),
+        pct_plaques_posees: (100 * hab.filter(f => f.properties.plaque_adresse === "POSEE").length / hab.length).toFixed(0),
         contient_donnees_fictives: true };
     },
 
@@ -434,7 +442,7 @@
       const txt = (s) => String(s || "").replace(/([,;\\])/g, "\\$1").replace(/\n/g, "\\n");
       const contenu = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PRODEV4//Agenda//FR", "BEGIN:VEVENT",
         `UID:${e.slug}@prodev4`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(e.date_debut)}`, `DTEND:${f(fin)}`,
-        `SUMMARY:${txt(e.titre)}`, `LOCATION:${txt((e.lieu || "") + ", Parcelles Assainies, Dakar")}`,
+        `SUMMARY:${txt(e.titre)}`, `LOCATION:${txt((e.lieu || "") + ", Unité 04, Parcelles Assainies, Golf Sud, Dakar")}`,
         `DESCRIPTION:${txt(e.resume)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a");
       a.href = URL.createObjectURL(new Blob([contenu], { type: "text/calendar" }));

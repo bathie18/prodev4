@@ -21,6 +21,9 @@ Généré automatiquement depuis la base PostGIS par `scripts/generer_dictionnai
 - [Zones inondables](#zones-inondables) : `geo.zone_inondable`
 - [Équipements](#equipements) : `geo.equipement`
 - [Caméras Qsafe](#cameras-qsafe) : `geo.camera`
+- [Parcellaire](#parcellaire) : `geo.parcelle`
+- [Arbres plantés](#arbres-plantes) : `geo.arbre`
+- [Fiches des établissements scolaires](#fiches-des-etablissements-scolaires) : `geo.etablissement_scolaire`
 - [Domiciles (recensement)](#domiciles-recensement) : `menage.domicile`
 
 ## Quartiers
@@ -70,6 +73,7 @@ Géométrie : **MULTIPOLYGON**. Entités en base : 1178 (dont 1178 fictives).
 | `id_quart` | texte |  | Quartier (geo.quartier) |  |
 | `id_ilot` | texte |  | Îlot (geo.ilot) |  |
 | `num_villa` | texte |  | Numéro de villa (adresse) |  |
+| `plaque_adresse` | texte |  |  | `POSEE`, `ABSENTE`, `DEGRADEE`, `INCONNU` |
 | `type_bat` | texte | oui | Usage principal | `ADMINISTRATIF` Administratif, `AUTRE` Autre, `CHANTIER` En construction, `COMMERCE` Commerce, `CULTUREL` Culturel / associatif, `DAARA` Daara, `ENSEIGNEMENT` Enseignement (école, collège, lycée), `HABITATION` Habitation, `HOTEL` Hôtel / hébergement, `INDUSTRIEL` Industriel / artisanal, `MARCHE` Marché, `RELIGIEUX` Site religieux (mosquée, église), `RUINE` Bâtiment en ruine / abandonné, `SANTE` Santé (poste, centre, clinique), `SPORT` Équipement sportif couvert |
 | `usage_secondaire` | texte |  | Usage secondaire (ex. commerce au RDC) | `ADMINISTRATIF` Administratif, `AUTRE` Autre, `CHANTIER` En construction, `COMMERCE` Commerce, `CULTUREL` Culturel / associatif, `DAARA` Daara, `ENSEIGNEMENT` Enseignement (école, collège, lycée), `HABITATION` Habitation, `HOTEL` Hôtel / hébergement, `INDUSTRIEL` Industriel / artisanal, `MARCHE` Marché, `RELIGIEUX` Site religieux (mosquée, église), `RUINE` Bâtiment en ruine / abandonné, `SANTE` Santé (poste, centre, clinique), `SPORT` Équipement sportif couvert |
 | `nom` | texte |  | Nom de l'établissement ou du lieu |  |
@@ -330,7 +334,7 @@ Géométrie : **POINT**. Entités en base : 23 (dont 18 fictives).
 | `id_equip` | entier | oui |  |  |
 | `id_source` | entier |  | Identifiant d'origine |  |
 | `nom` | texte | oui | Nom de l'établissement ou du lieu |  |
-| `type_equip` | texte | oui | Type d'équipement | `ADMINISTRATION` Service administratif, `AIRE_JEUX` Aire de jeux, `AUTRE` Autre, `BAC_ORDURES` Bac / point de collecte des déchets, `BANC` Banc public, `CAMERA` Caméra de vidéoprotection (Qsafe), `COLLEGE` Collège / lycée, `DAARA` Daara, `ECOLE` École élémentaire, `EGLISE` Église, `JARDIN` Jardin / potager, `LIEU_VIE` Lieu de vie / commerce de proximité, `MARCHE` Marché, `MOSQUEE` Mosquée, `PARC` Parc / espace vert, `PHARMACIE` Pharmacie, `POINT_EAU` Borne fontaine / point d'eau, `POSTE_SANTE` Poste / centre de santé, `PRESCOLAIRE` Case des tout-petits / maternelle, `TERRAIN_SPORT` Terrain / plateau sportif |
+| `type_equip` | texte | oui | Type d'équipement | `ADMINISTRATION` Service administratif, `AIRE_JEUX` Aire de jeux, `AUTRE` Autre, `BAC_ORDURES` Bac / point de collecte des déchets, `BANC` Banc public, `CAMERA` Caméra de vidéoprotection (Qsafe), `CASERNE_POMPIERS` Caserne / poste de sapeurs-pompiers, `COLLEGE` Collège / lycée, `COMMISSARIAT` Commissariat / poste de police ou de gendarmerie, `DAARA` Daara, `ECOLE` École élémentaire, `EGLISE` Église, `JARDIN` Jardin / potager, `LIEU_VIE` Lieu de vie / commerce de proximité, `MAISON_JEUNES` Maison des jeunes et de la culture (MJCQ), `MARCHE` Marché, `MOSQUEE` Mosquée, `PARC` Parc / espace vert, `PHARMACIE` Pharmacie, `POINT_EAU` Borne fontaine / point d'eau, `POSTE_SANTE` Poste / centre de santé, `POSTE_VEILLE` Poste de veille citoyenne (Qsafe / ASP), `PRESCOLAIRE` Case des tout-petits / maternelle, `TERRAIN_SPORT` Terrain / plateau sportif |
 | `id_quart` | texte |  | Quartier (geo.quartier) |  |
 | `adresse` | texte |  | Adresse |  |
 | `telephone` | texte |  | Téléphone |  |
@@ -370,6 +374,82 @@ Géométrie : **POINT**. Entités en base : 8 (dont 8 fictives).
 | `donnees_fictives` | oui/non | oui | Vrai si donnée d'exemple à remplacer |  |
 | `geom` | géométrie | oui | Géométrie (WGS 84) |  |
 
+## Parcellaire
+
+Table `geo.parcelle`. Parcelles cadastrales ; titre foncier et superficie à l'acte à obtenir auprès des Domaines.
+
+Géométrie : **MULTIPOLYGON**. Entités en base : 1205 (dont 1205 fictives).
+
+| Champ | Type | Obligatoire | Description | Valeurs autorisées |
+|---|---|---|---|---|
+| `id_parcelle` | entier | oui |  |  |
+| `code_parcelle` | texte |  |  |  |
+| `id_quart` | texte |  | Quartier (geo.quartier) |  |
+| `id_ilot` | texte |  | Îlot (geo.ilot) |  |
+| `num_lot` | texte |  |  |  |
+| `titre_foncier` | texte |  |  |  |
+| `statut_foncier` | texte |  |  | `TITRE_FONCIER`, `BAIL`, `PERMIS_OCCUPER`, `DELIBERATION`, `INCONNU` |
+| `superficie_acte_m2` | décimal |  |  |  |
+| `usage` | texte |  | Usage du poteau | `BATI`, `NON_BATI`, `EQUIPEMENT`, `ESPACE_PUBLIC` |
+| `source` | texte |  | Origine de la donnée |  |
+| `fiabilite` | texte |  | Niveau de fiabilité | `A_VERIFIER`, `FAIBLE`, `MOYENNE`, `BONNE`, `CERTIFIEE` |
+| `donnees_fictives` | oui/non | oui | Vrai si donnée d'exemple à remplacer |  |
+| `geom` | géométrie | oui | Géométrie (WGS 84) |  |
+| `surface_m2` | décimal | calculé | Surface en m² (calculée) |  |
+| `date_modif` | date-heure |  | Dernière modification (automatique) |  |
+
+## Arbres plantés
+
+Table `geo.arbre`. Patrimoine arboré planté par PRODEV4 et ses partenaires, pour suivre le taux de survie.
+
+Géométrie : **POINT**. Entités en base : 235 (dont 235 fictives).
+
+| Champ | Type | Obligatoire | Description | Valeurs autorisées |
+|---|---|---|---|---|
+| `id_arbre` | entier | oui |  |  |
+| `code_arbre` | texte |  |  |  |
+| `id_quart` | texte |  | Quartier (geo.quartier) |  |
+| `espece` | texte |  |  |  |
+| `campagne` | texte |  |  |  |
+| `date_plantation` | date |  |  |  |
+| `partenaire` | texte |  |  |  |
+| `parrain` | texte |  |  |  |
+| `protection` | texte |  |  | `AUCUNE`, `PNEU`, `GRILLAGE`, `MURET` |
+| `etat` | texte | oui | État général | `VIVANT`, `FRAGILE`, `MORT`, `REMPLACE`, `ABATTU` |
+| `hauteur_m` | décimal |  | Hauteur en mètres |  |
+| `tronc_peint` | oui/non |  |  |  |
+| `date_derniere_visite` | date |  |  |  |
+| `observations` | texte |  | Observations |  |
+| `source` | texte |  | Origine de la donnée |  |
+| `fiabilite` | texte |  | Niveau de fiabilité | `A_VERIFIER`, `FAIBLE`, `MOYENNE`, `BONNE`, `CERTIFIEE` |
+| `donnees_fictives` | oui/non | oui | Vrai si donnée d'exemple à remplacer |  |
+| `geom` | géométrie | oui | Géométrie (WGS 84) |  |
+| `date_modif` | date-heure |  | Dernière modification (automatique) |  |
+
+## Fiches des établissements scolaires
+
+Table `geo.etablissement_scolaire`. Effectifs, classes et équipements des écoles, daaras et cases des tout-petits (complète geo.equipement).
+
+Géométrie : **aucune**. Entités en base : 4 (dont 0 fictives).
+
+| Champ | Type | Obligatoire | Description | Valeurs autorisées |
+|---|---|---|---|---|
+| `id_equip` | entier | oui |  |  |
+| `statut` | texte |  | Statut | `PUBLIC`, `PRIVE_LAIC`, `PRIVE_CONFESSIONNEL`, `COMMUNAUTAIRE` |
+| `niveaux` | texte |  |  |  |
+| `nb_classes` | entier |  |  |  |
+| `effectif_total` | entier |  |  |  |
+| `effectif_filles` | entier |  |  |  |
+| `nb_enseignants` | entier |  |  |  |
+| `toilettes_fonctionnelles` | entier |  |  |  |
+| `point_eau` | oui/non |  |  |  |
+| `electricite` | oui/non |  |  |  |
+| `bibliotheque` | oui/non |  |  |  |
+| `aire_de_jeux` | oui/non |  |  |  |
+| `cantine` | oui/non |  |  |  |
+| `annee_scolaire` | texte |  |  |  |
+| `date_modif` | date-heure |  | Dernière modification (automatique) |  |
+
 ## Domiciles (recensement)
 
 Table `menage.domicile`. Fiche de recensement par villa. Données personnelles : accès restreint.
@@ -401,6 +481,8 @@ Géométrie : **POINT**. Entités en base : 0 (dont 0 fictives).
 | `nbr_cm2` | entier |  | Élèves de CM2 | ≥ 0 |
 | `nbr_avec_activite_rem` | entier |  | Activité rémunérée avec employeur | ≥ 0 |
 | `salaire_moyen` | texte |  | Tranche de revenu moyen | `T1` Moins de 50 000 FCFA, `T2` 50 000 - 100 000 FCFA, `T3` 100 000 - 200 000 FCFA, `T4` 200 000 - 300 000 FCFA, `T5` Plus de 300 000 FCFA |
+| `nbr_chomeurs` | entier |  |  | ≥ 0 |
+| `nbr_handicap` | entier |  |  | ≥ 0 |
 | `consentement` | oui/non | oui | Accord du ménage pour l'enquête |  |
 | `enqueteur` | texte |  | Enquêteur |  |
 | `date_enquete` | date |  | Date d'enquête |  |

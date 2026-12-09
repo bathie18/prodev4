@@ -1,6 +1,7 @@
 /* PRODEV4 - portail cartographique (Leaflet) - V2 */
 (async function () {
   const P = window.PRODEV4, e = P.echapper, C = window.PRODEV4_CONFIG;
+  const ECOLES = await P.ecoles().catch(() => ({}));   // fiches détaillées des établissements scolaires
 
   // ================================================================ nomenclatures et styles
   const FAMILLES = {
@@ -19,7 +20,9 @@
     PHARMACIE: ["sante", "pill"], POSTE_SANTE: ["sante", "cross"], MARCHE: ["commerce", "shopping-basket"], LIEU_VIE: ["commerce", "store"],
     MOSQUEE: ["culte", "moon-star"], EGLISE: ["culte", "church"], TERRAIN_SPORT: ["sport_loisir", "goal"], AIRE_JEUX: ["sport_loisir", "puzzle"],
     PARC: ["sport_loisir", "trees"], JARDIN: ["sport_loisir", "sprout"], BANC: ["mobilier", "armchair"], POINT_EAU: ["mobilier", "droplet"],
-    BAC_ORDURES: ["mobilier", "trash-2"], CAMERA: ["securite", "cctv"], ADMINISTRATION: ["administratif", "building-2"]
+    BAC_ORDURES: ["mobilier", "trash-2"], CAMERA: ["securite", "cctv"], ADMINISTRATION: ["administratif", "building-2"],
+    MAISON_JEUNES: ["sport_loisir", "music"], CASERNE_POMPIERS: ["administratif", "flame"], COMMISSARIAT: ["administratif", "shield"],
+    POSTE_VEILLE: ["administratif", "shield-check"]
   };
   const CATEGORIE_REELLE = { enseignement: "ECOLE", sante: "PHARMACIE", marche: "MARCHE", lieu_vie: "LIEU_VIE" };
   const LIB_EQUIP = { ECOLE: "École", COLLEGE: "Collège / lycée", PRESCOLAIRE: "Case des tout-petits", DAARA: "Daara", PHARMACIE: "Pharmacie",
@@ -79,6 +82,12 @@
     niveau_alea: "Aléa", alea_libelle: "Aléa", hauteur_max_cm: "Hauteur d'eau max (cm)", duree_stagnation_j: "Stagnation (jours)", frequence: "Fréquence",
     cause: "Cause", annee_reference: "Épisode de référence", nb_batiments_exposes: "Bâtiments exposés", population_exposee_estimee: "Habitants exposés (estimation)",
     mesures_existantes: "Mesures existantes", mesures_proposees: "Mesures proposées", surface_m2_zi: "Surface (m²)",
+    plaque_adresse: "Plaque d'adresse", code_parcelle: "Parcelle", num_lot: "N° de lot", statut_foncier: "Statut foncier",
+    superficie_acte_m2: "Superficie à l'acte (m²)", code_arbre: "Arbre", espece: "Espèce", campagne: "Campagne", date_plantation: "Planté le",
+    partenaire: "Partenaire", protection: "Protection", tronc_peint: "Tronc peint", date_derniere_visite: "Dernière visite", observations: "Observations",
+    niveaux: "Niveaux", nb_classes: "Classes", effectif_total: "Élèves", effectif_filles: "dont filles", nb_enseignants: "Enseignants",
+    toilettes_fonctionnelles: "Toilettes fonctionnelles", point_eau: "Point d'eau", electricite: "Électricité", bibliotheque: "Bibliothèque",
+    aire_de_jeux: "Aire de jeux", cantine: "Cantine", annee_scolaire: "Année scolaire",
     code_camera: "Caméra", statut: "Statut", fiabilite: "Fiabilité", date_releve: "Relevé le", source: "Source"
   };
   const MASQUES = new Set(["donnees_fictives", "id_bat", "id_voie", "id_troncon", "id_ouvrage", "id_poteau", "id_stat", "id_zi", "id_arret", "ordre", "mode_releve", "releve_par", "couleur", "id_ligne"]);
@@ -97,8 +106,13 @@
     vehicules: { VOITURES: "Voitures", DEUX_ROUES: "Deux-roues", POIDS_LOURDS: "Poids lourds", TAXIS: "Taxis", MIXTE: "Tous véhicules" },
     fiabilite: { A_VERIFIER: "À vérifier", FAIBLE: "Faible", MOYENNE: "Moyenne", BONNE: "Bonne", CERTIFIEE: "Certifiée" },
     expose_inondation: { FAIBLE: "Aléa faible", MOYEN: "Aléa moyen", FORT: "Aléa fort", TRES_FORT: "Aléa très fort" },
-    statut: { EN_LIGNE: "En ligne", HORS_LIGNE: "Hors ligne", MAINTENANCE: "Maintenance", EN_PROJET: "En projet" }
+    statut: { EN_LIGNE: "En ligne", HORS_LIGNE: "Hors ligne", MAINTENANCE: "Maintenance", EN_PROJET: "En projet",
+      PUBLIC: "Public", PRIVE_LAIC: "Privé laïc", PRIVE_CONFESSIONNEL: "Privé confessionnel", COMMUNAUTAIRE: "Communautaire" },
+    statut_foncier: { TITRE_FONCIER: "Titre foncier", BAIL: "Bail", PERMIS_OCCUPER: "Permis d'occuper", DELIBERATION: "Délibération", INCONNU: "Inconnu" },
+    plaque_adresse: { POSEE: "Posée", ABSENTE: "Absente", DEGRADEE: "Dégradée", INCONNU: "Inconnu" }
   });
+  Object.assign(LIB_VALEURS.usage, { BATI: "Bâti", NON_BATI: "Non bâti", EQUIPEMENT: "Équipement", ESPACE_PUBLIC: "Espace public" });
+  const ARBRE = { VIVANT: ["Vivant", "#2e8b57"], FRAGILE: ["Fragile", "#e0a800"], MORT: ["Mort, à remplacer", "#c8432b"], REMPLACE: ["Remplacé", "#8a8f86"], ABATTU: ["Abattu", "#5d6659"] };
   const valeur = (k, v) => {
     if (LIB_VALEURS[k] && typeof v === "string" && LIB_VALEURS[k][v]) return LIB_VALEURS[k][v];
     if (v === true) return "Oui";
@@ -179,7 +193,8 @@
         onEachFeature: (f, l) => { const p = f.properties, t = p.type_equip || CATEGORIE_REELLE[p.categorie];
           l.bindPopup(`<h3>${e(p.nom)}${fictif(p)}</h3><p class="popup-meta">${e(p.type_libelle || LIB_EQUIP[t] || "")}</p>
             ${p.description ? `<p>${e(p.description)}</p>` : ""}${p.horaires ? `<p>Horaires : ${e(p.horaires)}</p>` : ""}
-            ${p.telephone ? `<p><a href="tel:${e(p.telephone)}">${e(p.telephone)}</a></p>` : ""}`); }
+            ${p.telephone ? `<p><a href="tel:${e(p.telephone)}">${e(p.telephone)}</a></p>` : ""}
+            ${ECOLES[p.nom] ? `<p class="popup-meta" style="margin-top:.5rem">Fiche école${ECOLES[p.nom].annee_scolaire ? " " + e(ECOLES[p.nom].annee_scolaire) : ""} <span class="badge-fictif">Fictif</span></p>${tableAttributs(ECOLES[p.nom], ["annee_scolaire"])}` : ""}`, { maxWidth: 320 }); }
       }) },
 
     { groupe: "Vie citoyenne", id: "signalements", libelle: "Signalements des habitants", symbole: "point", couleur: "#C8432B", actif: true,
@@ -201,6 +216,11 @@
         onEachFeature: (f, l) => { const x = f.properties; l.bindPopup(`<h3>${e(x.titre)}</h3><p class="popup-meta">${P.dateLongue(x.date_debut)}, ${P.heure(x.date_debut)}</p><p>${e(x.lieu || "")}</p><p><a href="agenda.html#${x.slug}">Voir dans l'agenda</a></p>`); }
       }) },
 
+    { groupe: "Référentiel urbain", id: "parcelles", libelle: "Parcellaire (cadastre)", symbole: "surface", couleur: "#ffffff", fictif: true,
+      construire: (fc) => L.geoJSON(fc, { renderer: R,
+        style: (f) => ({ color: "#8a6d3b", weight: .8, dashArray: "3 3", fillColor: f.properties.usage === "NON_BATI" ? "#e9d8a6" : "#ffffff", fillOpacity: f.properties.usage === "NON_BATI" ? .55 : 0 }),
+        onEachFeature: (f, l) => { const p = f.properties;
+          l.bindPopup(`<h3>Parcelle ${e(p.code_parcelle)}${fictif(p)}</h3><p class="popup-meta">Le n° de titre foncier reste réservé aux gestionnaires.</p>${tableAttributs(p, ["code_parcelle", "titre_foncier", "source"])}`, { maxWidth: 320 }); } }) },
     { groupe: "Référentiel urbain", id: "batiments", libelle: "Bâti", symbole: "surface", couleur: "#c9cfc2", fictif: true, actif: true,
       legende: Object.values(BATI).filter(b => b[0] !== "Autre").map(b => [b[0], b[1], "s"]),
       construire: (fc) => L.geoJSON(fc, { renderer: R,
@@ -239,6 +259,15 @@
           return gros ? L.marker(ll, { icon: marqueur(c, p.nature === "TRANSFORMATEUR" ? "zap" : "droplet", "petit carre") })
             : L.circleMarker(ll, { renderer: R, radius: 3.5, color: p.obstrue ? "#c8432b" : "#fff", weight: p.obstrue ? 2 : 1, fillColor: c, fillOpacity: 1 }); },
         onEachFeature: (f, l) => { const p = f.properties; l.bindPopup(`<h3>${e(valeur("nature", p.nature))} ${e(p.code_ouvrage || "")}${fictif(p)}</h3>${tableAttributs(p, ["nature", "code_ouvrage", "type_libelle"])}`, { maxWidth: 320 }); } }) },
+
+    { groupe: "Cadre de vie", id: "arbres", libelle: "Arbres plantés par PRODEV4", symbole: "point", couleur: "#2e8b57", fictif: true,
+      legende: ["VIVANT", "FRAGILE", "MORT"].map(k => [ARBRE[k][0], ARBRE[k][1]]),
+      construire: (fc) => L.geoJSON(fc, {
+        pointToLayer: (f, ll) => { const p = f.properties, a = ARBRE[p.etat] || ARBRE.VIVANT;
+          return L.circleMarker(ll, { renderer: R, radius: p.etat === "MORT" ? 4 : 5.5, color: "#143820", weight: 1, fillColor: a[1], fillOpacity: .95 }); },
+        onEachFeature: (f, l) => { const p = f.properties;
+          l.bindPopup(`<h3>${e(p.espece || "Arbre")} ${e(p.code_arbre || "")}${fictif(p)}</h3><p class="popup-meta">${e((ARBRE[p.etat] || [p.etat])[0])}</p>${tableAttributs(p, ["code_arbre", "espece", "etat", "source"])}
+            ${p.etat === "MORT" || p.etat === "FRAGILE" ? `<p><button class="lien-action" data-signaler="ESPACE_VERT" data-lat="${f.geometry.coordinates[1]}" data-lon="${f.geometry.coordinates[0]}">Signaler cet arbre</button></p>` : ""}`, { maxWidth: 320 }); } }) },
 
     { groupe: "Mobilité", id: "transport_lignes", libelle: "Lignes de bus", symbole: "ligne", couleur: "#1565c0", fictif: true,
       construire: (fc) => L.geoJSON(fc, { renderer: R, style: (f) => ({ color: f.properties.couleur || "#1565c0", weight: 5, opacity: .75 }),
@@ -297,7 +326,7 @@
       const g = document.createElement("details");
       g.className = "groupe-couches";
       g.open = ["Territoire", "Lieux du quartier", "Vie citoyenne", "Référentiel urbain"].includes(def.groupe);
-      g.innerHTML = `<summary><i data-lucide="chevron-right" class="chevron"></i>${def.groupe}${["Référentiel urbain", "Mobilité", "Risques et sécurité"].includes(def.groupe) ? '<span class="badge-fictif">Données fictives</span>' : ""}</summary>`;
+      g.innerHTML = `<summary><i data-lucide="chevron-right" class="chevron"></i>${def.groupe}${["Référentiel urbain", "Cadre de vie", "Mobilité", "Risques et sécurité"].includes(def.groupe) ? '<span class="badge-fictif">Données fictives</span>' : ""}</summary>`;
       liste.appendChild(g);
       groupes[def.groupe] = g;
     }
@@ -338,7 +367,7 @@
   COUCHES.filter(d => !d.actif).forEach(def => charger(def).catch(() => { document.querySelector(`[data-nb="${def.id}"]`).textContent = "–"; }));
 
   // ordre d'affichage sur le canevas commun : surfaces, puis lignes, puis points
-  const ORDRE = ["zone_intervention", "quartiers", "zones_inondables", "batiments", "stationnement", "voirie", "reseaux", "transport_lignes", "eclairage", "ouvrages"];
+  const ORDRE = ["zone_intervention", "quartiers", "zones_inondables", "parcelles", "batiments", "stationnement", "voirie", "reseaux", "transport_lignes", "eclairage", "ouvrages", "arbres"];
   function reordonner() {
     ORDRE.forEach(id => { const st = etat[id]; if (st && carte.hasLayer(st.calque) && st.calque.bringToFront) st.calque.bringToFront(); });
   }

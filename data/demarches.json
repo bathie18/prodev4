@@ -1,108 +1,183 @@
 {
   "prodev4": [
     {
-      "code": "BOUTIQUE_SOLIDAIRE", "titre": "S'inscrire à la boutique solidaire", "icone": "shopping-basket",
+      "code": "BOUTIQUE_SOLIDAIRE",
+      "titre": "S'inscrire à la boutique solidaire",
+      "icone": "shopping-basket",
       "pour_qui": "Familles des Unités 03 et 04, en priorité les ménages modestes",
       "resume": "Recevez chaque mois un kit alimentaire de base à prix solidaire.",
-      "pieces": ["Pièce d'identité du chef de ménage", "Numéro de villa et quartier", "Nombre de personnes dans le foyer"],
+      "pieces": [
+        "Pièce d'identité du chef de ménage",
+        "Numéro de villa et quartier",
+        "Nombre de personnes dans le foyer"
+      ],
       "delai": "Réponse de l'équipe PRODEV4 sous 15 jours"
     },
     {
-      "code": "TICKET_SANTE", "titre": "Demander un ticket santé", "icone": "ticket",
+      "code": "TICKET_SANTE",
+      "titre": "Demander un ticket santé",
+      "icone": "ticket",
       "pour_qui": "Ménages inscrits auprès de PRODEV4",
       "resume": "Un reçu qui donne droit à une réduction sur des produits pharmaceutiques courants dans les pharmacies partenaires.",
-      "pieces": ["Pièce d'identité", "Numéro de villa"],
+      "pieces": [
+        "Pièce d'identité",
+        "Numéro de villa"
+      ],
       "delai": "Remise du ticket lors de la permanence PRODEV4"
     },
     {
-      "code": "KIT_SCOLAIRE", "titre": "Inscrire un enfant au kit scolaire", "icone": "backpack",
+      "code": "KIT_SCOLAIRE",
+      "titre": "Inscrire un enfant au kit scolaire",
+      "icone": "backpack",
       "pour_qui": "Élèves du primaire au lycée habitant le quartier",
       "resume": "Un kit de fournitures remis à la rentrée, avec une attention particulière aux classes d'examen.",
-      "pieces": ["Certificat de scolarité ou carnet de l'élève", "Classe à la rentrée"],
+      "pieces": [
+        "Certificat de scolarité ou carnet de l'élève",
+        "Classe à la rentrée"
+      ],
       "delai": "Inscriptions de juillet à septembre"
     },
     {
-      "code": "QHEALTH", "titre": "Réserver un bilan Qhealth", "icone": "heart-pulse",
+      "code": "QHEALTH",
+      "titre": "Réserver un bilan Qhealth",
+      "icone": "heart-pulse",
       "pour_qui": "Aînés et personnes atteintes d'une maladie chronique",
       "resume": "Un bilan gratuit (tension, glycémie, poids) lors des journées Qhealth.",
-      "pieces": ["Carnet de santé si vous en avez un"],
+      "pieces": [
+        "Carnet de santé si vous en avez un"
+      ],
       "delai": "Convocation à la prochaine journée Qhealth"
     },
     {
-      "code": "INCLUSION_NUMERIQUE", "titre": "Participer à un atelier numérique", "icone": "laptop",
+      "code": "INCLUSION_NUMERIQUE",
+      "titre": "Participer à un atelier numérique",
+      "icone": "laptop",
       "pour_qui": "Tous les habitants",
       "resume": "Smartphone, démarches en ligne, bureautique : des ateliers en petits groupes.",
-      "pieces": [], "delai": "Inscription à la session suivante"
+      "pieces": [],
+      "delai": "Inscription à la session suivante"
     },
     {
-      "code": "BRADERIE_EXPOSANT", "titre": "Réserver un stand à la braderie", "icone": "tag",
+      "code": "BRADERIE_EXPOSANT",
+      "titre": "Réserver un stand à la braderie",
+      "icone": "tag",
       "pour_qui": "Habitants souhaitant vendre des objets",
       "resume": "Un emplacement lors de la grande braderie de quartier.",
-      "pieces": ["Pièce d'identité"], "delai": "Selon les places disponibles"
+      "pieces": [
+        "Pièce d'identité"
+      ],
+      "delai": "Selon les places disponibles"
     },
     {
-      "code": "BENEVOLAT", "titre": "Devenir bénévole", "icone": "hand-heart",
+      "code": "BENEVOLAT",
+      "titre": "Devenir bénévole",
+      "icone": "hand-heart",
       "pour_qui": "Toute personne qui veut donner de son temps",
       "resume": "Collecte de données, Sét Séttal, encadrement des ateliers, événements : il y a une place pour chacun.",
-      "pieces": [], "delai": "Un membre de l'équipe vous rappelle"
+      "pieces": [],
+      "delai": "Un membre de l'équipe vous rappelle"
     },
     {
-      "code": "DON", "titre": "Faire un don ou proposer un partenariat", "icone": "gift",
+      "code": "DON",
+      "titre": "Faire un don ou proposer un partenariat",
+      "icone": "gift",
       "pour_qui": "Habitants, diaspora, entreprises, collectivités",
       "resume": "Matériel médical, denrées, fournitures, mécénat de compétences.",
-      "pieces": [], "delai": "Un membre de l'équipe vous recontacte"
+      "pieces": [],
+      "delai": "Un membre de l'équipe vous recontacte"
     }
   ],
   "administratif": {
-    "_avertissement": "Fiches d'orientation rédigées à partir de sources publiques. Les pièces, coûts et délais peuvent varier : à faire valider par la mairie des Parcelles Assainies avant publication définitive.",
+    "_avertissement": "Fiches d'orientation rédigées à partir de sources publiques. Les pièces, coûts et délais peuvent varier : à faire valider par la mairie de Golf Sud avant publication définitive.",
     "fiches": [
       {
-        "titre": "Certificat de résidence", "icone": "house",
+        "titre": "Certificat de résidence",
+        "icone": "house",
         "a_quoi_ca_sert": "Prouver votre adresse : il est demandé notamment pour la carte d'identité, le mariage civil et de nombreux dossiers.",
         "ou": "Commencer par le délégué (chef) de quartier, qui atteste de votre résidence. Selon l'usage local, le document peut ensuite être visé à la mairie.",
-        "pieces": ["Pièce d'identité", "Justificatif d'adresse : contrat de bail ou facture Senelec, Sen'Eau ou opérateur télécom"],
+        "pieces": [
+          "Pièce d'identité",
+          "Justificatif d'adresse : contrat de bail ou facture Senelec, Sen'Eau ou opérateur télécom"
+        ],
         "a_verifier": "Circuit exact et coût auprès du délégué de quartier et de la mairie.",
-        "sources": ["https://senego.com/services/guide-demarches", "https://www.expat.com/en/guide/africa/senegal/37419-residing-in-senegal.html"]
+        "sources": [
+          "https://senego.com/services/guide-demarches",
+          "https://www.expat.com/en/guide/africa/senegal/37419-residing-in-senegal.html"
+        ]
       },
       {
-        "titre": "Déclarer une naissance", "icone": "baby",
+        "titre": "Déclarer une naissance",
+        "icone": "baby",
         "a_quoi_ca_sert": "Donner une existence légale à l'enfant : l'acte de naissance conditionne l'école, les examens et toutes les pièces d'identité.",
         "ou": "Centre d'état civil de la mairie du lieu de naissance.",
-        "pieces": ["Certificat d'accouchement délivré par la structure de santé", "Pièces d'identité des parents", "Livret de famille ou acte de mariage le cas échéant"],
+        "pieces": [
+          "Certificat d'accouchement délivré par la structure de santé",
+          "Pièces d'identité des parents",
+          "Livret de famille ou acte de mariage le cas échéant"
+        ],
         "delais": "Déclarez dans le premier mois. Une déclaration tardive reste possible jusqu'à un an ; au-delà, il faut une autorisation du tribunal.",
         "a_verifier": "Pièces exactes demandées par le centre d'état civil.",
-        "sources": ["https://www.vie-publique.sn/docs/72e9dc7a-b7e8-4916-bb45-77b860c629fe/enregistrement-faits-etat-civil-senegal-2013-ansd.pdf", "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/senegal.fr"]
+        "sources": [
+          "https://www.vie-publique.sn/docs/72e9dc7a-b7e8-4916-bb45-77b860c629fe/enregistrement-faits-etat-civil-senegal-2013-ansd.pdf",
+          "https://www.netherlandsworldwide.nl/legalisation/foreign-documents/senegal.fr"
+        ]
       },
       {
-        "titre": "Obtenir un extrait de naissance", "icone": "file-text",
+        "titre": "Obtenir un extrait de naissance",
+        "icone": "file-text",
         "a_quoi_ca_sert": "Document demandé pour presque toutes les démarches (carte d'identité, examens, mariage).",
         "ou": "Centre d'état civil où la naissance a été déclarée. Une demande en ligne existe aussi via le portail des services publics.",
-        "pieces": ["Pièce d'identité ou ancien extrait", "Nom, date et lieu de naissance, noms des parents (ou numéro d'acte)"],
+        "pieces": [
+          "Pièce d'identité ou ancien extrait",
+          "Nom, date et lieu de naissance, noms des parents (ou numéro d'acte)"
+        ],
         "delais": "Généralement délivré dans la journée sur place.",
         "a_verifier": "Disponibilité de la demande en ligne pour votre centre d'état civil.",
-        "sources": ["https://senego.com/services/guide-demarches", "https://concoursn.com/?p=2608"]
+        "sources": [
+          "https://senego.com/services/guide-demarches",
+          "https://concoursn.com/?p=2608"
+        ]
       },
       {
-        "titre": "Carte nationale d'identité biométrique CEDEAO", "icone": "id-card",
+        "titre": "Carte nationale d'identité biométrique CEDEAO",
+        "icone": "id-card",
         "a_quoi_ca_sert": "Pièce d'identité principale ; elle sert aussi de carte d'électeur. Valable 10 ans.",
         "ou": "Centre d'enrôlement (commission administrative) dont dépend votre domicile. Présence obligatoire pour les empreintes et la photo.",
-        "pieces": ["Extrait de naissance récent", "Certificat de résidence", "Ancienne carte et sa photocopie en cas de renouvellement"],
+        "pieces": [
+          "Extrait de naissance récent",
+          "Certificat de résidence",
+          "Ancienne carte et sa photocopie en cas de renouvellement"
+        ],
         "delais": "Les cartes délivrées fin 2016 arrivent à expiration : une campagne de renouvellement est en cours.",
         "a_verifier": "Ancienneté exigée pour l'extrait de naissance (les sources varient) et horaires du centre d'enrôlement.",
-        "sources": ["https://www.ndarinfo.com/Demander-une-Carte-Nationale-d-Identite-CNIB-a-Saint-Louis-demarches-documents-lieux-et-delais_a42074.html", "https://fr.apanews.net/?p=322650"]
+        "sources": [
+          "https://www.ndarinfo.com/Demander-une-Carte-Nationale-d-Identite-CNIB-a-Saint-Louis-demarches-documents-lieux-et-delais_a42074.html",
+          "https://fr.apanews.net/?p=322650"
+        ]
       },
       {
-        "titre": "Autorisation de construire", "icone": "hard-hat",
+        "titre": "Autorisation de construire",
+        "icone": "hard-hat",
         "a_quoi_ca_sert": "Obligatoire pour construire, agrandir ou surélever. Elle garantit le respect des règles d'urbanisme.",
         "ou": "Demande adressée au maire de la commune. Dans la région de Dakar, le dépôt se fait aussi en ligne via la plateforme TéléDAC.",
-        "pieces": ["Demande adressée au maire", "Copie du titre de propriété ou d'occupation (titre foncier, bail, permis d'occuper…)", "Plans du projet"],
+        "pieces": [
+          "Demande adressée au maire",
+          "Copie du titre de propriété ou d'occupation (titre foncier, bail, permis d'occuper…)",
+          "Plans du projet"
+        ],
         "delais": "Si les travaux ne sont pas terminés au bout de trois ans, l'autorisation doit être renouvelée.",
         "a_verifier": "Liste complète des pièces et taxes auprès du service urbanisme de la mairie.",
-        "sources": ["https://au-senegal.com/demander-une-autorisation-de-construire,13678.html", "https://osiris.sn/permis-de-construire-une-plateforme-de-dematerialisation-lancee.html"]
+        "sources": [
+          "https://au-senegal.com/demander-une-autorisation-de-construire,13678.html",
+          "https://osiris.sn/permis-de-construire-une-plateforme-de-dematerialisation-lancee.html"
+        ]
       }
     ],
     "liens": [
-      { "titre": "Portail des services publics du Sénégal", "url": "https://senegalservices.sn" }
+      {
+        "titre": "Portail des services publics du Sénégal",
+        "url": "https://senegalservices.sn"
+      }
     ]
   }
 }

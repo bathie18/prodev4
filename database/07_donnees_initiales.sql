@@ -3,11 +3,13 @@
 -- =====================================================================
 BEGIN;
 
+-- Les Unités 01 à 06 des Parcelles Assainies relèvent de la commune de Golf Sud
+-- (département de Guédiawaye, arrondissement de Sam Notaire, région de Dakar).
 INSERT INTO geo.commune (id_commune, nom_commune, departement, region) VALUES
-  ('parc_ass', 'Parcelles Assainies', 'Dakar', 'Dakar') ON CONFLICT DO NOTHING;
+  ('golf_sud', 'Golf Sud', 'Guédiawaye', 'Dakar') ON CONFLICT DO NOTHING;
 INSERT INTO geo.quartier (id_quart, nom_quart, comm_quart, id_commune) VALUES
-  ('parc_ass_03', 'Unité 03', 'Parcelles Assainies', 'parc_ass'),
-  ('parc_ass_04', 'Unité 04', 'Parcelles Assainies', 'parc_ass') ON CONFLICT DO NOTHING;
+  ('parc_ass_03', 'Unité 03', 'Golf Sud', 'golf_sud'),
+  ('parc_ass_04', 'Unité 04', 'Golf Sud', 'golf_sud') ON CONFLICT DO NOTHING;
 -- NB : les limites individuelles des Unités 03 et 04 restent à numériser (geom NULL).
 
 INSERT INTO geo.zone_intervention (id_zone, nom, quartiers, source, geom) VALUES ('parc_ass_u3u4', 'Périmètre PRODEV4 - Unités 03 et 04', ARRAY['parc_ass_03','parc_ass_04'], 'Limites_U3U4', ST_Multi(ST_SetSRID(ST_GeomFromGeoJSON('{"type": "Polygon", "coordinates": [[[-17.4178887, 14.7650624], [-17.423626, 14.7630285], [-17.42543, 14.7659817], [-17.4184528, 14.7702251], [-17.4184172, 14.7676921], [-17.4189319, 14.7673031], [-17.4189348, 14.7666443], [-17.4184686, 14.7665842], [-17.4182241, 14.7662163], [-17.4178887, 14.7650624]]]}'),4326)));

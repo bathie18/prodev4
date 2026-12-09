@@ -128,6 +128,10 @@ INSERT INTO ref.type_equipement VALUES
  ('BAC_ORDURES','Bac / point de collecte des déchets','mobilier','trash'),
  ('CAMERA','Caméra de vidéoprotection (Qsafe)','securite','camera'),
  ('ADMINISTRATION','Service administratif','administratif','townhall'),
+ ('MAISON_JEUNES','Maison des jeunes et de la culture (MJCQ)','sport_loisir','youth'),
+ ('CASERNE_POMPIERS','Caserne / poste de sapeurs-pompiers','securite','fire'),
+ ('COMMISSARIAT','Commissariat / poste de police ou de gendarmerie','securite','police'),
+ ('POSTE_VEILLE','Poste de veille citoyenne (Qsafe / ASP)','securite','shield'),
  ('LIEU_VIE','Lieu de vie / commerce de proximité','commerce','shop'),
  ('AUTRE','Autre','autre','pin');
 
